@@ -920,9 +920,17 @@ button.danger{background:#3b2026!important;border-color:#74414a!important}
 <div id="nxLoginOverlay" style="display:none;position:fixed;inset:0;z-index:10010;background:#07111edb;backdrop-filter:blur(5px);padding:18px;align-items:center;justify-content:center">
 <div class="card" style="width:min(440px,100%);background:#223344!important;color:#edf2f5!important;border:1px solid #d6ad55!important">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0;color:#e1bd70">🔐 حساب NEXUS</h3><button class="secondary" id="nxCloseLogin" type="button">إغلاق</button></div>
-<p class="muted">اكتب اسمك الطلابي للدخول إلى NEXUS CHAT. لا تحتاج إلى بريد إلكتروني أو كلمة مرور.</p>
+<p class="muted">الطلاب يدخلون بالاسم، والمدير يدخل بحسابه الإداري.</p>
+<div id="nxStudentLoginFields">
 <label for="nxAuthName">اسم الطالب</label><input autocomplete="name" id="nxAuthName" maxlength="40" placeholder="اكتب اسمك الثلاثي" required="" type="text"/>
-<div class="actions"><button id="nxLoginBtn" type="button">دخول إلى NEXUS</button></div>
+<div class="actions"><button id="nxLoginBtn" type="button">دخول الطالب</button></div>
+</div>
+<div style="border-top:1px solid #607487;margin:16px 0 10px;padding-top:12px">
+<strong style="color:#e1bd70">🔐 دخول الإدارة</strong>
+<label for="nxAdminEmail">البريد الإداري</label><input id="nxAdminEmail" autocomplete="username" type="email" placeholder="البريد الإلكتروني"/>
+<label for="nxAdminPassword">كلمة المرور</label><input id="nxAdminPassword" autocomplete="current-password" type="password" placeholder="كلمة مرور حساب Firebase"/>
+<div class="actions"><button id="nxAdminLoginBtn" type="button">دخول المدير</button></div>
+</div>
 <p id="nxAuthError" style="color:#ff9b9b;font-size:12px;white-space:pre-wrap"></p>
 </div>
 </div>
@@ -1844,10 +1852,10 @@ table th{background:#293b4b!important;color:#e1bd70!important}td,th{border-color
 <div class="card st-panel" data-st-panel="quiz"><h3>📝 بنك الأسئلة والاختبارات</h3><p class="st-muted">أنشئ أسئلة اختيار من متعدد لنفسك، ثم اختبر معلوماتك وشاهد نتيجتك.</p><div class="st-row"><div><label>المادة</label><input id="stQSubject" placeholder="المحاسبة"/></div><div><label>السؤال</label><input id="stQuestion" placeholder="اكتب السؤال"/></div></div><label>الخيارات (افصل بينها بعلامة | )</label><input id="stOptions" placeholder="الخيار الأول | الخيار الثاني | الخيار الثالث"/><div class="st-row"><div><label>رقم الإجابة الصحيحة</label><input id="stCorrect" min="1" type="number" value="1"/></div><button onclick="stAddQuestion()">حفظ السؤال</button><button class="secondary" onclick="stStartQuiz()">ابدأ الاختبار</button></div><div class="st-list" id="stQuizArea"></div><div class="st-list" id="stQuestionList"></div></div>
 <div class="card st-panel" data-st-panel="assignments"><h3>📨 الواجبات والاختبارات التفاعلية</h3>
 <p class="st-muted">انشر واجباً أو اختباراً ليظهر فوراً عند بقية الطلاب. يستطيع الطالب كتابة إجابته وإرسالها، ويمكن متابعة الإجابات والتسليمات من نفس المكان.</p>
-<div class="card" style="background:#172735;border:1px solid #49657b;margin:12px 0"><h4 style="color:#e1bd70;margin-top:0">✍️ نشر واجب أو اختبار جديد</h4>
+<div class="card" id="stAdminPublishBox" style="display:none;background:#172735;border:1px solid #49657b;margin:12px 0"><h4 style="color:#e1bd70;margin-top:0">✍️ لوحة المدير — نشر واجب أو اختبار جديد</h4>
 <div class="st-row"><div><label>عنوان الواجب / الاختبار</label><input id="stAssignTitle" placeholder="مثلاً: واجب قيود اليومية"/></div><div><label>المادة</label><input id="stAssignSubject" placeholder="مبادئ المحاسبة"/></div><div><label>النوع</label><select id="stAssignType"><option>واجب</option><option>اختبار قصير</option><option>سؤال للمناقشة</option></select></div></div>
 <label>السؤال والتعليمات</label><textarea id="stAssignBody" placeholder="اكتب السؤال أو المطلوب من الطالب بالتفصيل"></textarea>
-<div class="st-row"><div><label>آخر موعد للتسليم (اختياري)</label><input id="stAssignDue" type="date"/></div><div><label>الدرجة (اختياري)</label><input id="stAssignPoints" max="100" min="0" placeholder="10" type="number"/></div><button id="stPublishAssignment">📢 نشر للطلاب</button></div><p class="st-small">ملاحظة: النشر متاح حالياً لكل حساب مسجل؛ يلزم تقييد صلاحية المدرّس من Firebase Rules قبل الاستخدام الرسمي.</p></div>
+<div class="st-row"><div><label>آخر موعد للتسليم (اختياري)</label><input id="stAssignDue" type="date"/></div><div><label>الدرجة (اختياري)</label><input id="stAssignPoints" max="100" min="0" placeholder="10" type="number"/></div><button id="stPublishAssignment">📢 نشر للطلاب</button></div><p class="st-small">النشر محصور بحساب المدير المعتمد، ويجب تطبيق قواعد Firestore المرفقة لحماية الصلاحيات من خارج الواجهة.</p></div>
 <h4>📚 المنشورات المتاحة للطلاب</h4><div class="st-list" id="stAssignmentsList"><div class="st-muted">بانتظار الاتصال بالخادم...</div></div>
 <div class="st-list" id="stAssignmentSubmissions"></div></div>
 <div class="card st-panel" data-st-panel="groups"><h3>👥 مجموعات الدراسة</h3><p class="st-muted">أنشئ مجموعات حسب المادة والمرحلة، وأضف وصفاً أو هدفاً للمجموعة. (المجموعات حالياً محفوظة محلياً وليست غرفاً مشتركة عبر الإنترنت).</p><div class="st-row"><div><label>اسم المجموعة</label><input id="stGroupName" placeholder="مجموعة محاسبة 1"/></div><div><label>المادة</label><input id="stGroupSubject" placeholder="مبادئ المحاسبة"/></div><div><label>المرحلة</label><select id="stGroupStage"><option>الأولى</option><option>الثانية</option><option>الثالثة</option><option>الرابعة</option></select></div><button onclick="stAddGroup()">إنشاء مجموعة</button></div><div class="st-list" id="stGroupsList"></div></div>
@@ -1858,7 +1866,7 @@ table th{background:#293b4b!important;color:#e1bd70!important}td,th{border-color
 /* NEXUS CAMPUS 8.1 — Integrated Workspace */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInAnonymously, updateProfile, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, updateProfile, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
 import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-ai.js";
 
@@ -1905,16 +1913,20 @@ window.nexusCloudSaveProfile = async function(profile) {
 
 function showAuth(user) {
   currentUser = user || null;
-  const name = user?.displayName || "";
-  if (el("nxAuthStatus")) el("nxAuthStatus").textContent = user ? `مسجل الدخول باسم ${name || "طالب"}` : "لم يتم تسجيل الدخول";
+  const isAdmin = !!user && String(user.email || "").toLowerCase() === "alirsool1986a@gmail.com";
+  window.nexusIsAdmin = isAdmin;
+  const name = user?.displayName || (isAdmin ? "المدير" : "");
+  if (el("nxAuthStatus")) el("nxAuthStatus").textContent = user ? (isAdmin ? "مدير النظام · " + user.email : `مسجل الدخول باسم ${name || "طالب"}`) : "لم يتم تسجيل الدخول";
   if (el("nxSignOut")) el("nxSignOut").hidden = !user;
-  if (el("nxOpenLogin")) el("nxOpenLogin").textContent = user ? "تغيير اسم الطالب" : "دخول باسم الطالب";
+  if (el("nxOpenLogin")) el("nxOpenLogin").textContent = user ? (isAdmin ? "حساب المدير" : "تغيير اسم الطالب") : "دخول الطالب / المدير";
   if (el("nxChatInput")) el("nxChatInput").disabled = !user;
   if (el("nxSendMessage")) el("nxSendMessage").disabled = !user;
+  const adminBox = el("stAdminPublishBox");
+  if (adminBox) adminBox.style.display = isAdmin ? "block" : "none";
   if (stopMessages) { stopMessages(); stopMessages = null; }
   if (user && store) { listenToMessages(); syncStudentProfile(user).catch(e => status("تم الدخول، لكن تعذرت مزامنة الملف الجامعي: " + e.message, true)); }
   if (!user && el("nxChatMessages")) el("nxChatMessages").innerHTML = '<div class="empty">سجّل الدخول باسمك حتى تشاهد محادثات الطلاب</div>';
-  if (el("nxLoginOverlay")) el("nxLoginOverlay").style.display = (!user || !name) ? "flex" : "none";
+  if (el("nxLoginOverlay")) el("nxLoginOverlay").style.display = !user ? "flex" : "none";
 }
 function listenToMessages() {
   const q = query(collection(store, "campusMessages"), orderBy("createdAt", "desc"), limit(100));
@@ -1955,6 +1967,32 @@ el("nxOpenLogin")?.addEventListener("click", () => {
   el("nxLoginOverlay").style.display = "flex";
 });
 el("nxCloseLogin")?.addEventListener("click", () => el("nxLoginOverlay").style.display = "none");
+el("nxAdminLoginBtn")?.addEventListener("click", async () => {
+  const email = (el("nxAdminEmail")?.value || "").trim().toLowerCase();
+  const password = el("nxAdminPassword")?.value || "";
+  if (email !== "alirsool1986a@gmail.com") return status("هذا البريد غير مخوّل لدخول لوحة الإدارة.", true);
+  if (!password) return status("أدخل كلمة مرور حساب المدير.", true);
+  if (!auth) return status("خدمة تسجيل الدخول غير متاحة حالياً.", true);
+  const btn = el("nxAdminLoginBtn"); btn.disabled = true;
+  try {
+    const credential = await signInWithEmailAndPassword(auth, email, password);
+    if (String(credential.user.email || "").toLowerCase() !== "alirsool1986a@gmail.com") {
+      await signOut(auth);
+      throw new Error("الحساب لا يملك صلاحية المدير.");
+    }
+    currentUser = credential.user;
+    el("nxLoginOverlay").style.display = "none";
+    showAuth(currentUser);
+    status("تم تسجيل دخول المدير بنجاح.");
+  } catch(e) {
+    const code = e.code || "";
+    let msg = e.message || "تعذر تسجيل دخول المدير.";
+    if (code === "auth/user-not-found" || code === "auth/invalid-credential") msg = "بيانات الدخول غير صحيحة، أو أن حساب المدير غير منشأ في Firebase Authentication.";
+    if (code === "auth/operation-not-allowed") msg = "فعّل Email/Password من Firebase Authentication → Sign-in method.";
+    if (code === "auth/network-request-failed") msg = "تحقق من اتصال الإنترنت ثم حاول مرة أخرى.";
+    status("تعذر دخول المدير: " + msg, true);
+  } finally { btn.disabled = false; }
+});
 el("nxLoginBtn")?.addEventListener("click", async () => {
   const name = el("nxAuthName").value.trim();
   if (!name) return status("اكتب اسم الطالب أولاً.", true);
@@ -2243,6 +2281,7 @@ window.nxSubmitAssignment=async function(id){
 window.nxShowSubmissions=function(id){renderSubmissions(id);};
 el('stPublishAssignment')?.addEventListener('click',async()=>{
  if(!currentUser||!store)return alert('سجّل الدخول قبل النشر.');
+ if(!window.nexusIsAdmin || String(currentUser.email||'').toLowerCase()!=='alirsool1986a@gmail.com')return alert('النشر متاح لحساب المدير فقط.');
  const title=el('stAssignTitle').value.trim(),subject=el('stAssignSubject').value.trim(),body=el('stAssignBody').value.trim();
  if(!title||!body)return alert('اكتب عنوان الواجب والسؤال أو التعليمات.');
  const btn=el('stPublishAssignment');btn.disabled=true;
