@@ -839,7 +839,7 @@ button.danger{background:#3b2026!important;border-color:#74414a!important}
 
 </head>
 <body>
-<header><div class="brand"><div class="logo">م</div><div><h1>NEXUS</h1><p>منصتك الجامعية للدراسة والتنظيم والمعرفة — تعمل دون إنترنت</p></div></div><div class="actions"><select aria-label="Language" id="languageSelect" onchange="setLanguage(this.value)" style="width:auto;min-width:145px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ku">کوردی</option></select><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('restore').click()">استعادة نسخة</button><input accept=".json" hidden="" id="restore" onchange="importData(event)" type="file"/></div></header>
+<header><div class="brand"><div class="logo">م</div><div><h1>NEXUS</h1><p>منصتك الجامعية للدراسة والتنظيم والمعرفة — تعمل دون إنترنت</p></div></div><div class="actions"><a class="secondary" id="nxManagerLink" href="./manager.html" hidden style="display:inline-block;text-decoration:none;padding:9px 12px;border-radius:10px">🔐 لوحة المدير</a><select aria-label="Language" id="languageSelect" onchange="setLanguage(this.value)" style="width:auto;min-width:145px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ku">کوردی</option></select><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('restore').click()">استعادة نسخة</button><input accept=".json" hidden="" id="restore" onchange="importData(event)" type="file"/></div></header>
 <div class="wrap">
 <nav aria-label="أقسام دفتر المعرفة" class="tabs" id="tabs">
 <div class="sidebar-tools"><div class="sidebar-caption">مساحة العمل</div><input aria-label="ابحث عن قسم" id="navQuickSearch" placeholder="ابحث عن قسم..." type="search"/></div>
@@ -1918,13 +1918,23 @@ function showAuth(user) {
   const name = user?.displayName || (isAdmin ? "المدير" : "");
   if (el("nxAuthStatus")) el("nxAuthStatus").textContent = user ? (isAdmin ? "مدير النظام · " + user.email : `مسجل الدخول باسم ${name || "طالب"}`) : "لم يتم تسجيل الدخول";
   if (el("nxSignOut")) el("nxSignOut").hidden = !user;
+  const managerLink = el("nxManagerLink");
+  if (managerLink) { managerLink.hidden = !isAdmin; managerLink.style.display = isAdmin ? "inline-block" : "none"; }
   if (el("nxOpenLogin")) el("nxOpenLogin").textContent = user ? (isAdmin ? "حساب المدير" : "تغيير اسم الطالب") : "دخول الطالب / المدير";
   if (el("nxChatInput")) el("nxChatInput").disabled = !user;
   if (el("nxSendMessage")) el("nxSendMessage").disabled = !user;
   const adminBox = el("stAdminPublishBox");
   if (adminBox) adminBox.style.display = isAdmin ? "block" : "none";
   if (stopMessages) { stopMessages(); stopMessages = null; }
-  if (user && store) { listenToMessages(); syncStudentProfile(user).catch(e => status("تم الدخول، لكن تعذرت مزامنة الملف الجامعي: " + e.message, true)); }
+  if (user && store) {
+    listenToMessages();
+    syncStudentProfile(user).catch(e => status("تم الدخول، لكن تعذرت مزامنة الملف الجامعي: " + e.message, true));
+    startAssignmentFeeds(); // مزامنة فورية للواجبات والتسليمات من نفس قاعدة بيانات الطلاب
+  } else {
+    if (stopAssignments) { stopAssignments(); stopAssignments = null; }
+    if (stopSubmissions) { stopSubmissions(); stopSubmissions = null; }
+    liveAssignments = []; liveSubmissions = [];
+  }
   if (!user && el("nxChatMessages")) el("nxChatMessages").innerHTML = '<div class="empty">سجّل الدخول باسمك حتى تشاهد محادثات الطلاب</div>';
   if (el("nxLoginOverlay")) el("nxLoginOverlay").style.display = !user ? "flex" : "none";
 }
