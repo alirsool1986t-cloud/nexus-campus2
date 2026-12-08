@@ -848,6 +848,35 @@ body:not(.nx-admin-authenticated) #nxAdminManagerPanel *{visibility:visible!impo
 body:not(.nx-admin-authenticated) #nxAdminManagerPanel h4{font-size:20px!important}
 body:not(.nx-admin-authenticated) #nxAdminManagerPanel .st-row{display:flex!important;flex-wrap:wrap!important}
 </style>
+
+<style id="nexus-88-fifa-navigation">
+:root{--bg:#080e14;--panel:#101a24;--panel2:#142632;--line:#24434b;--text:#eefcfc;--muted:#9bb9bd;--blue:#24d6cc;--blue2:#087f86;--good:#45d6a1;--red:#ff727d;--gold:#24d6cc;--gold2:#087f86}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 8% 0%,#073c43 0%,transparent 32%),radial-gradient(ellipse at 100% 20%,#102b3b 0%,transparent 38%),linear-gradient(135deg,#05090e,#0a151d 58%,#08151b)!important}
+header{background:linear-gradient(100deg,#07151cF2,#0b1b24F2)!important;border-bottom:1px solid #1d777b!important;box-shadow:0 8px 32px #0007}
+.logo{background:linear-gradient(145deg,#c7fffa,#25d6cc 58%,#087f86)!important;box-shadow:0 0 24px #24d6cc45!important}
+.wrap{max-width:1500px}
+.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nav-group{background:linear-gradient(145deg,#12232d,#0a151d)!important;border:1px solid #21434b!important;border-radius:15px!important;box-shadow:inset 0 1px #ffffff08,0 8px 24px #0003;transition:border-color .2s,transform .2s}
+.nav-group:hover{border-color:#24d6cc88!important;transform:translateY(-1px)}
+.nav-group[open]{border-color:#24d6cc!important;box-shadow:0 0 0 1px #24d6cc22,0 12px 28px #0005!important}
+.nav-group summary{color:#eaffff!important;padding:14px!important}
+.nav-group summary:after{color:#24d6cc!important}
+.nav-group summary small{color:#8eb9bd!important}
+.nav-items{gap:7px}
+.tabs button{background:linear-gradient(145deg,#10232d,#0c1921)!important;border:1px solid #23434c!important;color:#c3dcde!important;border-radius:10px!important;transition:all .18s}
+.tabs button:hover{border-color:#24d6cc!important;background:#12313a!important;box-shadow:0 0 15px #24d6cc18}
+.tabs button.active{background:linear-gradient(120deg,#087f86,#16b9b3)!important;color:#031316!important;border-color:#54f6ed!important;box-shadow:0 0 18px #24d6cc44,inset 0 -2px #aafff8!important;font-weight:900}
+button,.btn{border-radius:10px}
+button:not(.tabs button):not(.secondary):not(.danger){background-image:linear-gradient(120deg,#087f86,#13aaa5);border-color:#24d6cc;color:#f3ffff}
+button.secondary{background:#142630!important;border-color:#2b5158!important;color:#d8f4f3!important}
+.section.active{animation:nxPageIn .24s ease-out}
+@keyframes nxPageIn{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.sidebar-tools{background:linear-gradient(120deg,#102832,#0b1920);border:1px solid #21434b;border-radius:13px;padding:10px}
+#navQuickSearch{border-color:#2a5960;background:#08151b;color:#eaffff}
+@media(max-width:900px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.wrap{padding:12px 10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.nav-group summary{padding:11px 9px!important;gap:5px}.nav-items{grid-template-columns:1fr 1fr;padding:0 7px 8px}.tabs button{font-size:11px;padding:9px 7px}.sidebar-tools{padding:8px}}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">م</div><div><h1>NEXUS</h1><p>منصتك الجامعية للدراسة والتنظيم والمعرفة — تعمل دون إنترنت</p></div></div><div class="actions"><select aria-label="Language" id="languageSelect" onchange="setLanguage(this.value)" style="width:auto;min-width:145px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ku">کوردی</option></select><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('restore').click()">استعادة نسخة</button><input accept=".json" hidden="" id="restore" onchange="importData(event)" type="file"/></div></header>
@@ -1713,7 +1742,7 @@ const HUBS={
 };
 function renderHub(key){const box=document.getElementById(key+'List');if(!box)return;const rows=db[key]||[],q=(document.getElementById(key+'Search')?.value||'').toLowerCase();document.getElementById(key+'Count').textContent=rows.length;const filtered=rows.map((x,i)=>({x,i})).filter(({x})=>[x.title,x.date,x.meta,x.detail,x.studentName].join(' ').toLowerCase().includes(q));box.innerHTML=filtered.map(({x,i})=>`<div class="item"><div style="flex:1;min-width:0">${key==='attendanceLog'&&x.studentName?`<b>👤 ${esc(x.studentName)}</b><br>`:''}<b>${esc(x.title||'—')}</b><br><small>📅 ${esc(x.date||'—')} · ${esc(x.meta||'—')}</small>${x.detail?`<p>${esc(x.detail)}</p>`:''}</div><div class="actions"><button class="secondary" onclick="editHubItem('${key}',${i})">✏️ تعديل</button><button class="danger" onclick="deleteHubItem('${key}',${i})">حذف</button></div></div>`).join('')||'<div class="empty">لا توجد سجلات هنا بعد. أضف أول سجل من النموذج.</div>'}
 function renderNewHubs(){Object.keys(HUBS).filter(k=>k!=='uniSchedule').forEach(renderHub);renderUniSchedule()}
-function addHubItem(key){const title=document.getElementById(key+'Title').value.trim();if(!title)return alert('اكتب العنوان أولاً');const studentName=key==='attendanceLog'?(document.getElementById('attendanceLogStudent')?.value.trim()||''):'';if(key==='attendanceLog'&&!studentName)return alert('اكتب اسم الطالب أولاً');if(key==='attendanceLog'&&!studentName)return alert('اكتب اسم الطالب أولاً');db[key].unshift({title,date:document.getElementById(key+'Date').value.trim(),meta:document.getElementById(key+'Meta').value.trim(),detail:document.getElementById(key+'Detail').value.trim(),...(key==='attendanceLog'?{studentName}:{}),createdAt:new Date().toISOString()});['Title','Date','Meta','Detail'].forEach(x=>document.getElementById(key+x).value='');if(key==='attendanceLog'&&document.getElementById('attendanceLogStudent'))document.getElementById('attendanceLogStudent').value='';save();renderHub(key)}
+function addHubItem(key){const title=document.getElementById(key+'Title').value.trim();if(!title)return alert('اكتب العنوان أولاً');const studentName=key==='attendanceLog'?(document.getElementById('attendanceLogStudent')?.value.trim()||''):'';if(key==='attendanceLog'&&!studentName)return alert('اكتب اسم الطالب أولاً');db[key].unshift({title,date:document.getElementById(key+'Date').value.trim(),meta:document.getElementById(key+'Meta').value.trim(),detail:document.getElementById(key+'Detail').value.trim(),...(key==='attendanceLog'?{studentName}:{}),createdAt:new Date().toISOString()});['Title','Date','Meta','Detail'].forEach(x=>document.getElementById(key+x).value='');if(key==='attendanceLog'&&document.getElementById('attendanceLogStudent'))document.getElementById('attendanceLogStudent').value='';save();renderHub(key)}
 function editHubItem(key,i){const x=db[key]?.[i];if(!x)return;let studentName=x.studentName||'';if(key==='attendanceLog'){studentName=prompt('تعديل اسم الطالب',studentName);if(studentName===null)return;if(!studentName.trim())return alert('اسم الطالب مطلوب');}const title=prompt('تعديل العنوان',x.title||'');if(title===null)return;if(!title.trim())return alert('العنوان لا يمكن أن يكون فارغاً');const date=prompt('تعديل التاريخ / الوقت',x.date||'');if(date===null)return;const meta=prompt('تعديل التصنيف / القيمة',x.meta||'');if(meta===null)return;const detail=prompt('تعديل التفاصيل',x.detail||'');if(detail===null)return;Object.assign(x,{title:title.trim(),date,meta,detail,...(key==='attendanceLog'?{studentName:studentName.trim()}:{})});save();renderHub(key)}
 function deleteHubItem(key,i){if(!confirm('هل تريد حذف هذا السجل؟'))return;db.trash=db.trash||[];db.trash.push({type:key,item:db[key][i],deletedAt:new Date().toISOString()});db[key].splice(i,1);save();renderHub(key)}
 
@@ -1860,8 +1889,7 @@ table th{background:#293b4b!important;color:#e1bd70!important}td,th{border-color
 <div id="nxAdminLoginArea">
   <div class="st-row"><div><label>بريد المدير</label><input id="nxAdminEmail" type="email" autocomplete="username" placeholder="البريد المعتمد للمدير"></div>
   <div><label>كلمة مرور المدير</label><input id="nxAdminPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div>
-  <button id="nxAdminLoginBtn" type="button">دخول المدير</button>
-  <button id="nxAdminGoogleBtn" type="button" style="background:#fff;color:#202124;border:1px solid #dadce0;margin-top:8px;width:100%">🌐 تسجيل الدخول باستخدام Google</button></div>
+  <button id="nxAdminLoginBtn" type="button">دخول المدير</button></div>
   <p class="st-small" id="nxAdminAuthStatus">يلزم إنشاء حساب بريد/كلمة مرور للمدير في Firebase Authentication مرة واحدة.</p>
 </div>
 <div id="nxAdminTools" style="display:none">
@@ -2341,7 +2369,7 @@ onAuthStateChanged(auth, user=>{if(user){startAssignmentFeeds();}else{if(stopAss
 <script type="module">
 /* NEXUS CAMPUS — private administrator console */
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
 import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
 
 const NX_ADMIN_EMAIL = "alirsool1986a@gmail.com";
@@ -2396,24 +2424,6 @@ $a("nxAdminLoginBtn").addEventListener("click", async()=>{
       ? "تعذر الدخول. تأكد من إنشاء حساب المدير في Firebase Authentication ومن كلمة المرور."
       : e.message;
     adminStatus(msg,true);
-  } finally { b.disabled=false; }
-});
-$a("nxAdminGoogleBtn").addEventListener("click",async()=>{
-  const b=$a("nxAdminGoogleBtn"); b.disabled=true;
-  try {
-    const provider=new GoogleAuthProvider();
-    provider.setCustomParameters({prompt:"select_account"});
-    const credential=await signInWithPopup(adminAuth,provider);
-    const email=(credential.user.email||"").toLowerCase();
-    if(email!==NX_ADMIN_EMAIL.toLowerCase()){
-      await signOut(adminAuth);
-      adminStatus("هذا الحساب غير مخوّل. استخدم حساب Google الخاص بالمدير فقط.",true);
-      return;
-    }
-    adminStatus("تم تسجيل دخول المدير عبر Google.");
-  } catch(e) {
-    const msg=e.code==="auth/operation-not-allowed"?"فعّل Google من Firebase Authentication → Sign-in method.":e.code==="auth/unauthorized-domain"?"أضف نطاق موقع NEXUS إلى Firebase Authentication → Authorized domains.":e.message;
-    adminStatus("تعذر تسجيل الدخول عبر Google: "+msg,true);
   } finally { b.disabled=false; }
 });
 $a("nxAdminLogoutBtn").addEventListener("click",()=>signOut(adminAuth));
