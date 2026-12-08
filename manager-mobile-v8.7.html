@@ -847,6 +847,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}body{overflow-x:hidden
 <style id="nx-mandatory-admin-gate">
 /* Mandatory full-site manager authentication */
 body:not(.nx-admin-authenticated)>*{visibility:hidden!important}
+#nxLoginOverlay,#nxOpenLogin{display:none!important;visibility:hidden!important}
 body:not(.nx-admin-authenticated)::before{content:"";position:fixed;inset:0;z-index:9998;background:radial-gradient(ellipse at top,#123044 0%,#050d16 75%);visibility:visible!important}
 body:not(.nx-admin-authenticated) #nxAdminManagerPanel{visibility:visible!important;display:block!important;position:fixed!important;z-index:9999!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(760px,calc(100vw - 24px))!important;max-height:92vh!important;overflow:auto!important;margin:0!important;padding:22px!important;box-shadow:0 25px 90px #000c!important;border:1px solid #36c5c9!important;background:#102438!important;border-radius:20px!important}
 body:not(.nx-admin-authenticated) #nxAdminManagerPanel *{visibility:visible!important}
