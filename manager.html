@@ -1,9 +1,9 @@
 <!DOCTYPE html>
 
-<html dir="rtl" lang="ar" data-nx-manager="true">
+<html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>NEXUS CAMPUS 8.1 — Private Manager</title>
+<title>NEXUS CAMPUS 8.1 — Integrated Workspace</title>
 <style>
 :root{--bg:#0b0f16;--panel:#121a26;--panel2:#172334;--line:#2b3a4d;--text:#f3f6fb;--muted:#9aabc0;--blue:#4da3ff;--blue2:#1769bd;--good:#39c98a;--red:#ff7272;--gold:#4da3ff;--gold2:#1769bd}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#17263a 0%,transparent 35%),linear-gradient(135deg,#080c12,#101722 60%,#111b29);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
@@ -837,19 +837,9 @@ button.danger{background:#3b2026!important;border-color:#74414a!important}
 }
 </style>
 
-
-<style id="nx-manager-private-style">
-/* Separate manager URL: keep the full NEXUS workspace behind the manager sign-in gate. */
-#nxLoginOverlay{z-index:2147483000!important}
-#nxLoginOverlay .card{border:1px solid #d6ad55!important;box-shadow:0 20px 70px #0009!important}
-#nxLoginOverlay #nxAdminEmail{border-color:#d6ad55!important}
-#nxLoginOverlay #nxAdminLoginBtn{width:100%;margin-top:10px}
-#nxLoginOverlay #nxAuthError{min-height:22px}
-</style>
-
 </head>
 <body>
-<header><div class="brand"><div class="logo">م</div><div><h1>NEXUS</h1><p>منصتك الجامعية للدراسة والتنظيم والمعرفة — تعمل دون إنترنت</p></div></div><div class="actions"><a class="secondary" href="./" style="display:inline-block;text-decoration:none;padding:9px 12px;border-radius:10px">🎓 واجهة الطلاب</a><select aria-label="Language" id="languageSelect" onchange="setLanguage(this.value)" style="width:auto;min-width:145px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ku">کوردی</option></select><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('restore').click()">استعادة نسخة</button><input accept=".json" hidden="" id="restore" onchange="importData(event)" type="file"/></div></header>
+<header><div class="brand"><div class="logo">م</div><div><h1>NEXUS</h1><p>منصتك الجامعية للدراسة والتنظيم والمعرفة — تعمل دون إنترنت</p></div></div><div class="actions"><select aria-label="Language" id="languageSelect" onchange="setLanguage(this.value)" style="width:auto;min-width:145px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ku">کوردی</option></select><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('restore').click()">استعادة نسخة</button><input accept=".json" hidden="" id="restore" onchange="importData(event)" type="file"/></div></header>
 <div class="wrap">
 <nav aria-label="أقسام دفتر المعرفة" class="tabs" id="tabs">
 <div class="sidebar-tools"><div class="sidebar-caption">مساحة العمل</div><input aria-label="ابحث عن قسم" id="navQuickSearch" placeholder="ابحث عن قسم..." type="search"/></div>
@@ -929,18 +919,10 @@ button.danger{background:#3b2026!important;border-color:#74414a!important}
 </section>
 <div id="nxLoginOverlay" style="display:none;position:fixed;inset:0;z-index:10010;background:#07111edb;backdrop-filter:blur(5px);padding:18px;align-items:center;justify-content:center">
 <div class="card" style="width:min(440px,100%);background:#223344!important;color:#edf2f5!important;border:1px solid #d6ad55!important">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0;color:#e1bd70">🔐 حساب NEXUS</h3><button class="secondary" id="nxCloseLogin" type="button" style="display:none!important">إغلاق</button></div>
-<p class="muted">هذه نسخة الإدارة الخاصة. سجّل الدخول بالبريد الإداري وكلمة المرور فقط.</p>
-<div id="nxStudentLoginFields" style="display:none!important">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0;color:#e1bd70">🔐 حساب NEXUS</h3><button class="secondary" id="nxCloseLogin" type="button">إغلاق</button></div>
+<p class="muted">اكتب اسمك الطلابي للدخول إلى NEXUS CHAT. لا تحتاج إلى بريد إلكتروني أو كلمة مرور.</p>
 <label for="nxAuthName">اسم الطالب</label><input autocomplete="name" id="nxAuthName" maxlength="40" placeholder="اكتب اسمك الثلاثي" required="" type="text"/>
-<div class="actions"><button id="nxLoginBtn" type="button">دخول الطالب</button></div>
-</div>
-<div style="border-top:1px solid #607487;margin:16px 0 10px;padding-top:12px">
-<strong style="color:#e1bd70">🔐 دخول الإدارة</strong>
-<label for="nxAdminEmail">البريد الإداري</label><input id="nxAdminEmail" autocomplete="username" type="email" placeholder="البريد الإلكتروني"/>
-<label for="nxAdminPassword">كلمة المرور</label><input id="nxAdminPassword" autocomplete="current-password" type="password" placeholder="كلمة مرور حساب Firebase"/>
-<div class="actions"><button id="nxAdminLoginBtn" type="button">دخول المدير</button></div>
-</div>
+<div class="actions"><button id="nxLoginBtn" type="button">دخول إلى NEXUS</button></div>
 <p id="nxAuthError" style="color:#ff9b9b;font-size:12px;white-space:pre-wrap"></p>
 </div>
 </div>
@@ -1015,8 +997,7 @@ button.danger{background:#3b2026!important;border-color:#74414a!important}
 <section class="section" id="photoStudy"><h2>📚 الصور الدراسية</h2><div class="notice">مكان مستقل لصور المحاضرات والملخصات والخرائط الذهنية والرسومات التعليمية. تبقى الصور محفوظة محلياً على هذا المتصفح وتعمل دون إنترنت.</div><div class="split"><div class="card"><h3>إضافة صور دراسية</h3><label>عنوان الصور</label><input id="pgStudyTitle" placeholder="مثلاً: مبادئ الموازنة"/><label>المادة</label><select id="pgStudyCategory"><option>المحاسبة</option><option>الاقتصاد</option><option>الإدارة</option><option>الرياضيات</option><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>علوم عامة</option><option>أخرى</option></select><label>التاريخ</label><input id="pgStudyDate" type="date"/><label>ملاحظات</label><textarea id="pgStudyNote" placeholder="شرح مختصر أو معلومة مهمة"></textarea><label>اختر الصور</label><input accept="image/*" id="pgStudyFiles" multiple="" type="file"/><div class="actions"><button onclick="savePhotoGroup('study')">حفظ الصور الدراسية</button></div></div><div class="card"><div class="photo-gallery-head"><h3>مكتبتي الدراسية</h3><input id="pgStudySearch" oninput="renderPhotoGroup('study')" placeholder="ابحث في الصور..." style="max-width:220px"/></div><div class="photo-gallery-grid" id="pgStudyList"></div></div></div></section>
 <section class="section" id="photoPersonal"><h2>👤 الصور الشخصية</h2><div class="notice">احتفظ بصورك الشخصية والصور التي تحبها في مكان خاص ومنظم.</div><div class="split"><div class="card"><h3>إضافة صورة شخصية</h3><label>عنوان الصورة</label><input id="pgPersonalTitle" placeholder="اكتب عنواناً للصورة"/><label>التاريخ</label><input id="pgPersonalDate" type="date"/><label>وصف أو ملاحظات</label><textarea id="pgPersonalNote"></textarea><label>اختر الصور</label><input accept="image/*" id="pgPersonalFiles" multiple="" type="file"/><div class="actions"><button onclick="savePhotoGroup('personal')">حفظ الصور الشخصية</button></div></div><div class="card"><div class="photo-gallery-head"><h3>أرشيف الصور الشخصية</h3><input id="pgPersonalSearch" oninput="renderPhotoGroup('personal')" placeholder="ابحث في الصور..." style="max-width:220px"/></div><div class="photo-gallery-grid" id="pgPersonalList"></div></div></div></section>
 <section class="section" id="photoMemories"><h2>💛 صور الذكريات</h2><div class="notice">اجمع صور المناسبات والرحلات والأيام الجميلة واللحظات التي تريد الاحتفاظ بها.</div><div class="split"><div class="card"><h3>إضافة ذكرى مصورة</h3><label>عنوان الذكرى</label><input id="pgMemoryTitle" placeholder="مثلاً: يوم مميز لا يُنسى"/><label>تاريخ الذكرى</label><input id="pgMemoryDate" type="date"/><label>القصة أو التفاصيل</label><textarea id="pgMemoryNote" placeholder="اكتب ما تريد تذكره عن هذه اللحظة"></textarea><label>اختر الصور</label><input accept="image/*" id="pgMemoryFiles" multiple="" type="file"/><div class="actions"><button onclick="savePhotoGroup('memory')">حفظ الذكريات</button></div></div><div class="card"><div class="photo-gallery-head"><h3>ألبوم الذكريات</h3><input id="pgMemorySearch" oninput="renderPhotoGroup('memory')" placeholder="ابحث في الذكريات..." style="max-width:220px"/></div><div class="photo-gallery-grid" id="pgMemoryList"></div></div></div></section>
-<section class="section" id="studyGallery"><h2>🖼️ المعرض الدراسي</h2><div class="notice">مكتبة بصرية لمخططاتك ورسوماتك التعليمية والصور التي أولّدها لك. احفظ الصورة من المحادثة إلى جهازك، ثم أضفها هنا لتبقى مرتبة حسب المادة ويمكنك مراجعتها دون إنترنت على هذا المتصفح.</div><div class="split"><div class="card"><h3>إضافة صورة تعليمية</h3><label>عنوان الصورة</label><input id="sgTitle" placeholder="مثلاً: دورة حياة الخلية أو مبادئ الموازنة"/><div class="formgrid"><div><label>المادة</label><select id="sgSubject"><option>المحاسبة</option><option>الاقتصاد</option><option>الإدارة</option><option>الرياضيات</option><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>اللغة الألمانية</option><option>اللغة الفرنسية</option><option>اللغة الكردية</option><option>علوم عامة</option><option>أخرى</option></select></div><div><label>التاريخ</label><input id="sgDate" type="date"/></div></div><label>شرح أو ملاحظات</label><textarea id="sgNote" placeholder="ما الفكرة التي تشرحها الصورة؟"></textarea><label>اختر صورة أو أكثر</label><input accept="image/*" id="sgFiles" multiple="" type="file"/><div class="actions"><button onclick="saveStudyImages()">إضافة إلى المعرض</button></div><p class="muted">تُحفظ الصور داخل مخزن المتصفح المحلي، وليس داخل ملف النسخة الاحتياطية JSON. لا تمسح بيانات المتصفح قبل تصدير صورك أو الاحتفاظ بنسخ منها.</p></div><div class="card"><h3>مكتبتك البصرية</h3><div class="formgrid"><div><label>ابحث عن صورة</label><input id="sgSearch" oninput="renderStudyImages()" placeholder="عنوان، مادة، شرح..."/></div><div><label>تصفية حسب المادة</label><select id="sgFilter" onchange="renderStudyImages()"><option value="">كل المواد</option><option>المحاسبة</option><option>الاقتصاد</option><option>الإدارة</option><option>الرياضيات</option><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>اللغة الألمانية</option><option>اللغة الفرنسية</option><option>اللغة الكردية</option><option>علوم عامة</option><option>أخرى</option></select></div></div><div class="study-gallery-grid" id="studyGalleryList"><div class="empty">أضف أول صورة تعليمية لتبدأ مكتبتك</div></div></div></div></section>
-<section class="section" id="words"><h2>دفتر المفردات واللغة</h2><div class="split"><div class="card"><h3>إضافة مفردة أو بيت شعر</h3><label>النوع</label><select id="wType"><option value="English">إنجليزي</option><option value="Arabic">عربي / بلاغة</option><option value="Poetry">بيت شعر / حكمة</option></select><label>📅 تاريخ الحفظ</label><input id="wDate" type="date"/><label>الكلمة أو النص</label><input id="wTerm" placeholder="اكتب الكلمة أو البيت"/><label>المعنى أو الترجمة</label><textarea id="wMeaning" placeholder="المعنى، النطق، مثال..."></textarea><div class="actions"><button onclick="addWord()">حفظ في دفتري</button></div></div><div class="card"><h3>مفرداتي المحفوظة</h3><div class="list" id="wordList"></div></div></div></section>
+<section class="section" id="studyGallery"><h2>🖼️ المعرض الدراسي</h2><div class="notice">مكتبة بصرية لمخططاتك ورسوماتك التعليمية والصور التي أولّدها لك. احفظ الصورة من المحادثة إلى جهازك، ثم أضفها هنا لتبقى مرتبة حسب المادة ويمكنك مراجعتها دون إنترنت على هذا المتصفح.</div><div class="split"><div class="card"><h3>إضافة صورة تعليمية</h3><label>عنوان الصورة</label><input id="sgTitle" placeholder="مثلاً: دورة حياة الخلية أو مبادئ الموازنة"/><div class="formgrid"><div><label>المادة</label><select id="sgSubject"><option>المحاسبة</option><option>الاقتصاد</option><option>الإدارة</option><option>الرياضيات</option><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>اللغة الألمانية</option><option>اللغة الفرنسية</option><option>اللغة الكردية</option><option>علوم عامة</option><option>أخرى</option></select></div><div><label>التاريخ</label><input id="sgDate" type="date"/></div></div><label>شرح أو ملاحظات</label><textarea id="sgNote" placeholder="ما الفكرة التي تشرحها الصورة؟"></textarea><label>اختر صورة أو أكثر</label><input accept="image/*" id="sgFiles" multiple="" type="file"/><div class="actions"><button onclick="saveStudyImages()">إضافة إلى المعرض</button></div><p class="muted">تُحفظ الصور داخل مخزن المتصفح المحلي، وليس داخل ملف النسخة الاحتياطية JSON. لا تمسح بيانات المتصفح قبل تصدير صورك أو الاحتفاظ بنسخ منها.</p></div><div class="card"><h3>مكتبتك البصرية</h3><div class="formgrid"><div><label>ابحث عن صورة</label><input id="sgSearch" oninput="renderStudyImages()" placeholder="عنوان، مادة، شرح..."/></div><div><label>تصفية حسب المادة</label><select id="sgFilter" onchange="renderStudyImages()"><option value="">كل المواد</option><option>المحاسبة</option><option>الاقتصاد</option><option>الإدارة</option><option>الرياضيات</option><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>اللغة الألمانية</option><option>اللغة الفرنسية</option><option>اللغة الكردية</option><option>علوم عامة</option><option>أخرى</option></select></div></div><div class="study-gallery-grid" id="studyGalleryList"><div class="empty">أضف أول صورة تعليمية لتبدأ مكتبتك</div></div></div></div></section><section class="section" id="words"><h2>دفتر المفردات واللغة</h2><div class="split"><div class="card"><h3>إضافة مفردة أو بيت شعر</h3><label>النوع</label><select id="wType"><option value="English">إنجليزي</option><option value="Arabic">عربي / بلاغة</option><option value="Poetry">بيت شعر / حكمة</option></select><label>📅 تاريخ الحفظ</label><input id="wDate" type="date"/><label>الكلمة أو النص</label><input id="wTerm" placeholder="اكتب الكلمة أو البيت"/><label>المعنى أو الترجمة</label><textarea id="wMeaning" placeholder="المعنى، النطق، مثال..."></textarea><div class="actions"><button onclick="addWord()">حفظ في دفتري</button></div></div><div class="card"><h3>مفرداتي المحفوظة</h3><div class="list" id="wordList"></div></div></div></section>
 <section class="section" id="habits"><h2>العادات والاستمرارية</h2><div class="split"><div class="card"><h3>إضافة عادة</h3><label>اسم العادة</label><input id="hName" placeholder="مثلاً: قراءة 20 دقيقة"/><div class="actions"><button onclick="addHabit()">إضافة عادة</button></div><p class="muted">علّم العادة عند إنجازها اليوم. يتم حفظ تاريخ الإنجاز.</p></div><div class="card"><h3>عاداتك اليومية</h3><div class="list" id="habitList"></div></div></div></section>
 <section class="section" id="featuredVideos"><h2>▶️ فيديوهاتي المميزة</h2><div class="notice">احفظ روابط الفيديوهات التي تريد الرجوع إليها: محاضرات، شروحات، وثائقيات، إلهام ومحتوى تحبه. أضف رابط YouTube أو أي رابط فيديو، ويمكنك تعديل بياناته لاحقاً.</div><div class="split"><div class="card"><h3>إضافة فيديو مميز</h3><label>عنوان الفيديو</label><input id="fvTitle" placeholder="مثلاً: شرح مبادئ المحاسبة"/><label>رابط الفيديو</label><input id="fvUrl" placeholder="https://..." type="url"/><label>التصنيف</label><select id="fvCategory"><option>تعليمي ودراسي</option><option>ثقافة عامة ووثائقيات</option><option>تحفيز وتطوير الذات</option><option>مونتاج وتصميم</option><option>ترفيه</option><option>أخرى</option></select><label>ملاحظات (اختياري)</label><textarea id="fvNote" placeholder="ليش تريد تحتفظ بهذا الفيديو؟"></textarea><div class="actions"><button onclick="addFeaturedVideo()">حفظ الفيديو</button></div></div><div class="card"><h3>مكتبتي المرئية</h3><input id="fvSearch" oninput="renderFeaturedVideos()" placeholder="ابحث عن فيديو..."/><div class="list" id="featuredVideoList"></div></div></div></section>
 <section class="section" id="tasks"><h2>المهام اليومية <span class="gold">✦</span></h2><div class="split"><div class="card"><h3>أضف شيئاً تريد إنجازه</h3><label>المهمة</label><input id="tTitle" placeholder="مثلاً: مراجعة محاضرة المحاسبة"/><div class="formgrid"><div><label>📅 تاريخ المهمة</label><input id="tDate" onchange="syncTaskViewFromForm()" type="date"/></div><div><label>الأولوية</label><select id="tPriority"><option value="عادية">عادية</option><option value="مهمة">مهمة</option><option value="عاجلة">عاجلة</option></select></div></div><label>تفاصيل (اختياري)</label><input id="tDetail" placeholder="ملاحظات قصيرة"/><div class="actions"><button onclick="addTask()">إضافة المهمة</button></div></div><div class="card compact"><h3>📅 صفحة مهام اليوم المحدد</h3><div class="notice">اختر أي تاريخ حتى تنتقل إلى صفحة ذلك اليوم وحده. مهام بقية الأيام تبقى محفوظة.</div><label for="taskViewDate">التاريخ الذي تريد عرضه</label><input id="taskViewDate" onchange="selectTaskDate()" type="date"/><div class="actions"><button class="secondary" onclick="shiftTaskDate(-1)">◀ اليوم السابق</button><button class="secondary" onclick="setTaskDateToday()">اليوم</button><button class="secondary" onclick="shiftTaskDate(1)">اليوم التالي ▶</button></div><h3 id="taskDayHeading" style="margin-top:16px">مهام هذا اليوم</h3><div class="muted" id="taskDaySummary"></div><p class="muted">ضع علامة ✓ عند إنجاز المهمة. يمكنك تعديلها أو نقلها إلى تاريخ آخر.</p><div class="formgrid"><div><label>عرض المهام</label><select id="taskFilter" onchange="renderTasks()"><option value="date">هذا اليوم فقط</option><option value="all">كل الأيام</option><option value="open">غير المنجزة</option><option value="done">المنجزة</option></select></div></div><div class="list" id="taskList"></div></div></div></section>
@@ -1463,7 +1444,7 @@ function saveYearReview(){let y=+$('yrYear').value||new Date().getFullYear();db.
 function addQuote(){let quote=$('qtText').value.trim();if(!quote)return alert('اكتب الاقتباس');db.quotes.push({date:$('qtDate').value||today(),quote,author:$('qtAuthor').value,why:$('qtWhy').value});$('qtText').value=$('qtAuthor').value=$('qtWhy').value='';save()}
 function addOpinion(){let topic=$('opTopic').value.trim();if(!topic)return alert('اكتب الموضوع');db.opinions.push({date:$('opDate').value||today(),topic,a:$('opA').value,b:$('opB').value,mine:$('opMine').value});$('opTopic').value=$('opA').value=$('opB').value=$('opMine').value='';save()}
 function addCV(){let title=$('cvTitle').value.trim();if(!title)return alert('اكتب العنوان');db.cv.push({date:$('cvDate').value||today(),title,type:$('cvType').value,detail:$('cvDetail').value});$('cvTitle').value=$('cvDetail').value='';save()}
-function printCV(){let w=window.open('','_blank');if(!w)return alert('اسمح بفتح النوافذ للطباعة');w.document.write('<html dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية</title><body style="font-family:Tahoma;padding:30px"><h1>السيرة الذاتية والملف المهني</h1>'+db.cv.map(x=>'<h3>'+esc(x.title)+'</h3><p>'+esc(x.type)+' · '+esc(x.date)+'</p><p>'+esc(x.detail)+'</p>').join('')+'\n\n\n</body></html>');w.document.close();w.print()}
+function printCV(){let w=window.open('','_blank');if(!w)return alert('اسمح بفتح النوافذ للطباعة');w.document.write('<html dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية</title><body style="font-family:Tahoma;padding:30px"><h1>السيرة الذاتية والملف المهني</h1>'+db.cv.map(x=>'<h3>'+esc(x.title)+'</h3><p>'+esc(x.type)+' · '+esc(x.date)+'</p><p>'+esc(x.detail)+'</p>').join('')+'\n\n\n\n\n\n\n</body></html>');w.document.close();w.print()}
 function renderFinal(){
 $('quoteList').innerHTML=db.quotes.slice().reverse().map((x,j)=>`<div class="item"><div><b>“${esc(x.quote)}”</b><br><small>📅 ${esc(x.date)} · ${esc(x.author)}<br>${esc(x.why)}</small></div><button class="danger" onclick="del('quotes',${db.quotes.length-1-j})">×</button></div>`).join('')||'<div class="empty">احفظ الكلمات التي تريد العودة إليها</div>';
 $('opinionList').innerHTML=db.opinions.slice().reverse().map((x,j)=>`<div class="item"><div><b>${esc(x.topic)}</b><br><small>📅 ${esc(x.date)}<br>الرأي الأول: ${esc(x.a)}<br>الرأي الثاني: ${esc(x.b)}<br>خلاصتي: ${esc(x.mine)}</small></div><button class="danger" onclick="del('opinions',${db.opinions.length-1-j})">×</button></div>`).join('')||'<div class="empty">قارن بين الآراء لتبني رأيك الخاص</div>';
@@ -1719,10 +1700,10 @@ const HUBS={
 'personalStats':{title:'الإحصائيات الشخصية',kind:'مؤشر'},
 'financialGoals':{title:'الأهداف المالية',kind:'هدف مالي'}
 };
-function renderHub(key){const box=document.getElementById(key+'List');if(!box)return;const rows=db[key]||[],q=(document.getElementById(key+'Search')?.value||'').toLowerCase();document.getElementById(key+'Count').textContent=rows.length;const filtered=rows.map((x,i)=>({x,i})).filter(({x})=>[x.studentName,x.title,x.date,x.meta,x.detail].join(' ').toLowerCase().includes(q));box.innerHTML=filtered.map(({x,i})=>`<div class="item"><div style="flex:1;min-width:0">${x.studentName ? '<b>👤 '+esc(x.studentName)+'</b><br>' : ''}<b>${esc(x.title||'—')}</b><br><small>📅 ${esc(x.date||'—')} · ${esc(x.meta||'—')}</small>${x.detail?`<p>${esc(x.detail)}</p>`:''}</div><div class="actions"><button class="secondary" onclick="editHubItem('${key}',${i})">✏️ تعديل</button><button class="danger" onclick="deleteHubItem('${key}',${i})">حذف</button></div></div>`).join('')||'<div class="empty">لا توجد سجلات هنا بعد. أضف أول سجل من النموذج.</div>'}
+function renderHub(key){const box=document.getElementById(key+'List');if(!box)return;const rows=db[key]||[],q=(document.getElementById(key+'Search')?.value||'').toLowerCase();document.getElementById(key+'Count').textContent=rows.length;const filtered=rows.map((x,i)=>({x,i})).filter(({x})=>[x.title,x.date,x.meta,x.detail,x.studentName].join(' ').toLowerCase().includes(q));box.innerHTML=filtered.map(({x,i})=>`<div class="item"><div style="flex:1;min-width:0">${key==='attendanceLog'&&x.studentName?`<b>👤 ${esc(x.studentName)}</b><br>`:''}<b>${esc(x.title||'—')}</b><br><small>📅 ${esc(x.date||'—')} · ${esc(x.meta||'—')}</small>${x.detail?`<p>${esc(x.detail)}</p>`:''}</div><div class="actions"><button class="secondary" onclick="editHubItem('${key}',${i})">✏️ تعديل</button><button class="danger" onclick="deleteHubItem('${key}',${i})">حذف</button></div></div>`).join('')||'<div class="empty">لا توجد سجلات هنا بعد. أضف أول سجل من النموذج.</div>'}
 function renderNewHubs(){Object.keys(HUBS).filter(k=>k!=='uniSchedule').forEach(renderHub);renderUniSchedule()}
-function addHubItem(key){const title=document.getElementById(key+'Title').value.trim();if(!title)return alert('اكتب العنوان أولاً');db[key].unshift({title,studentName:key==='attendanceLog'?(document.getElementById('attendanceLogStudent')?.value.trim()||''):'',date:document.getElementById(key+'Date').value.trim(),meta:document.getElementById(key+'Meta').value.trim(),detail:document.getElementById(key+'Detail').value.trim(),createdAt:new Date().toISOString()});['Title','Date','Meta','Detail'].forEach(x=>document.getElementById(key+x).value='');if(key==='attendanceLog'&&document.getElementById('attendanceLogStudent'))document.getElementById('attendanceLogStudent').value='';save();renderHub(key)}
-function editHubItem(key,i){const x=db[key]?.[i];if(!x)return;const title=prompt('تعديل العنوان',x.title||'');if(title===null)return;if(!title.trim())return alert('العنوان لا يمكن أن يكون فارغاً');const date=prompt('تعديل التاريخ / الوقت',x.date||'');if(date===null)return;const meta=prompt('تعديل التصنيف / القيمة',x.meta||'');if(meta===null)return;const detail=prompt('تعديل التفاصيل',x.detail||'');if(detail===null)return;let studentName=x.studentName||'';if(key==='attendanceLog'){studentName=prompt('تعديل اسم الطالب',studentName);if(studentName===null)return;}Object.assign(x,{title:title.trim(),date,meta,detail,studentName});save();renderHub(key)}
+function addHubItem(key){const title=document.getElementById(key+'Title').value.trim();if(!title)return alert('اكتب العنوان أولاً');const studentName=key==='attendanceLog'?(document.getElementById('attendanceLogStudent')?.value.trim()||''):'';if(key==='attendanceLog'&&!studentName)return alert('اكتب اسم الطالب أولاً');db[key].unshift({title,date:document.getElementById(key+'Date').value.trim(),meta:document.getElementById(key+'Meta').value.trim(),detail:document.getElementById(key+'Detail').value.trim(),...(key==='attendanceLog'?{studentName}:{}),createdAt:new Date().toISOString()});['Title','Date','Meta','Detail'].forEach(x=>document.getElementById(key+x).value='');if(key==='attendanceLog'&&document.getElementById('attendanceLogStudent'))document.getElementById('attendanceLogStudent').value='';save();renderHub(key)}
+function editHubItem(key,i){const x=db[key]?.[i];if(!x)return;let studentName=x.studentName||'';if(key==='attendanceLog'){studentName=prompt('تعديل اسم الطالب',studentName);if(studentName===null)return;if(!studentName.trim())return alert('اسم الطالب مطلوب');}const title=prompt('تعديل العنوان',x.title||'');if(title===null)return;if(!title.trim())return alert('العنوان لا يمكن أن يكون فارغاً');const date=prompt('تعديل التاريخ / الوقت',x.date||'');if(date===null)return;const meta=prompt('تعديل التصنيف / القيمة',x.meta||'');if(meta===null)return;const detail=prompt('تعديل التفاصيل',x.detail||'');if(detail===null)return;Object.assign(x,{title:title.trim(),date,meta,detail,...(key==='attendanceLog'?{studentName:studentName.trim()}:{})});save();renderHub(key)}
 function deleteHubItem(key,i){if(!confirm('هل تريد حذف هذا السجل؟'))return;db.trash=db.trash||[];db.trash.push({type:key,item:db[key][i],deletedAt:new Date().toISOString()});db[key].splice(i,1);save();renderHub(key)}
 
 function renderFeaturedVideos(){const el=$('featuredVideoList');if(!el)return;const q=($('fvSearch')?.value||'').toLowerCase();const rows=(db.featuredVideos||[]).map((x,i)=>({x,i})).filter(o=>[o.x.title,o.x.category,o.x.note].join(' ').toLowerCase().includes(q));el.innerHTML=rows.map(({x,i})=>`<div class="item"><div style="flex:1;min-width:0"><b>${esc(x.title)}</b><br><small>${esc(x.category||'')} · ${esc(x.date||'')}</small>${x.note?`<p>${esc(x.note)}</p>`:''}<br><a href="${esc(x.url)}" target="_blank" rel="noopener">▶️ مشاهدة الفيديو ↗</a></div><div class="actions"><button class="secondary" onclick="editFeaturedVideo(${i})">✏️ تعديل</button><button class="danger" onclick="del('featuredVideos',${i})">حذف</button></div></div>`).join('')||'<div class="empty">لا توجد فيديوهات محفوظة بعد</div>'}
@@ -1854,7 +1835,7 @@ table th{background:#293b4b!important;color:#e1bd70!important}td,th{border-color
 </style>
 <div class="st-hero"><h2>🎓 مركز خدمات الطالب</h2><p>كل ما تحتاجه للدراسة في مكان واحد: ملفات المواد، حساب المعدل، متابعة الحضور، اختبارات قصيرة، مجموعات دراسة، وجدول المحاضرات.</p><div class="st-muted">ملاحظة: الأدوات الجديدة تحفظ سجلاتها محلياً على هذا الجهاز والمتصفح. تسجيل الدخول والدردشة الحاليان يبقيان كما هما.</div></div>
 <div class="st-grid">
-<button class="st-tab active" data-st-tab="library">📚 مكتبة المواد</button><button class="st-tab" data-st-tab="gpa">🧮 حاسبة المعدل</button><button class="st-tab" data-st-tab="attendance">📋 الحضور والغياب</button><button class="st-tab" data-st-tab="quiz">📝 بنك الأسئلة</button><button class="st-tab" data-st-tab="assignments">📨 الواجبات التفاعلية</button><button class="st-tab" data-st-tab="groups">👥 مجموعات الدراسة</button><button class="st-tab" data-st-tab="timetable">📅 الجدول الدراسي</button><button class="st-tab" data-st-tab="assistant">🤖 مساعد NEXUS</button>
+<button class="st-tab active" data-st-tab="library">📚 مكتبة المواد</button><button class="st-tab" data-st-tab="gpa">🧮 حاسبة المعدل</button><button class="st-tab" data-st-tab="attendance">📋 الحضور والغياب</button><button class="st-tab" data-st-tab="quiz">📝 بنك الأسئلة</button><button class="st-tab" data-st-tab="assignments">📨 الواجبات التفاعلية</button><button class="st-tab" data-st-tab="groups">👥 مجموعات الدراسة</button><button class="st-tab" data-st-tab="timetable">📅 الجدول الدراسي</button><button class="st-tab" data-st-tab="assistant">🤖 مساعد NEXUS</button><button class="st-tab" data-st-tab="feedback">💬 رأي الطالب</button>
 </div>
 <div class="card st-panel active" data-st-panel="library"><h3>📚 مكتبة المواد الدراسية</h3><p class="st-muted">أضف ملزمة أو محاضرة واربطها بالمادة والمرحلة. الملفات تحفظ في مساحة المتصفح على هذا الجهاز.</p><div class="st-row"><div><label>اسم المادة</label><input id="stFileSubject" placeholder="مثلاً: مبادئ المحاسبة"/></div><div><label>المرحلة</label><select id="stFileStage"><option>الأولى</option><option>الثانية</option><option>الثالثة</option><option>الرابعة</option></select></div><div><label>نوع الملف</label><select id="stFileType"><option>ملزمة</option><option>محاضرة</option><option>ملخص</option><option>كتاب</option><option>واجب</option></select></div></div><label>اختيار الملف (PDF أو صورة أو مستند)</label><input accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png,.txt" id="stFileInput" type="file"><button onclick="stAddFile()">إضافة إلى المكتبة</button><div class="st-list" id="stLibraryList"></div></input></div>
 <div class="card st-panel" data-st-panel="gpa"><h3>🧮 حاسبة المعدل</h3><p class="st-muted">أدخل درجة كل مادة من 100 وعدد وحداتها لحساب المعدل الموزون.</p><div class="st-row"><div><label>اسم المادة</label><input id="stGpaName" placeholder="اسم المادة"/></div><div><label>الدرجة من 100</label><input id="stGpaGrade" max="100" min="0" placeholder="85" type="number"/></div><div><label>الوحدات</label><input id="stGpaCredit" max="12" min="1" type="number" value="3"/></div><button onclick="stAddGrade()">إضافة الدرجة</button></div><div class="st-list" id="stGpaList"></div><div class="st-result" id="stGpaResult">المعدل: —</div><div class="st-muted" id="stGpaMeta"></div></div>
@@ -1862,21 +1843,51 @@ table th{background:#293b4b!important;color:#e1bd70!important}td,th{border-color
 <div class="card st-panel" data-st-panel="quiz"><h3>📝 بنك الأسئلة والاختبارات</h3><p class="st-muted">أنشئ أسئلة اختيار من متعدد لنفسك، ثم اختبر معلوماتك وشاهد نتيجتك.</p><div class="st-row"><div><label>المادة</label><input id="stQSubject" placeholder="المحاسبة"/></div><div><label>السؤال</label><input id="stQuestion" placeholder="اكتب السؤال"/></div></div><label>الخيارات (افصل بينها بعلامة | )</label><input id="stOptions" placeholder="الخيار الأول | الخيار الثاني | الخيار الثالث"/><div class="st-row"><div><label>رقم الإجابة الصحيحة</label><input id="stCorrect" min="1" type="number" value="1"/></div><button onclick="stAddQuestion()">حفظ السؤال</button><button class="secondary" onclick="stStartQuiz()">ابدأ الاختبار</button></div><div class="st-list" id="stQuizArea"></div><div class="st-list" id="stQuestionList"></div></div>
 <div class="card st-panel" data-st-panel="assignments"><h3>📨 الواجبات والاختبارات التفاعلية</h3>
 <p class="st-muted">انشر واجباً أو اختباراً ليظهر فوراً عند بقية الطلاب. يستطيع الطالب كتابة إجابته وإرسالها، ويمكن متابعة الإجابات والتسليمات من نفس المكان.</p>
-<div class="card" id="stAdminPublishBox" style="display:none;background:#172735;border:1px solid #49657b;margin:12px 0"><h4 style="color:#e1bd70;margin-top:0">✍️ لوحة المدير — نشر واجب أو اختبار جديد</h4>
-<div class="st-row"><div><label>عنوان الواجب / الاختبار</label><input id="stAssignTitle" placeholder="مثلاً: واجب قيود اليومية"/></div><div><label>المادة</label><input id="stAssignSubject" placeholder="مبادئ المحاسبة"/></div><div><label>النوع</label><select id="stAssignType"><option>واجب</option><option>اختبار قصير</option><option>سؤال للمناقشة</option></select></div></div>
-<label>السؤال والتعليمات</label><textarea id="stAssignBody" placeholder="اكتب السؤال أو المطلوب من الطالب بالتفصيل"></textarea>
-<div class="st-row"><div><label>آخر موعد للتسليم (اختياري)</label><input id="stAssignDue" type="date"/></div><div><label>الدرجة (اختياري)</label><input id="stAssignPoints" max="100" min="0" placeholder="10" type="number"/></div><button id="stPublishAssignment">📢 نشر للطلاب</button></div><p class="st-small">النشر محصور بحساب المدير المعتمد، ويجب تطبيق قواعد Firestore المرفقة لحماية الصلاحيات من خارج الواجهة.</p></div>
+<div class="card" id="nxAdminManagerPanel" style="background:#172735;border:1px solid #d6ad55;margin:12px 0">
+<h4 style="color:#e1bd70;margin-top:0">🔐 لوحة المدير الخاصة — NEXUS CAMPUS</h4>
+<p class="st-muted">سجّل الدخول بحساب المدير حتى تنشر الواجبات والاختبارات وتتابع تسليمات الطلاب. المنشورات تُحفظ في نفس Firebase الذي يقرأ منه موقع الطلاب.</p>
+<div id="nxAdminLoginArea">
+  <div class="st-row"><div><label>بريد المدير</label><input id="nxAdminEmail" type="email" autocomplete="username" placeholder="البريد المعتمد للمدير"></div>
+  <div><label>كلمة مرور المدير</label><input id="nxAdminPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div>
+  <button id="nxAdminLoginBtn" type="button">دخول المدير</button></div>
+  <p class="st-small" id="nxAdminAuthStatus">يلزم إنشاء حساب بريد/كلمة مرور للمدير في Firebase Authentication مرة واحدة.</p>
+</div>
+<div id="nxAdminTools" style="display:none">
+  <div class="st-row" style="align-items:center;justify-content:space-between"><b id="nxAdminWelcome" style="color:#e1bd70">المدير متصل</b><button class="secondary" id="nxAdminLogoutBtn" type="button">تسجيل خروج المدير</button></div>
+  <div class="st-row"><div><label>عنوان الواجب / الاختبار</label><input id="nxAdminTitle" placeholder="مثلاً: واجب قيود اليومية"></div>
+  <div><label>المادة</label><input id="nxAdminSubject" placeholder="مبادئ المحاسبة"></div>
+  <div><label>النوع</label><select id="nxAdminType"><option>واجب</option><option>اختبار قصير</option><option>سؤال للمناقشة</option></select></div></div>
+  <label>السؤال والتعليمات</label><textarea id="nxAdminBody" placeholder="اكتب السؤال أو المطلوب من الطالب بالتفصيل"></textarea>
+  <div class="st-row"><div><label>آخر موعد للتسليم</label><input id="nxAdminDue" type="date"></div><div><label>الدرجة</label><input id="nxAdminPoints" type="number" min="0" max="100" placeholder="10"></div><button id="nxAdminPublishBtn" type="button">📢 نشر للطلاب</button></div>
+  <p class="st-small" id="nxAdminPublishStatus"></p>
+  <h4>📥 تسليمات الطلاب</h4><div id="nxAdminSubmissions" class="st-list"><div class="st-muted">بانتظار تحميل التسليمات...</div></div>
+  <h4 style="margin-top:22px">💬 آراء الطلاب ومقترحاتهم</h4><p class="st-small">هنا تظهر جميع الاقتراحات العامة. يمكنك متابعة حالتها أو حذف المحتوى غير المناسب؛ والتعليقات ظاهرة للطلاب أيضاً.</p><div id="nxAdminFeedbackList" class="st-list"><div class="st-muted">بانتظار تحميل آراء الطلاب...</div></div>
+</div>
+</div>
+<style>
+#nxAdminManagerPanel input,#nxAdminManagerPanel textarea,#nxAdminManagerPanel select{width:100%}
+#nxAdminManagerPanel .st-row>div{flex:1;min-width:180px}
+#nxAdminManagerPanel button{white-space:nowrap}
+</style>
 <h4>📚 المنشورات المتاحة للطلاب</h4><div class="st-list" id="stAssignmentsList"><div class="st-muted">بانتظار الاتصال بالخادم...</div></div>
 <div class="st-list" id="stAssignmentSubmissions"></div></div>
 <div class="card st-panel" data-st-panel="groups"><h3>👥 مجموعات الدراسة</h3><p class="st-muted">أنشئ مجموعات حسب المادة والمرحلة، وأضف وصفاً أو هدفاً للمجموعة. (المجموعات حالياً محفوظة محلياً وليست غرفاً مشتركة عبر الإنترنت).</p><div class="st-row"><div><label>اسم المجموعة</label><input id="stGroupName" placeholder="مجموعة محاسبة 1"/></div><div><label>المادة</label><input id="stGroupSubject" placeholder="مبادئ المحاسبة"/></div><div><label>المرحلة</label><select id="stGroupStage"><option>الأولى</option><option>الثانية</option><option>الثالثة</option><option>الرابعة</option></select></div><button onclick="stAddGroup()">إنشاء مجموعة</button></div><div class="st-list" id="stGroupsList"></div></div>
 <div class="card st-panel" data-st-panel="timetable"><h3>📅 جدولي الدراسي</h3><div class="st-row"><div><label>اليوم</label><select id="stDay"><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option></select></div><div><label>الوقت</label><input id="stTime" type="time"/></div><div><label>المادة</label><input id="stSubject" placeholder="اسم المادة"/></div><div><label>القاعة / التدريسي</label><input id="stRoom" placeholder="قاعة 2"/></div><button onclick="stAddLecture()">إضافة محاضرة</button></div><div class="st-list" id="stTimetableList"></div></div>
 <div class="card st-panel" data-st-panel="assistant"><h3>🤖 مساعد NEXUS الذكي</h3><p class="st-muted">اسأل عن المحاضرات والمحاسبة والمواد الدراسية، وسيجيبك المساعد مباشرة. لا تكتب معلومات شخصية أو كلمات مرور.</p><div id="stAiChatLog" aria-live="polite" style="min-height:170px;max-height:360px;overflow:auto;display:flex;flex-direction:column;gap:10px;padding:12px;background:#0c1720;border:1px solid #34505d;border-radius:14px"><div class="st-item" style="display:block">أهلاً بك! أنا مساعد NEXUS الدراسي. اكتب سؤالك وسأحاول مساعدتك.</div></div><label for="stAiQuestion">سؤالك</label><textarea id="stAiQuestion" rows="3" placeholder="مثلاً: اشرح لي قيود اليومية مع مثال..."></textarea><div class="st-row"><button id="stAiSend" type="button" onclick="stSendAIQuestion()">إرسال السؤال</button><button class="secondary" type="button" onclick="stClearAIChat()">مسح المحادثة</button></div><p class="st-small">قد يخطئ الذكاء الاصطناعي؛ راجع المعلومات المهمة مع المدرّس أو مصدر المادة.</p><details style="margin-top:12px"><summary style="cursor:pointer;color:#9edbd5">أدوات المذاكرة السريعة</summary><label>المادة أو الموضوع</label><input id="stAiTopic" placeholder="مثلاً: قيود اليومية في المحاسبة"/><div class="st-row"><div><label>الوقت المتاح بالدقائق</label><input id="stAiMinutes" min="10" type="number" value="60"/></div><div><label>نوع المساعدة</label><select id="stAiMode"><option value="plan">خطة مذاكرة</option><option value="review">أسئلة مراجعة ذاتية</option><option value="summary">قالب تلخيص</option></select></div><button onclick="stGenerateStudyHelp()">إنشاء المساعدة</button></div><div class="notice" id="stAiOutput" style="margin-top:14px">اكتب موضوعك واختر نوع المساعدة.</div></details></div>
+<div class="card st-panel" data-st-panel="feedback">
+<h3>💬 رأي الطالب</h3>
+<p class="st-muted">مساحتك لطرح المشاكل التي تواجهك واقتراح الإضافات والتحسينات التي تجعل NEXUS أفضل للجميع. تصل ملاحظتك مباشرة إلى لوحة المدير.</p>
+<div class="st-row"><div><label for="nxFeedbackType">نوع الملاحظة</label><select id="nxFeedbackType"><option value="مشكلة تقنية">مشكلة تقنية</option><option value="اقتراح إضافة">اقتراح إضافة</option><option value="شكوى">شكوى</option><option value="ملاحظة عامة">ملاحظة عامة</option></select></div><div><label for="nxFeedbackTitle">عنوان مختصر</label><input id="nxFeedbackTitle" maxlength="100" placeholder="مثلاً: لا أستطيع فتح مكتبة المواد"></div></div>
+<label for="nxFeedbackDetails">اشرح المشكلة أو الإضافة التي تريدها</label><textarea id="nxFeedbackDetails" rows="5" maxlength="2000" placeholder="اكتب التفاصيل، ومتى تظهر المشكلة، وما الذي تقترح إضافته..."></textarea>
+<div class="st-row" style="align-items:center"><button id="nxFeedbackSend" type="button">📨 إرسال رأيي للمدير</button><span id="nxFeedbackStatus" class="st-small" aria-live="polite">ملاحظتك تصل إلى المدير للمراجعة.</span></div>
+<h4 style="margin-top:22px">🌐 اقتراحات الطلاب للجميع</h4><p class="st-small">هذه مساحة عامة؛ جميع الطلاب يستطيعون مشاهدة الاقتراحات والإعجاب والتعليق عليها.</p><div id="nxPublicFeedbackList" class="st-list"><div class="st-muted">بانتظار تحميل اقتراحات الطلاب...</div></div><h4 style="margin-top:20px">📌 ملاحظاتي السابقة</h4><div id="nxMyFeedbackList" class="st-list"><div class="st-muted">سجّل الدخول لعرض ملاحظاتك.</div></div>
+</div>
 </section>
 <script type="module">
 /* NEXUS CAMPUS 8.1 — Integrated Workspace */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInAnonymously, signInWithEmailAndPassword, updateProfile, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInAnonymously, updateProfile, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
 import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-ai.js";
 
@@ -1923,28 +1934,16 @@ window.nexusCloudSaveProfile = async function(profile) {
 
 function showAuth(user) {
   currentUser = user || null;
-  const isAdmin = !!user && String(user.email || "").toLowerCase() === "alirsool1986a@gmail.com";
-  window.nexusIsAdmin = isAdmin;
-  const name = user?.displayName || (isAdmin ? "المدير" : "");
-  if (el("nxAuthStatus")) el("nxAuthStatus").textContent = user ? (isAdmin ? "مدير النظام · " + user.email : `مسجل الدخول باسم ${name || "طالب"}`) : "لم يتم تسجيل الدخول";
+  const name = user?.displayName || "";
+  if (el("nxAuthStatus")) el("nxAuthStatus").textContent = user ? `مسجل الدخول باسم ${name || "طالب"}` : "لم يتم تسجيل الدخول";
   if (el("nxSignOut")) el("nxSignOut").hidden = !user;
-  if (el("nxOpenLogin")) el("nxOpenLogin").textContent = user ? (isAdmin ? "حساب المدير" : "تغيير اسم الطالب") : "دخول الطالب / المدير";
+  if (el("nxOpenLogin")) el("nxOpenLogin").textContent = user ? "تغيير اسم الطالب" : "دخول باسم الطالب";
   if (el("nxChatInput")) el("nxChatInput").disabled = !user;
   if (el("nxSendMessage")) el("nxSendMessage").disabled = !user;
-  const adminBox = el("stAdminPublishBox");
-  if (adminBox) adminBox.style.display = isAdmin ? "block" : "none";
   if (stopMessages) { stopMessages(); stopMessages = null; }
-  if (user && store) {
-    listenToMessages();
-    syncStudentProfile(user).catch(e => status("تم الدخول، لكن تعذرت مزامنة الملف الجامعي: " + e.message, true));
-    startAssignmentFeeds(); // مزامنة فورية للواجبات والتسليمات من نفس قاعدة بيانات الطلاب
-  } else {
-    if (stopAssignments) { stopAssignments(); stopAssignments = null; }
-    if (stopSubmissions) { stopSubmissions(); stopSubmissions = null; }
-    liveAssignments = []; liveSubmissions = [];
-  }
+  if (user && store) { listenToMessages(); syncStudentProfile(user).catch(e => status("تم الدخول، لكن تعذرت مزامنة الملف الجامعي: " + e.message, true)); }
   if (!user && el("nxChatMessages")) el("nxChatMessages").innerHTML = '<div class="empty">سجّل الدخول باسمك حتى تشاهد محادثات الطلاب</div>';
-  if (el("nxLoginOverlay")) el("nxLoginOverlay").style.display = (!user || (document.documentElement.dataset.nxManager === "true" && !isAdmin)) ? "flex" : "none";
+  if (el("nxLoginOverlay")) el("nxLoginOverlay").style.display = (!user || !name) ? "flex" : "none";
 }
 function listenToMessages() {
   const q = query(collection(store, "campusMessages"), orderBy("createdAt", "desc"), limit(100));
@@ -1985,32 +1984,6 @@ el("nxOpenLogin")?.addEventListener("click", () => {
   el("nxLoginOverlay").style.display = "flex";
 });
 el("nxCloseLogin")?.addEventListener("click", () => el("nxLoginOverlay").style.display = "none");
-el("nxAdminLoginBtn")?.addEventListener("click", async () => {
-  const email = (el("nxAdminEmail")?.value || "").trim().toLowerCase();
-  const password = el("nxAdminPassword")?.value || "";
-  if (email !== "alirsool1986a@gmail.com") return status("هذا البريد غير مخوّل لدخول لوحة الإدارة.", true);
-  if (!password) return status("أدخل كلمة مرور حساب المدير.", true);
-  if (!auth) return status("خدمة تسجيل الدخول غير متاحة حالياً.", true);
-  const btn = el("nxAdminLoginBtn"); btn.disabled = true;
-  try {
-    const credential = await signInWithEmailAndPassword(auth, email, password);
-    if (String(credential.user.email || "").toLowerCase() !== "alirsool1986a@gmail.com") {
-      await signOut(auth);
-      throw new Error("الحساب لا يملك صلاحية المدير.");
-    }
-    currentUser = credential.user;
-    el("nxLoginOverlay").style.display = "none";
-    showAuth(currentUser);
-    status("تم تسجيل دخول المدير بنجاح.");
-  } catch(e) {
-    const code = e.code || "";
-    let msg = e.message || "تعذر تسجيل دخول المدير.";
-    if (code === "auth/user-not-found" || code === "auth/invalid-credential") msg = "بيانات الدخول غير صحيحة، أو أن حساب المدير غير منشأ في Firebase Authentication.";
-    if (code === "auth/operation-not-allowed") msg = "فعّل Email/Password من Firebase Authentication → Sign-in method.";
-    if (code === "auth/network-request-failed") msg = "تحقق من اتصال الإنترنت ثم حاول مرة أخرى.";
-    status("تعذر دخول المدير: " + msg, true);
-  } finally { btn.disabled = false; }
-});
 el("nxLoginBtn")?.addEventListener("click", async () => {
   const name = el("nxAuthName").value.trim();
   if (!name) return status("اكتب اسم الطالب أولاً.", true);
@@ -2023,8 +1996,7 @@ el("nxLoginBtn")?.addEventListener("click", async () => {
       const credential = await signInAnonymously(auth);
       user = credential.user;
     }
-    await updateProfile(user, {displayName:name});
-    currentUser = auth.currentUser;
+    await updateProfile(user, {displayName:name});    currentUser = auth.currentUser;
     el("nxLoginOverlay").style.display = "none";
     showAuth(currentUser);
     status(`أهلاً ${name}، أنت الآن داخل NEXUS.`);
@@ -2297,17 +2269,8 @@ window.nxSubmitAssignment=async function(id){
  catch(e){alert('تعذر إرسال الإجابة: '+e.message+' — تحقق من Firestore Rules.');}
 };
 window.nxShowSubmissions=function(id){renderSubmissions(id);};
-el('stPublishAssignment')?.addEventListener('click',async()=>{
- if(!currentUser||!store)return alert('سجّل الدخول قبل النشر.');
- if(!window.nexusIsAdmin || String(currentUser.email||'').toLowerCase()!=='alirsool1986a@gmail.com')return alert('النشر متاح لحساب المدير فقط.');
- const title=el('stAssignTitle').value.trim(),subject=el('stAssignSubject').value.trim(),body=el('stAssignBody').value.trim();
- if(!title||!body)return alert('اكتب عنوان الواجب والسؤال أو التعليمات.');
- const btn=el('stPublishAssignment');btn.disabled=true;
- try{await addDoc(collection(store,'studentAssignments'),{title,subject,type:el('stAssignType').value,body,dueDate:el('stAssignDue').value,points:el('stAssignPoints').value,publisher:currentUser.displayName||'مدرس',publisherUid:currentUser.uid,createdAt:serverTimestamp()});
- ['stAssignTitle','stAssignSubject','stAssignBody','stAssignDue','stAssignPoints'].forEach(id=>el(id).value='');alert('تم نشر الواجب، وسيظهر للطلاب المتصلين مباشرة.');}
- catch(e){alert('تعذر نشر الواجب: '+e.message+' — تحقق من Firestore Rules.');}
- finally{btn.disabled=false;}
-});
+// Manager build: publishing is handled only by the authenticated administrator module below.
+el('stPublishAssignment')?.addEventListener('click',()=>alert('النشر متاح من لوحة المدير بعد تسجيل الدخول بحساب المدير.'));
 function startAssignmentFeeds(){
  if(!store||!currentUser)return;
  if(stopAssignments)stopAssignments();if(stopSubmissions)stopSubmissions();
@@ -2329,7 +2292,7 @@ onAuthStateChanged(auth, user=>{if(user){startAssignmentFeeds();}else{if(stopAss
  const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(data))}catch(e){alert('مساحة التخزين ممتلئة؛ احذف بعض الملفات أو السجلات.')}};
  const list=(id,html)=>{const n=$(id);if(n)n.innerHTML=html};
  function activate(name){root.querySelectorAll('[data-st-tab]').forEach(b=>b.classList.toggle('active',b.dataset.stTab===name));root.querySelectorAll('[data-st-panel]').forEach(p=>p.classList.toggle('active',p.dataset.stPanel===name));
-  if(name==='library')renderFiles();if(name==='gpa')renderGrades();if(name==='attendance')renderAttendance();if(name==='quiz')renderQuestions();if(name==='groups')renderGroups();if(name==='timetable')renderLectures();if(name==='assignments'&&window.nxRefreshAssignments)window.nxRefreshAssignments();
+  if(name==='library')renderFiles();if(name==='gpa')renderGrades();if(name==='attendance')renderAttendance();if(name==='quiz')renderQuestions();if(name==='groups')renderGroups();if(name==='timetable')renderLectures();if(name==='feedback'&&window.nxLoadMyFeedback)window.nxLoadMyFeedback();if(name==='assignments'&&window.nxRefreshAssignments)window.nxRefreshAssignments();
  }
  root.addEventListener('click',e=>{const b=e.target.closest('[data-st-tab]');if(b){e.preventDefault();activate(b.dataset.stTab)}});
  function renderFiles(){list('stLibraryList',data.files.length?data.files.map((f,i)=>`<div class="st-item"><div><b>${esc(f.name)}</b><div class="st-small">${esc(f.subject)} · ${esc(f.stage)} · ${esc(f.type)}</div></div><button class="secondary" data-file-del="${i}">حذف السجل</button></div>`).join(''):'<p class="st-muted">المكتبة فارغة. أضف أول ملزمة أو محاضرة.</p>')}
@@ -2362,4 +2325,150 @@ onAuthStateChanged(auth, user=>{if(user){startAssignmentFeeds();}else{if(stopAss
  document.querySelectorAll('[data-tab="studentTools"]').forEach(b=>b.addEventListener('click',()=>setTimeout(()=>activate('library'),0)));
  window.stRenderAll();
 })();
-</script></body></html>
+</script>
+<script type="module">
+/* NEXUS CAMPUS — private administrator console */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, onSnapshot, serverTimestamp, query, orderBy } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+
+const NX_ADMIN_EMAIL = "alirsool1986a@gmail.com";
+const nxAdminConfig = {
+  apiKey: "AIzaSyDxaq4Y21XzED63JsXp5KVPxTs7zOgtvGY",
+  authDomain: "nexus-chat-df1d3.firebaseapp.com",
+  projectId: "nexus-chat-df1d3",
+  storageBucket: "nexus-chat-df1d3.firebasestorage.app",
+  messagingSenderId: "953941987656",
+  appId: "1:953941987656:web:25f269bbb37fac565da37d",
+  measurementId: "G-6V460D1LFC"
+};
+const $a = id => document.getElementById(id);
+const adminApp = initializeApp(nxAdminConfig, "nexus-campus-admin");
+const adminAuth = getAuth(adminApp);
+const adminDb = getFirestore(adminApp);
+let adminUser = null, stopAdminSubmissions = null;
+
+function adminStatus(message, bad=false) {
+  const n=$a("nxAdminAuthStatus"); if(n){n.textContent=message;n.style.color=bad?"#ff9292":"#9bd8bd";}
+}
+function adminEscape(v) {
+  return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function setAdminUI(user) {
+  adminUser = user && user.email?.toLowerCase() === NX_ADMIN_EMAIL.toLowerCase() ? user : null;
+  $a("nxAdminLoginArea").style.display = adminUser ? "none" : "block";
+  $a("nxAdminTools").style.display = adminUser ? "block" : "none";
+  if (adminUser) {
+    $a("nxAdminWelcome").textContent = "مدير NEXUS: " + adminUser.email;
+    adminStatus("تم تسجيل دخول المدير بنجاح.");
+    startAdminSubmissions();
+  } else {
+    if (stopAdminSubmissions) stopAdminSubmissions();
+    if (user) adminStatus("هذا الحساب ليس حساب المدير المعتمد.", true);
+  }
+}
+onAuthStateChanged(adminAuth, setAdminUI);
+
+$a("nxAdminLoginBtn").addEventListener("click", async()=>{
+  const email=$a("nxAdminEmail").value.trim().toLowerCase();
+  const password=$a("nxAdminPassword").value;
+  if(email!==NX_ADMIN_EMAIL.toLowerCase()) return adminStatus("هذا البريد غير مخوّل كمدير.",true);
+  if(!password) return adminStatus("اكتب كلمة المرور.",true);
+  const b=$a("nxAdminLoginBtn"); b.disabled=true;
+  try {
+    await signInWithEmailAndPassword(adminAuth,email,password);
+    $a("nxAdminPassword").value="";
+  } catch(e) {
+    const msg = e.code==="auth/user-not-found" || e.code==="auth/invalid-credential"
+      ? "تعذر الدخول. تأكد من إنشاء حساب المدير في Firebase Authentication ومن كلمة المرور."
+      : e.message;
+    adminStatus(msg,true);
+  } finally { b.disabled=false; }
+});
+$a("nxAdminLogoutBtn").addEventListener("click",()=>signOut(adminAuth));
+
+$a("nxAdminPublishBtn").addEventListener("click",async()=>{
+  if(!adminUser || adminUser.email?.toLowerCase()!==NX_ADMIN_EMAIL.toLowerCase())
+    return adminStatus("سجّل الدخول بحساب المدير أولاً.",true);
+  const title=$a("nxAdminTitle").value.trim();
+  const body=$a("nxAdminBody").value.trim();
+  if(!title || !body) return ($a("nxAdminPublishStatus").textContent="اكتب عنوان المنشور والسؤال أو التعليمات.");
+  const b=$a("nxAdminPublishBtn"); b.disabled=true;
+  try {
+    await addDoc(collection(adminDb,"studentAssignments"),{
+      title, body, subject:$a("nxAdminSubject").value.trim(),
+      type:$a("nxAdminType").value, dueDate:$a("nxAdminDue").value,
+      points:$a("nxAdminPoints").value, publisher:adminUser.email,
+      publisherUid:adminUser.uid, publisherEmail:adminUser.email,
+      createdAt:serverTimestamp(), published:true
+    });
+    ["nxAdminTitle","nxAdminSubject","nxAdminBody","nxAdminDue","nxAdminPoints"].forEach(id=>$a(id).value="");
+    $a("nxAdminPublishStatus").textContent="تم النشر في قاعدة البيانات المشتركة. سيظهر للطلاب بعد السماح بالقراءة في Firestore Rules.";
+  } catch(e) {
+    $a("nxAdminPublishStatus").textContent="تعذر النشر: "+e.message+" — راجع Firestore Rules.";
+  } finally { b.disabled=false; }
+});
+
+function startAdminSubmissions(){
+  if(stopAdminSubmissions) stopAdminSubmissions();
+  stopAdminSubmissions=onSnapshot(collection(adminDb,"studentSubmissions"),snap=>{
+    const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+    const host=$a("nxAdminSubmissions");
+    host.innerHTML=items.length?items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).map(x=>
+      `<article class="st-item" style="display:block"><b>${adminEscape(x.displayName||"طالب")}</b>
+       <div class="st-small">المهمة: ${adminEscape(x.assignmentId||"—")} · ${adminEscape(x.createdLabel||"")}</div>
+       <p style="white-space:pre-wrap">${adminEscape(x.answer||"")}</p></article>`
+    ).join(""):'<div class="st-muted">لا توجد تسليمات حتى الآن.</div>';
+  },e=>{$a("nxAdminSubmissions").textContent="تعذر تحميل التسليمات: "+e.message;});
+}
+</script>
+
+
+
+
+<script type="module">
+/* NEXUS CAMPUS — Public Student Voice v2 */
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+import { getFirestore, collection, addDoc, onSnapshot, query, orderBy, limit, serverTimestamp, updateDoc, doc, setDoc, deleteDoc } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
+const nxFeedbackConfig={apiKey:"AIzaSyDxaq4Y21XzED63JsXp5KVPxTs7zOgtvGY",authDomain:"nexus-chat-df1d3.firebaseapp.com",projectId:"nexus-chat-df1d3",storageBucket:"nexus-chat-df1d3.firebasestorage.app",messagingSenderId:"953941987656",appId:"1:953941987656:web:25f269bbb37fac565da37d"};
+const nxApp=getApps().find(a=>a.name==="[DEFAULT]")||initializeApp(nxFeedbackConfig);
+const nxAdminApp=getApps().find(a=>a.name==="nexus-campus-admin")||null;
+const nxAuth=getAuth(nxAdminApp||nxApp), nxDb=getFirestore(nxAdminApp||nxApp);
+const nxAdminAuth=nxAdminApp?getAuth(nxAdminApp):null;
+const nxAdminEmail="alirsool1986a@gmail.com", nxEl=id=>document.getElementById(id);
+const nxEsc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let nxUser=null,nxAdmin=false,nxStopPublic=null,nxStopMine=null,nxStopAdmin=null,nxCommentStops=[],nxLikeStops=[];
+function nxMsg(t,bad=false){const n=nxEl("nxFeedbackStatus");if(n){n.textContent=t;n.style.color=bad?"#ff9292":"#8de0c4";}}
+function nxClearCommentListeners(){nxCommentStops.forEach(fn=>{try{fn()}catch(e){}});nxCommentStops=[];nxLikeStops.forEach(fn=>{try{fn()}catch(e){}});nxLikeStops=[];}
+function nxCommentHtml(comments){return comments.length?comments.map(c=>`<div style="padding:7px 9px;margin:5px 0;background:#ffffff08;border-radius:9px"><b>${nxEsc(c.displayName||"طالب")}</b><div style="white-space:pre-wrap">${nxEsc(c.text||"")}</div><small>${nxEsc(c.createdLabel||"")}</small></div>`).join(""):'<div class="st-small">لا توجد تعليقات بعد.</div>';}
+function nxRenderPublic(items){
+ const host=nxEl("nxPublicFeedbackList");if(!host)return;nxClearCommentListeners();
+ if(!items.length){host.innerHTML='<div class="st-muted">لا توجد اقتراحات بعد. كن أول من يشارك بفكرة لتحسين NEXUS.</div>';return;}
+ host.innerHTML=items.map(x=>{return `<article class="st-item" style="display:block;margin:10px 0;padding:14px;border-radius:13px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>${nxEsc(x.title)}</b><span class="st-small">${nxEsc(x.statusLabel||"قيد المراجعة")}</span></div><div class="st-small">${nxEsc(x.displayName||"طالب")} · ${nxEsc(x.type||"ملاحظة")} · ${nxEsc(x.createdLabel||"")}</div><p style="white-space:pre-wrap;margin:9px 0">${nxEsc(x.details)}</p><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button type="button" class="secondary" data-nx-like="${nxEsc(x.id)}">🤍 إعجاب (0)</button><span class="st-small">شارك رأيك باحترام</span></div><div id="nxComments-${nxEsc(x.id)}" style="margin-top:10px;padding-top:8px;border-top:1px solid #ffffff18"><div class="st-small">تحميل التعليقات...</div></div><div style="display:flex;gap:7px;margin-top:8px;flex-wrap:wrap"><input data-nx-comment-input="${nxEsc(x.id)}" maxlength="500" placeholder="اكتب تعليقاً..." style="flex:1;min-width:160px"><button type="button" class="secondary" data-nx-comment-send="${nxEsc(x.id)}">إرسال</button></div></article>`;}).join("");
+ items.forEach(x=>{
+  const q=query(collection(nxDb,"studentFeedback",x.id,"comments"),orderBy("createdAt","asc"));
+  const stop=onSnapshot(q,s=>{const box=nxEl("nxComments-"+x.id);if(box)box.innerHTML=nxCommentHtml(s.docs.map(d=>d.data()));},e=>{const box=nxEl("nxComments-"+x.id);if(box)box.textContent="تعذر تحميل التعليقات: "+e.message;});
+  nxCommentStops.push(stop);
+  const likesRef=collection(nxDb,"studentFeedback",x.id,"likes");
+  const likeStop=onSnapshot(likesRef,s=>{
+   const liked=!!nxUser&&s.docs.some(d=>d.id===nxUser.uid);
+   const btn=host.querySelector(`[data-nx-like="${x.id}"]`);
+   if(btn)btn.textContent=`${liked?'❤️':'🤍'} إعجاب (${s.size})`;
+  },e=>{const btn=host.querySelector(`[data-nx-like="${x.id}"]`);if(btn)btn.textContent="تعذر تحميل الإعجابات";});
+  nxLikeStops.push(likeStop);
+ });
+}
+function nxRenderMine(items){const host=nxEl("nxMyFeedbackList");if(!host)return;host.innerHTML=items.length?items.map(x=>`<article class="st-item" style="display:block"><b>${nxEsc(x.title)}</b><div class="st-small">${nxEsc(x.type)} · ${nxEsc(x.statusLabel||"قيد المراجعة")} · ${nxEsc(x.createdLabel||"")}</div><p style="white-space:pre-wrap;margin-bottom:0">${nxEsc(x.details)}</p></article>`).join(""):'<div class="st-muted">لم ترسل أي ملاحظات بعد.</div>';}
+function nxRenderAdmin(items){const host=nxEl("nxAdminFeedbackList");if(!host)return;host.innerHTML=items.length?items.map(x=>`<article class="st-item" style="display:block;margin:9px 0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${nxEsc(x.title)}</b><span class="st-small">${nxEsc(x.statusLabel||"قيد المراجعة")}</span></div><div class="st-small">${nxEsc(x.displayName||"طالب")} · ${nxEsc(x.type||"")} · ${nxEsc(x.createdLabel||"")}</div><p style="white-space:pre-wrap">${nxEsc(x.details)}</p><div style="display:flex;gap:7px;flex-wrap:wrap"><button class="secondary" data-nx-status="under_review" data-id="${nxEsc(x.id)}">قيد الدراسة</button><button class="secondary" data-nx-status="implemented" data-id="${nxEsc(x.id)}">تم التنفيذ</button><button class="secondary" data-nx-status="rejected" data-id="${nxEsc(x.id)}">مرفوض</button><button class="danger" data-nx-delete="${nxEsc(x.id)}">حذف</button></div></article>`).join(""):'<div class="st-muted">لا توجد آراء من الطلاب حتى الآن.</div>';}
+function nxStartPublic(){if(nxStopPublic)nxStopPublic();const q=query(collection(nxDb,"studentFeedback"),orderBy("createdAt","desc"),limit(50));nxStopPublic=onSnapshot(q,s=>nxRenderPublic(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{const h=nxEl("nxPublicFeedbackList");if(h)h.textContent="تعذر تحميل اقتراحات الطلاب: "+e.message+" — تحقق من Firestore Rules.";});}
+function nxStartMine(){if(!nxUser)return;if(nxStopMine)nxStopMine();const q=query(collection(nxDb,"studentFeedback"),orderBy("createdAt","desc"),limit(100));nxStopMine=onSnapshot(q,s=>nxRenderMine(s.docs.map(d=>({id:d.id,...d.data()})).filter(x=>x.uid===nxUser.uid)),e=>{const h=nxEl("nxMyFeedbackList");if(h)h.textContent="تعذر تحميل ملاحظاتك: "+e.message;});}
+function nxStartAdmin(){if(!nxAdmin)return;if(nxStopAdmin)nxStopAdmin();const q=query(collection(nxDb,"studentFeedback"),orderBy("createdAt","desc"),limit(100));nxStopAdmin=onSnapshot(q,s=>nxRenderAdmin(s.docs.map(d=>({id:d.id,...d.data()}))),e=>{const h=nxEl("nxAdminFeedbackList");if(h)h.textContent="تعذر تحميل الآراء: "+e.message;});}
+nxEl("nxFeedbackSend")?.addEventListener("click",async()=>{if(!nxUser)return nxMsg("سجّل الدخول باسمك أولاً ثم أرسل رأيك.",true);const title=nxEl("nxFeedbackTitle")?.value.trim(),details=nxEl("nxFeedbackDetails")?.value.trim(),type=nxEl("nxFeedbackType")?.value||"ملاحظة عامة";if(!title||!details)return nxMsg("اكتب عنواناً وتفاصيل قبل الإرسال.",true);const b=nxEl("nxFeedbackSend");b.disabled=true;try{await addDoc(collection(nxDb,"studentFeedback"),{uid:nxUser.uid,displayName:nxUser.displayName||"طالب",type,title,details,status:"new",statusLabel:"قيد المراجعة",createdAt:serverTimestamp(),createdLabel:new Date().toLocaleString("ar-IQ")});nxEl("nxFeedbackTitle").value="";nxEl("nxFeedbackDetails").value="";nxMsg("تم نشر رأيك في ساحة الطلاب، ويمكن للجميع رؤيته والتعليق عليه.");}catch(e){nxMsg("تعذر النشر: "+e.message+" — تحقق من Firestore Rules.",true);}finally{b.disabled=false;}});
+nxEl("nxPublicFeedbackList")?.addEventListener("click",async e=>{const like=e.target.closest("[data-nx-like]"),send=e.target.closest("[data-nx-comment-send]");if(like){if(!nxUser)return nxMsg("سجّل الدخول أولاً للتفاعل.",true);const id=like.dataset.nxLike;try{const likeRef=doc(nxDb,"studentFeedback",id,"likes",nxUser.uid);const alreadyLiked=like.textContent.includes("❤️");if(alreadyLiked){await deleteDoc(likeRef);}else{await setDoc(likeRef,{uid:nxUser.uid,createdAt:serverTimestamp()});}}catch(err){nxMsg("تعذر تسجيل الإعجاب: "+err.message,true);}return;}if(send){if(!nxUser)return nxMsg("سجّل الدخول أولاً للتعليق.",true);const id=send.dataset.nxCommentSend,input=nxEl("nxPublicFeedbackList").querySelector(`[data-nx-comment-input="${id}"]`),value=input?.value.trim();if(!value)return;if(value.length>500)return;send.disabled=true;try{await addDoc(collection(nxDb,"studentFeedback",id,"comments"),{uid:nxUser.uid,displayName:nxAdmin?"إدارة NEXUS":(nxUser.displayName||"طالب"),text:value,createdAt:serverTimestamp(),createdLabel:new Date().toLocaleString("ar-IQ")});input.value="";}catch(err){nxMsg("تعذر إرسال التعليق: "+err.message,true);}finally{send.disabled=false;}}});
+nxEl("nxAdminFeedbackList")?.addEventListener("click",async e=>{if(!nxAdmin)return;const status=e.target.closest("[data-nx-status]"),del=e.target.closest("[data-nx-delete]");try{if(status){const map={under_review:"قيد الدراسة",implemented:"تم التنفيذ",rejected:"مرفوض"};await updateDoc(doc(nxDb,"studentFeedback",status.dataset.id),{status:status.dataset.nxStatus,statusLabel:map[status.dataset.nxStatus]||"قيد المراجعة",updatedAt:serverTimestamp()});}else if(del&&confirm("هل تريد حذف هذا الاقتراح نهائياً؟")){await deleteDoc(doc(nxDb,"studentFeedback",del.dataset.nxDelete));}}catch(err){alert("تعذر تنفيذ الإجراء: "+err.message);}});
+function nxSetUser(user){nxUser=user||null;if(user){nxStartMine();nxStartPublic();}else{if(nxStopMine)nxStopMine();nxStopMine=null;}}
+onAuthStateChanged(nxAuth,nxSetUser);
+if(nxAdminAuth)onAuthStateChanged(nxAdminAuth,user=>{nxAdmin=!!user&&user.email?.toLowerCase()===nxAdminEmail;if(nxAdmin){nxUser=user;nxStartAdmin();nxStartPublic();}});
+</script>
+</body></html>
