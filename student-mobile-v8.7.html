@@ -938,6 +938,7 @@ body:not(.nx-student-authenticated) #nxLoginOverlay .card{width:min(440px,100%)!
 <p class="muted">اكتب اسمك الطلابي للدخول إلى NEXUS CHAT. لا تحتاج إلى بريد إلكتروني أو كلمة مرور.</p>
 <label for="nxAuthName">اسم الطالب</label><input autocomplete="name" id="nxAuthName" maxlength="40" placeholder="اكتب اسمك الثلاثي" required="" type="text"/>
 <div class="actions"><button id="nxLoginBtn" type="button">دخول إلى NEXUS</button></div>
+<div class="actions"><button id="nxGoogleLoginBtn" type="button" style="background:#fff;color:#202124;border:1px solid #dadce0;width:100%">🌐 المتابعة باستخدام Google</button></div>
 <p id="nxAuthError" style="color:#ff9b9b;font-size:12px;white-space:pre-wrap"></p>
 </div>
 </div>
@@ -1903,7 +1904,7 @@ table th{background:#293b4b!important;color:#e1bd70!important}td,th{border-color
 /* NEXUS CAMPUS 8.6 — Integrated Workspace */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInAnonymously, updateProfile, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signInAnonymously, updateProfile, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
 import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-ai.js";
 
@@ -2023,6 +2024,26 @@ el("nxLoginBtn")?.addEventListener("click", async () => {
     if (code === "auth/network-request-failed") msg = "تحقق من اتصال الإنترنت ثم حاول مرة أخرى.";
     status("تعذر تسجيل الدخول: " + msg, true);
   } finally { btn.disabled = false; }
+});
+el("nxGoogleLoginBtn")?.addEventListener("click",async()=>{
+  if(!auth) return status("خدمة تسجيل الدخول غير جاهزة. حاول تحديث الصفحة.",true);
+  const btn=el("nxGoogleLoginBtn"); btn.disabled=true;
+  try {
+    const provider=new GoogleAuthProvider();
+    provider.setCustomParameters({prompt:"select_account"});
+    const credential=await signInWithPopup(auth,provider);
+    const user=credential.user;
+    const typedName=el("nxAuthName")?.value.trim();
+    const displayName=typedName || user.displayName || user.email?.split("@")[0] || "طالب";
+    if(displayName!==user.displayName) await updateProfile(user,{displayName});
+    currentUser=auth.currentUser;
+    el("nxLoginOverlay").style.display="none";
+    showAuth(currentUser);
+    status("أهلاً "+displayName+"، تم تسجيل دخولك باستخدام Google.");
+  } catch(e) {
+    const msg=e.code==="auth/operation-not-allowed"?"فعّل Google من Firebase Authentication → Sign-in method.":e.code==="auth/unauthorized-domain"?"أضف نطاق موقع NEXUS إلى Firebase Authentication → Authorized domains.":e.code==="auth/popup-closed-by-user"?"أُغلقت نافذة Google قبل إكمال الدخول.":e.message;
+    status("تعذر تسجيل الدخول عبر Google: "+msg,true);
+  } finally {btn.disabled=false;}
 });
 el("nxSignOut")?.addEventListener("click", async () => {
   if (auth) await signOut(auth);
