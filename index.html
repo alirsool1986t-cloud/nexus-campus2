@@ -2241,6 +2241,19 @@ input,select,textarea{background:#091419!important;border:1px solid #285056!impo
 button,.btn{border-color:#208f8a}
 @media(max-width:850px){.wrap{display:flex;flex-direction:column;gap:12px}#tabs{position:relative;top:auto;max-height:none;width:100%;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;align-items:flex-start;scroll-snap-type:x proximity}#tabs .sidebar-tools{min-width:180px;position:relative}#tabs>.nav-items{min-width:190px}#tabs .nav-group{min-width:190px;flex:0 0 190px;scroll-snap-align:start}#tabs .nav-group .nav-items{grid-template-columns:1fr!important}.wrap>.section{width:100%}.nx-fb-nav{justify-content:flex-start;overflow-x:auto}.nx-fb-nav button{min-width:105px;white-space:nowrap}}
 @media(max-width:520px){header{padding:14px}.wrap{padding:12px}#tabs{padding:8px}#tabs .nav-group{min-width:165px;flex-basis:165px}#tabs .sidebar-tools{min-width:155px}.nx-fb-nav{padding:8px}.nx-fb-nav button{min-width:94px;padding:10px 12px;font-size:12px}}
+
+/* three-column workspace: section content stays central, utility rail stays separate */
+@media(min-width:851px){
+ .wrap{grid-template-columns:minmax(220px,255px) minmax(0,1fr) minmax(190px,225px)}
+ #tabs{grid-column:1;grid-row:1 / span 99}
+ .wrap>.section{grid-column:2}
+ .nx-fb-right{grid-column:3;grid-row:1 / span 99;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;align-self:start}
+}
+@media(max-width:850px){
+ .wrap>.section{order:2}
+ .nx-fb-right{order:3;width:100%}
+ #tabs{order:1}
+}
 </style>
 <script type="module">
 /* NEXUS CAMPUS 7.6 — Student Services */
