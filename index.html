@@ -2205,7 +2205,6 @@ el("nxOpenLogin")?.addEventListener("click", () => {
   el("nxAuthName").value = currentUser?.displayName || "";
   el("nxLoginOverlay").style.display = "flex";
 });
-el("nxCloseLogin")?.addEventListener("click", () => el("nxLoginOverlay").style.display = "none");
 el("nxLoginBtn")?.addEventListener("click", async () => {
   const name = el("nxAuthName").value.trim();
   if (!name) return status("اكتب اسم الطالب أولاً.", true);
