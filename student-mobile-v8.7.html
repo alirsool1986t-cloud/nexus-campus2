@@ -843,6 +843,15 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}body{overflow-x:hidden
 @media(max-width:1000px){.wrap{display:flex!important;flex-direction:column!important;width:100%!important;max-width:100%!important;padding:12px!important;gap:12px!important}.tabs,#tabs{position:relative!important;top:auto!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:42vh!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;overflow-y:auto!important;overflow-x:hidden!important}.section,.hub-section,.card{min-width:0!important;max-width:100%!important;width:100%!important}.section{padding:18px 14px 30px!important}.split{grid-template-columns:1fr!important}.grid,.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}table{display:block!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}}
 @media(max-width:600px){header{height:auto!important;min-height:0!important;padding:10px 12px!important;flex-wrap:wrap!important;gap:9px!important}.brand{min-width:0!important}.brand h1{font-size:18px!important}.brand p{display:none!important}header .actions{width:100%!important;display:flex!important;flex-wrap:wrap!important;gap:7px!important}header .actions>*{flex:1 1 auto!important;min-width:0!important}.wrap{padding:8px!important;gap:9px!important}.tabs,#tabs{grid-template-columns:1fr!important;max-height:38vh!important;padding:7px!important}.section,.hub-section{padding:13px 10px 24px!important}.card{padding:12px!important}.grid,.formgrid{grid-template-columns:1fr!important}.actions{flex-wrap:wrap!important}.actions button,.actions .btn{flex:1 1 calc(50% - 7px)!important;min-height:42px!important}input,select,textarea{width:100%!important;min-width:0!important}button{min-height:42px!important;touch-action:manipulation}.item{flex-wrap:wrap!important;gap:9px!important}.item .actions{width:100%!important}.item .actions button{flex:1 1 0!important}h1,h2,h3{overflow-wrap:anywhere!important}.hub-hero{padding:14px!important}}
 </style>
+
+<style id="nx-mandatory-student-gate">
+/* Mandatory student name gate; no close or bypass */
+body:not(.nx-student-authenticated)>*{visibility:hidden!important}
+body:not(.nx-student-authenticated)::before{content:"";position:fixed;inset:0;z-index:10008;background:radial-gradient(ellipse at top,#123044 0%,#050d16 75%);visibility:visible!important}
+body:not(.nx-student-authenticated) #nxLoginOverlay{visibility:visible!important;display:flex!important;position:fixed!important;inset:0!important;z-index:10010!important;align-items:center!important;justify-content:center!important;background:transparent!important;backdrop-filter:none!important}
+body:not(.nx-student-authenticated) #nxLoginOverlay .card,body:not(.nx-student-authenticated) #nxLoginOverlay .card *{visibility:visible!important}
+body:not(.nx-student-authenticated) #nxLoginOverlay .card{width:min(440px,100%)!important;max-height:90vh!important;overflow:auto!important;border:1px solid #36c5c9!important;box-shadow:0 25px 90px #000c!important;border-radius:20px!important}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">م</div><div><h1>NEXUS</h1><p>منصتك الجامعية للدراسة والتنظيم والمعرفة — تعمل دون إنترنت</p></div></div><div class="actions"><select aria-label="Language" id="languageSelect" onchange="setLanguage(this.value)" style="width:auto;min-width:145px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ku">کوردی</option></select><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('restore').click()">استعادة نسخة</button><input accept=".json" hidden="" id="restore" onchange="importData(event)" type="file"/></div></header>
@@ -925,7 +934,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}body{overflow-x:hidden
 </section>
 <div id="nxLoginOverlay" style="display:none;position:fixed;inset:0;z-index:10010;background:#07111edb;backdrop-filter:blur(5px);padding:18px;align-items:center;justify-content:center">
 <div class="card" style="width:min(440px,100%);background:#223344!important;color:#edf2f5!important;border:1px solid #d6ad55!important">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0;color:#e1bd70">🔐 حساب NEXUS</h3><button class="secondary" id="nxCloseLogin" type="button">إغلاق</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0;color:#e1bd70">🔐 حساب NEXUS</h3></div>
 <p class="muted">اكتب اسمك الطلابي للدخول إلى NEXUS CHAT. لا تحتاج إلى بريد إلكتروني أو كلمة مرور.</p>
 <label for="nxAuthName">اسم الطالب</label><input autocomplete="name" id="nxAuthName" maxlength="40" placeholder="اكتب اسمك الثلاثي" required="" type="text"/>
 <div class="actions"><button id="nxLoginBtn" type="button">دخول إلى NEXUS</button></div>
@@ -1941,6 +1950,7 @@ window.nexusCloudSaveProfile = async function(profile) {
 
 function showAuth(user) {
   currentUser = user || null;
+  document.body.classList.toggle('nx-student-authenticated', !!user && !!user.displayName);
   const name = user?.displayName || "";
   if (el("nxAuthStatus")) el("nxAuthStatus").textContent = user ? `مسجل الدخول باسم ${name || "طالب"}` : "لم يتم تسجيل الدخول";
   if (el("nxSignOut")) el("nxSignOut").hidden = !user;
@@ -1990,7 +2000,6 @@ el("nxOpenLogin")?.addEventListener("click", () => {
   el("nxAuthName").value = currentUser?.displayName || "";
   el("nxLoginOverlay").style.display = "flex";
 });
-el("nxCloseLogin")?.addEventListener("click", () => el("nxLoginOverlay").style.display = "none");
 el("nxLoginBtn")?.addEventListener("click", async () => {
   const name = el("nxAuthName").value.trim();
   if (!name) return status("اكتب اسم الطالب أولاً.", true);
