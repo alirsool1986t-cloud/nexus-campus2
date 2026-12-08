@@ -837,6 +837,16 @@ button.danger{background:#3b2026!important;border-color:#74414a!important}
 }
 </style>
 
+
+<style id="nx-mandatory-admin-gate">
+/* Mandatory full-site manager authentication */
+body:not(.nx-admin-authenticated)>*{visibility:hidden!important}
+body:not(.nx-admin-authenticated)::before{content:"";position:fixed;inset:0;z-index:9998;background:radial-gradient(ellipse at top,#123044 0%,#050d16 75%);visibility:visible!important}
+body:not(.nx-admin-authenticated) #nxAdminManagerPanel{visibility:visible!important;display:block!important;position:fixed!important;z-index:9999!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(760px,calc(100vw - 24px))!important;max-height:92vh!important;overflow:auto!important;margin:0!important;padding:22px!important;box-shadow:0 25px 90px #000c!important;border:1px solid #36c5c9!important;background:#102438!important;border-radius:20px!important}
+body:not(.nx-admin-authenticated) #nxAdminManagerPanel *{visibility:visible!important}
+body:not(.nx-admin-authenticated) #nxAdminManagerPanel h4{font-size:20px!important}
+body:not(.nx-admin-authenticated) #nxAdminManagerPanel .st-row{display:flex!important;flex-wrap:wrap!important}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">م</div><div><h1>NEXUS</h1><p>منصتك الجامعية للدراسة والتنظيم والمعرفة — تعمل دون إنترنت</p></div></div><div class="actions"><select aria-label="Language" id="languageSelect" onchange="setLanguage(this.value)" style="width:auto;min-width:145px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ku">کوردی</option></select><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('restore').click()">استعادة نسخة</button><input accept=".json" hidden="" id="restore" onchange="importData(event)" type="file"/></div></header>
@@ -2356,6 +2366,7 @@ function adminEscape(v) {
 }
 function setAdminUI(user) {
   adminUser = user && user.email?.toLowerCase() === NX_ADMIN_EMAIL.toLowerCase() ? user : null;
+  document.body.classList.toggle('nx-admin-authenticated', !!adminUser);
   $a("nxAdminLoginArea").style.display = adminUser ? "none" : "block";
   $a("nxAdminTools").style.display = adminUser ? "block" : "none";
   if (adminUser) {
