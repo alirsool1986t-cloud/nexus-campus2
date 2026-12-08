@@ -2220,6 +2220,27 @@ input,select,textarea{background:#091419!important;border:1px solid #285056!impo
 @media(max-width:1000px){.wrap{display:flex!important;flex-direction:column!important;padding:12px!important}#tabs{position:relative!important;top:auto!important;width:100%!important;height:auto!important;max-height:42vh!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-row:auto!important}#tabs .sidebar-tools,#tabs>.nav-items{grid-column:1/-1!important}.section{width:100%!important}.nx-campus-showcase{grid-template-columns:1fr!important}.nx-showcase-photos{grid-template-rows:100px 100px!important}}
 @media(max-width:560px){header{padding:10px!important}.brand p{display:none}.brand h1{font-size:19px!important}header .actions{width:100%;justify-content:flex-start}.wrap{gap:12px!important}#tabs{grid-template-columns:1fr!important;max-height:38vh!important}.nx-showcase-photos{grid-template-rows:85px 85px!important}.nx-campus-showcase{padding:15px!important}.section>h2{font-size:21px!important}}
 
+/* NEXUS NAV REWORK — navigation layout only; all original sections and features remain */
+:root{--blue:#28c7b7;--blue2:#087f83;--gold:#28c7b7;--gold2:#087f83}
+.nx-fb-nav{position:sticky;top:0;z-index:100;background:#09131df2;border-bottom:1px solid #214b50;padding:10px clamp(12px,3vw,36px);display:flex;gap:9px;justify-content:center;backdrop-filter:blur(14px)}
+.nx-fb-nav button{min-width:120px;border-radius:12px;background:#101e29;border:1px solid #24434a;color:#c5e5e2;padding:11px 16px}
+.nx-fb-nav button:hover,.nx-fb-nav button:focus{background:#123b3c;border-color:#28c7b7}
+.wrap{display:grid;grid-template-columns:minmax(230px,270px) minmax(0,1fr);gap:18px;align-items:start;max-width:1600px}
+#tabs{grid-column:1;grid-row:1 / span 99;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;display:flex;flex-direction:column;gap:9px;margin:0;padding:12px;background:#0c1721;border:1px solid #203b43;border-radius:16px;scrollbar-width:thin}
+#tabs .sidebar-tools{position:sticky;top:0;z-index:2;background:#0c1721;padding-bottom:8px}
+#tabs .sidebar-caption{font-weight:900;color:#83d9d1;padding:5px 4px 9px}
+#tabs .nav-items{display:grid!important;grid-template-columns:1fr!important;gap:5px;margin:0!important;padding:0 8px 10px}
+#tabs .nav-group{border-radius:12px;background:#101e29;border-color:#203b43}
+#tabs .nav-group summary{padding:12px;color:#d8efed}
+#tabs .nav-group[open]{border-color:#287f7c}
+#tabs .nav-group .nav-items button{width:100%;text-align:right;border-radius:9px;padding:10px 11px;background:#0c1822;border:1px solid transparent;color:#bdd1d1}
+#tabs .nav-group .nav-items button.active{background:linear-gradient(110deg,#087f83,#145d63);border-color:#28c7b7;color:#fff;box-shadow:inset -3px 0 #55e0d0}
+.wrap>.section{grid-column:2;grid-row:auto;min-width:0}
+.wrap>.section.active{display:block}
+.card,.nav-group,.notice{border-color:#25434a}
+button,.btn{border-color:#208f8a}
+@media(max-width:850px){.wrap{display:flex;flex-direction:column;gap:12px}#tabs{position:relative;top:auto;max-height:none;width:100%;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;align-items:flex-start;scroll-snap-type:x proximity}#tabs .sidebar-tools{min-width:180px;position:relative}#tabs>.nav-items{min-width:190px}#tabs .nav-group{min-width:190px;flex:0 0 190px;scroll-snap-align:start}#tabs .nav-group .nav-items{grid-template-columns:1fr!important}.wrap>.section{width:100%}.nx-fb-nav{justify-content:flex-start;overflow-x:auto}.nx-fb-nav button{min-width:105px;white-space:nowrap}}
+@media(max-width:520px){header{padding:14px}.wrap{padding:12px}#tabs{padding:8px}#tabs .nav-group{min-width:165px;flex-basis:165px}#tabs .sidebar-tools{min-width:155px}.nx-fb-nav{padding:8px}.nx-fb-nav button{min-width:94px;padding:10px 12px;font-size:12px}}
 </style>
 <script type="module">
 /* NEXUS CAMPUS 7.6 — Student Services */
