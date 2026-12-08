@@ -843,6 +843,16 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}body{overflow-x:hidden
 @media(max-width:1000px){.wrap{display:flex!important;flex-direction:column!important;width:100%!important;max-width:100%!important;padding:12px!important;gap:12px!important}.tabs,#tabs{position:relative!important;top:auto!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:42vh!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;overflow-y:auto!important;overflow-x:hidden!important}.section,.hub-section,.card{min-width:0!important;max-width:100%!important;width:100%!important}.section{padding:18px 14px 30px!important}.split{grid-template-columns:1fr!important}.grid,.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}table{display:block!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}}
 @media(max-width:600px){header{height:auto!important;min-height:0!important;padding:10px 12px!important;flex-wrap:wrap!important;gap:9px!important}.brand{min-width:0!important}.brand h1{font-size:18px!important}.brand p{display:none!important}header .actions{width:100%!important;display:flex!important;flex-wrap:wrap!important;gap:7px!important}header .actions>*{flex:1 1 auto!important;min-width:0!important}.wrap{padding:8px!important;gap:9px!important}.tabs,#tabs{grid-template-columns:1fr!important;max-height:38vh!important;padding:7px!important}.section,.hub-section{padding:13px 10px 24px!important}.card{padding:12px!important}.grid,.formgrid{grid-template-columns:1fr!important}.actions{flex-wrap:wrap!important}.actions button,.actions .btn{flex:1 1 calc(50% - 7px)!important;min-height:42px!important}input,select,textarea{width:100%!important;min-width:0!important}button{min-height:42px!important;touch-action:manipulation}.item{flex-wrap:wrap!important;gap:9px!important}.item .actions{width:100%!important}.item .actions button{flex:1 1 0!important}h1,h2,h3{overflow-wrap:anywhere!important}.hub-hero{padding:14px!important}}
 </style>
+
+<style id="nx-mandatory-admin-gate">
+/* Mandatory full-site manager authentication */
+body:not(.nx-admin-authenticated)>*{visibility:hidden!important}
+body:not(.nx-admin-authenticated)::before{content:"";position:fixed;inset:0;z-index:9998;background:radial-gradient(ellipse at top,#123044 0%,#050d16 75%);visibility:visible!important}
+body:not(.nx-admin-authenticated) #nxAdminManagerPanel{visibility:visible!important;display:block!important;position:fixed!important;z-index:9999!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(760px,calc(100vw - 24px))!important;max-height:92vh!important;overflow:auto!important;margin:0!important;padding:22px!important;box-shadow:0 25px 90px #000c!important;border:1px solid #36c5c9!important;background:#102438!important;border-radius:20px!important}
+body:not(.nx-admin-authenticated) #nxAdminManagerPanel *{visibility:visible!important}
+body:not(.nx-admin-authenticated) #nxAdminManagerPanel h4{font-size:20px!important}
+body:not(.nx-admin-authenticated) #nxAdminManagerPanel .st-row{display:flex!important;flex-wrap:wrap!important}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">م</div><div><h1>NEXUS</h1><p>منصتك الجامعية للدراسة والتنظيم والمعرفة — تعمل دون إنترنت</p></div></div><div class="actions"><select aria-label="Language" id="languageSelect" onchange="setLanguage(this.value)" style="width:auto;min-width:145px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ku">کوردی</option></select><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('restore').click()">استعادة نسخة</button><input accept=".json" hidden="" id="restore" onchange="importData(event)" type="file"/></div></header>
@@ -2362,6 +2372,7 @@ function adminEscape(v) {
 }
 function setAdminUI(user) {
   adminUser = user && user.email?.toLowerCase() === NX_ADMIN_EMAIL.toLowerCase() ? user : null;
+  document.body.classList.toggle('nx-admin-authenticated', !!adminUser);
   $a("nxAdminLoginArea").style.display = adminUser ? "none" : "block";
   $a("nxAdminTools").style.display = adminUser ? "block" : "none";
   if (adminUser) {
