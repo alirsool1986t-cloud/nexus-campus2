@@ -837,6 +837,15 @@ button.danger{background:#3b2026!important;border-color:#74414a!important}
 }
 </style>
 
+
+<style id="nx-mandatory-student-gate">
+/* Mandatory student name gate; no close or bypass */
+body:not(.nx-student-authenticated)>*{visibility:hidden!important}
+body:not(.nx-student-authenticated)::before{content:"";position:fixed;inset:0;z-index:10008;background:radial-gradient(ellipse at top,#123044 0%,#050d16 75%);visibility:visible!important}
+body:not(.nx-student-authenticated) #nxLoginOverlay{visibility:visible!important;display:flex!important;position:fixed!important;inset:0!important;z-index:10010!important;align-items:center!important;justify-content:center!important;background:transparent!important;backdrop-filter:none!important}
+body:not(.nx-student-authenticated) #nxLoginOverlay .card,body:not(.nx-student-authenticated) #nxLoginOverlay .card *{visibility:visible!important}
+body:not(.nx-student-authenticated) #nxLoginOverlay .card{width:min(440px,100%)!important;max-height:90vh!important;overflow:auto!important;border:1px solid #36c5c9!important;box-shadow:0 25px 90px #000c!important;border-radius:20px!important}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">م</div><div><h1>NEXUS</h1><p>منصتك الجامعية للدراسة والتنظيم والمعرفة — تعمل دون إنترنت</p></div></div><div class="actions"><select aria-label="Language" id="languageSelect" onchange="setLanguage(this.value)" style="width:auto;min-width:145px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ku">کوردی</option></select><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('restore').click()">استعادة نسخة</button><input accept=".json" hidden="" id="restore" onchange="importData(event)" type="file"/></div></header>
@@ -919,7 +928,7 @@ button.danger{background:#3b2026!important;border-color:#74414a!important}
 </section>
 <div id="nxLoginOverlay" style="display:none;position:fixed;inset:0;z-index:10010;background:#07111edb;backdrop-filter:blur(5px);padding:18px;align-items:center;justify-content:center">
 <div class="card" style="width:min(440px,100%);background:#223344!important;color:#edf2f5!important;border:1px solid #d6ad55!important">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0;color:#e1bd70">🔐 حساب NEXUS</h3><button class="secondary" id="nxCloseLogin" type="button">إغلاق</button></div>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0;color:#e1bd70">🔐 حساب NEXUS</h3></div>
 <p class="muted">اكتب اسمك الطلابي للدخول إلى NEXUS CHAT. لا تحتاج إلى بريد إلكتروني أو كلمة مرور.</p>
 <label for="nxAuthName">اسم الطالب</label><input autocomplete="name" id="nxAuthName" maxlength="40" placeholder="اكتب اسمك الثلاثي" required="" type="text"/>
 <div class="actions"><button id="nxLoginBtn" type="button">دخول إلى NEXUS</button></div>
@@ -1935,6 +1944,7 @@ window.nexusCloudSaveProfile = async function(profile) {
 
 function showAuth(user) {
   currentUser = user || null;
+  document.body.classList.toggle('nx-student-authenticated', !!user && !!user.displayName);
   const name = user?.displayName || "";
   if (el("nxAuthStatus")) el("nxAuthStatus").textContent = user ? `مسجل الدخول باسم ${name || "طالب"}` : "لم يتم تسجيل الدخول";
   if (el("nxSignOut")) el("nxSignOut").hidden = !user;
@@ -1984,7 +1994,6 @@ el("nxOpenLogin")?.addEventListener("click", () => {
   el("nxAuthName").value = currentUser?.displayName || "";
   el("nxLoginOverlay").style.display = "flex";
 });
-el("nxCloseLogin")?.addEventListener("click", () => el("nxLoginOverlay").style.display = "none");
 el("nxLoginBtn")?.addEventListener("click", async () => {
   const name = el("nxAuthName").value.trim();
   if (!name) return status("اكتب اسم الطالب أولاً.", true);
