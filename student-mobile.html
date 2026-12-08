@@ -2229,6 +2229,19 @@ button,.btn{border-color:#208f8a}
  .nx-fb-nav button{min-width:94px;padding:10px 12px;font-size:12px}
 }
 
+
+/* three-column workspace: section content stays central, utility rail stays separate */
+@media(min-width:851px){
+ .wrap{grid-template-columns:minmax(220px,255px) minmax(0,1fr) minmax(190px,225px)}
+ #tabs{grid-column:1;grid-row:1 / span 99}
+ .wrap>.section{grid-column:2}
+ .nx-fb-right{grid-column:3;grid-row:1 / span 99;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;align-self:start}
+}
+@media(max-width:850px){
+ .wrap>.section{order:2}
+ .nx-fb-right{order:3;width:100%}
+ #tabs{order:1}
+}
 </style>
 <script type="module">
 /* NEXUS CAMPUS 7.6 — Student Services */
