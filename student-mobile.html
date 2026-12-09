@@ -1658,7 +1658,67 @@ function saveYearReview(){let y=+$('yrYear').value||new Date().getFullYear();db.
 function addQuote(){let quote=$('qtText').value.trim();if(!quote)return alert('اكتب الاقتباس');db.quotes.push({date:$('qtDate').value||today(),quote,author:$('qtAuthor').value,why:$('qtWhy').value});$('qtText').value=$('qtAuthor').value=$('qtWhy').value='';save()}
 function addOpinion(){let topic=$('opTopic').value.trim();if(!topic)return alert('اكتب الموضوع');db.opinions.push({date:$('opDate').value||today(),topic,a:$('opA').value,b:$('opB').value,mine:$('opMine').value});$('opTopic').value=$('opA').value=$('opB').value=$('opMine').value='';save()}
 function addCV(){let title=$('cvTitle').value.trim();if(!title)return alert('اكتب العنوان');db.cv.push({date:$('cvDate').value||today(),title,type:$('cvType').value,detail:$('cvDetail').value});$('cvTitle').value=$('cvDetail').value='';save()}
-function printCV(){let w=window.open('','_blank');if(!w)return alert('اسمح بفتح النوافذ للطباعة');w.document.write('<html dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية</title><body style="font-family:Tahoma;padding:30px"><h1>السيرة الذاتية والملف المهني</h1>'+db.cv.map(x=>'<h3>'+esc(x.title)+'</h3><p>'+esc(x.type)+' · '+esc(x.date)+'</p><p>'+esc(x.detail)+'</p>').join('')+'\n\n\n\n\n\n\n</body></html>');w.document.close();w.print()}
+function printCV(){let w=window.open('','_blank');if(!w)return alert('اسمح بفتح النوافذ للطباعة');w.document.write('<html dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية</title><body style="font-family:Tahoma;padding:30px"><h1>السيرة الذاتية والملف المهني</h1>'+db.cv.map(x=>'<h3>'+esc(x.title)+'</h3><p>'+esc(x.type)+' · '+esc(x.date)+'</p><p>'+esc(x.detail)+'</p>').join('')+'\n\n\n\n\n\n\n<style id="nexus-instagram-final-visual">
+:root{--bg:#08060c;--panel:#17101d;--panel2:#24142d;--line:#492650;--text:#fff;--muted:#c0adc7;--blue:#d62976;--blue2:#962fbf;--good:#34d399;--red:#fb7185;--gold:#f9a8d4;--gold2:#c026d3}
+html,body{background:#09070d!important;color:#fff!important}
+body{background:radial-gradient(ellipse at 88% 0%,#833ab455,transparent 34%),radial-gradient(ellipse at 10% 10%,#fd1d1d28,transparent 28%),linear-gradient(145deg,#08060c,#130c19 55%,#09070d)!important}
+header{background:#0d0912f2!important;border-bottom:1px solid #492650!important;box-shadow:0 8px 30px #0008!important;backdrop-filter:blur(18px)!important}
+.brand .logo{background:linear-gradient(135deg,#feda75,#fa7e1e 25%,#d62976 52%,#962fbf 76%,#4f5bd5)!important;color:#fff!important;box-shadow:0 0 28px #d6297666!important;border-radius:15px!important}
+button,.btn{background:linear-gradient(115deg,#feda75 0%,#fa7e1e 22%,#d62976 52%,#962fbf 78%,#4f5bd5 100%)!important;border:1px solid #c64ac1!important;color:#fff!important;border-radius:12px!important;box-shadow:0 5px 18px #962fbf35!important}
+button.secondary{background:#24152b!important;border:1px solid #57325f!important;box-shadow:none!important}
+button.danger{background:linear-gradient(120deg,#9f1239,#e11d48)!important;border-color:#fb7185!important}
+.tabs{background:#100b15!important;border-color:#492650!important;box-shadow:-12px 0 38px #0006!important}
+.sidebar-caption{color:#f0abfc!important;font-weight:800!important;letter-spacing:1px!important}
+.sidebar-tools input{background:#1b1221!important;border:1px solid #56335f!important;border-radius:14px!important;color:#fff!important}
+.nav-group{display:block!important;background:#17101e!important;border:1px solid #38213f!important;border-radius:14px!important;margin:8px 0!important;overflow:hidden!important;transition:.2s!important}
+.nav-group[open]{background:linear-gradient(145deg,#2a1732,#17101e)!important;border-color:#a33ab4!important;box-shadow:0 7px 22px #0005!important}
+.nav-group summary{color:#fff!important;padding:13px 12px!important;font-weight:800!important;border-radius:12px!important}
+.nav-group summary:hover{background:#2b1832!important}
+.nav-group summary:after{color:#f0abfc!important}
+.nav-group summary small{color:#c0a8ca!important}
+.nav-emoji{filter:drop-shadow(0 0 5px #d6297655)!important}
+.nav-items{gap:5px!important;padding:4px 9px 11px!important}
+.tabs .nav-items button{background:transparent!important;border:1px solid transparent!important;color:#d8c8df!important;border-radius:11px!important;padding:10px 12px!important;transition:.18s!important}
+.tabs .nav-items button:hover{background:#321b3a!important;border-color:#63336e!important;color:white!important;transform:translateX(-2px)!important}
+.tabs .nav-items button.active{background:linear-gradient(100deg,#d62976 0%,#962fbf 62%,#4f5bd5 100%)!important;border:1px solid #e879d5!important;color:white!important;box-shadow:0 5px 18px #962fbf55,inset 0 0 0 1px #ffffff20!important}
+.tabs>.nav-items button[data-tab="campusChat"]{background:linear-gradient(105deg,#feda75,#fa7e1e 22%,#d62976 55%,#962fbf 80%,#4f5bd5)!important;border:0!important;color:white!important;border-radius:13px!important}
+.wrap>.section,.wrap>footer{margin-right:292px!important}
+.section h2{color:#fff!important;font-weight:900!important;letter-spacing:-.4px!important}
+.section h2:after{content:"";display:block;width:88px;height:4px;margin-top:10px;border-radius:8px;background:linear-gradient(90deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important}
+.card{background:linear-gradient(145deg,#1d1423f5,#100b15f8)!important;border:1px solid #48294f!important;border-radius:18px!important;box-shadow:0 12px 36px #0005,0 1px 0 #ffffff0c inset!important}
+.card:before{height:3px!important;background:linear-gradient(90deg,transparent,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5,transparent)!important;opacity:1!important}
+.item{background:#17101e!important;border:1px solid #43284c!important;border-radius:13px!important;color:#fff!important}
+.item:hover{border-color:#a34ab3!important}
+.notice{background:#29152f!important;border:1px solid #8b3c83!important;color:#ffe8ff!important;border-radius:13px!important}
+input,select,textarea{background:#100b16!important;border:1px solid #56345e!important;border-radius:12px!important;color:#fff!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#d946ef!important;box-shadow:0 0 0 3px #d946ef30!important}
+label{color:#ead9ef!important}
+.quote-card{background:#24142c!important;border-right:4px solid #d62976!important;border-radius:13px!important}
+.gold,.metric,.month b{color:#f0abfc!important}
+.bar{background:#38233e!important;border-radius:99px!important}.bar span{background:linear-gradient(90deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important}
+th{color:#f0abfc!important}.uni-week-table th{background:#321b3a!important;color:#ffe8ff!important}
+.uni-day-cell{color:#f0abfc!important}.month{background:#1b1222!important;border-color:#59335f!important;border-radius:13px!important}
+.empty{border-color:#704778!important;background:#1a1120!important;border-radius:13px!important}
+footer{color:#ad91b5!important}
+@media(max-width:900px){
+ header{background:#0d0912f5!important}
+ .tabs{background:linear-gradient(145deg,#17101e,#100b15)!important;border:1px solid #56335f!important;border-radius:17px!important;box-shadow:0 8px 25px #0006!important;padding:12px!important}
+ .nav-group{display:inline-block!important;vertical-align:top!important;width:min(82vw,310px)!important;margin:4px!important;background:#211629!important;border:1px solid #54315d!important;border-radius:14px!important}
+ .nav-group[open]{background:linear-gradient(145deg,#2a1732,#1a1121)!important}
+ .nav-group summary{color:#fff!important}
+ .tabs .nav-items button{background:#191120!important;border:1px solid #43284c!important}
+ .tabs .nav-items button.active{background:linear-gradient(110deg,#d62976,#962fbf,#4f5bd5)!important;color:#fff!important}
+ .wrap>.section,.wrap>footer{margin-right:0!important}
+ .card{border-radius:16px!important}
+}
+@media(max-width:520px){
+ .tabs{max-height:43vh!important;overflow:auto!important}
+ .nav-group{width:84vw!important}
+ header{border-radius:0 0 18px 18px!important}
+ .section h2{font-size:19px!important}
+}
+</style>
+</body></html>');w.document.close();w.print()}
 function renderFinal(){
 $('quoteList').innerHTML=db.quotes.slice().reverse().map((x,j)=>`<div class="item"><div><b>“${esc(x.quote)}”</b><br><small>📅 ${esc(x.date)} · ${esc(x.author)}<br>${esc(x.why)}</small></div><button class="danger" onclick="del('quotes',${db.quotes.length-1-j})">×</button></div>`).join('')||'<div class="empty">احفظ الكلمات التي تريد العودة إليها</div>';
 $('opinionList').innerHTML=db.opinions.slice().reverse().map((x,j)=>`<div class="item"><div><b>${esc(x.topic)}</b><br><small>📅 ${esc(x.date)}<br>الرأي الأول: ${esc(x.a)}<br>الرأي الثاني: ${esc(x.b)}<br>خلاصتي: ${esc(x.mine)}</small></div><button class="danger" onclick="del('opinions',${db.opinions.length-1-j})">×</button></div>`).join('')||'<div class="empty">قارن بين الآراء لتبني رأيك الخاص</div>';
