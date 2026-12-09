@@ -3,7 +3,7 @@
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
-<title>NEXUS CAMPUS 8.7 — Manager Desktop</title>
+<title>NEXUS CAMPUS 8.8 — Manager Desktop</title>
 <style>
 :root{--bg:#0b0f16;--panel:#121a26;--panel2:#172334;--line:#2b3a4d;--text:#f3f6fb;--muted:#9aabc0;--blue:#4da3ff;--blue2:#1769bd;--good:#39c98a;--red:#ff7272;--gold:#4da3ff;--gold2:#1769bd}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 12% 0%,#17263a 0%,transparent 35%),linear-gradient(135deg,#080c12,#101722 60%,#111b29);color:var(--text);font-family:Tahoma,Arial,sans-serif;min-height:100vh}
@@ -148,6 +148,152 @@ footer{color:#718aa4!important}
 .nx-accounting-grid figure:hover img{transform:scale(1.06)}
 .nx-accounting-grid figcaption{padding:8px 9px;color:#e9eef4;font-size:11px}
 @media(max-width:650px){.nx-accounting-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.nx-profile-cover-copy{max-width:88%;padding:20px 16px}.nx-profile-cover-mark{left:12px;font-size:34px;top:14px}}
+
+
+/* NEXUS 8.8 — Notion-inspired interface refresh; functionality preserved */
+:root{
+ --bg:#0b1110;--panel:#111c1a;--panel2:#172522;--line:#263b36;
+ --text:#e7f2ee;--muted:#91aaa2;--blue:#2dd4bf;--blue2:#0f766e;
+ --good:#4ade80;--red:#fb7185;--gold:#2dd4bf;--gold2:#0f766e;
+}
+html{scroll-behavior:smooth}
+body{
+ background:#0b1110!important;color:var(--text)!important;
+ font-family:Tahoma,Arial,sans-serif;
+}
+header{
+ position:sticky;top:0;z-index:1000;
+ min-height:72px;padding:12px 22px!important;
+ background:rgba(11,17,16,.94)!important;
+ border-bottom:1px solid #263b36!important;
+ backdrop-filter:blur(16px);
+}
+.brand .logo{
+ background:linear-gradient(145deg,#99f6e4,#2dd4bf 60%,#0f766e)!important;
+ color:#06201c!important;box-shadow:0 5px 22px #2dd4bf25!important;
+ border-radius:12px!important;
+}
+.brand h1{letter-spacing:1.4px}
+.brand p{color:#91aaa2!important}
+button,.btn{
+ background:#164e47!important;border:1px solid #237d70!important;
+ border-radius:9px!important;color:#e6fffa!important;
+ box-shadow:none!important;
+}
+button:hover{background:#1d665b!important;transform:translateY(-1px)}
+button.secondary{background:#172522!important;border-color:#304a43!important}
+button.danger{background:#572b35!important;border-color:#85404e!important}
+input,select,textarea{
+ background:#0d1715!important;border:1px solid #2a403a!important;
+ color:#e7f2ee!important;border-radius:8px!important;
+}
+input:focus,select:focus,textarea:focus{outline:2px solid #2dd4bf55!important;border-color:#2dd4bf!important}
+.wrap{
+ max-width:none!important;margin:0!important;
+ padding:26px 30px 48px 30px!important;
+}
+.tabs{
+ position:fixed!important;z-index:950;top:72px;bottom:0;right:0;
+ width:278px!important;overflow-y:auto!important;overscroll-behavior:contain;
+ display:block!important;padding:18px 13px 24px!important;
+ margin:0!important;background:#101a18!important;
+ border-left:1px solid #263b36!important;
+ scrollbar-width:thin;scrollbar-color:#36564e transparent;
+}
+.sidebar-tools{padding:5px 7px 13px!important}
+.sidebar-caption{color:#75d9c9!important;font-size:11px!important;letter-spacing:.8px}
+.sidebar-tools input{font-size:12px!important}
+.nav-group{
+ display:block!important;margin:6px 0!important;background:transparent!important;
+ border:0!important;border-radius:9px!important;overflow:hidden;
+}
+.nav-group[open]{background:#172522!important;box-shadow:none!important}
+.nav-group summary{
+ padding:11px 10px!important;border-radius:8px!important;
+ color:#cfe2dc!important;font-size:13px!important;
+ grid-template-columns:26px 1fr auto!important;
+}
+.nav-group summary:hover{background:#1b302b!important}
+.nav-group summary small{color:#79958c!important}
+.nav-group summary:after{color:#2dd4bf!important}
+.nav-items{
+ display:grid!important;grid-template-columns:1fr!important;
+ gap:3px!important;padding:2px 7px 9px!important;margin:0!important;
+}
+.tabs .nav-items button{
+ width:100%!important;text-align:right!important;
+ background:transparent!important;border:1px solid transparent!important;
+ color:#a9c0b8!important;padding:9px 11px!important;
+ border-radius:7px!important;font-size:12px!important;
+}
+.tabs .nav-items button:hover{background:#203832!important;color:#e7f2ee!important}
+.tabs .nav-items button.active{
+ background:#1b4039!important;border-color:#285f54!important;
+ color:#7ce8d8!important;box-shadow:inset -3px 0 #2dd4bf!important;
+}
+.tabs>.nav-items button[data-tab="campusChat"]{
+ background:#164e47!important;border:1px solid #237d70!important;
+ color:#e6fffa!important;margin-bottom:7px!important;
+}
+.wrap>.section,.wrap>footer{margin-right:292px}
+.section h2{font-size:23px!important;font-weight:800;letter-spacing:-.3px}
+.card{
+ background:#111c1a!important;border:1px solid #263b36!important;
+ border-radius:12px!important;box-shadow:0 5px 20px #0002!important;
+}
+.card:before{background:linear-gradient(90deg,transparent,#2dd4bf,transparent)!important;opacity:.35!important}
+.item{background:#0d1715!important;border-color:#263b36!important;border-radius:9px!important}
+.item.is-checked{background:#10251f!important;border-color:#28745d!important}
+.notice{background:#102a25!important;border-color:#24675b!important;color:#c9fff3!important}
+.quote-card{background:#10221e!important;border-right-color:#2dd4bf!important}
+.gold,.metric,.month b{color:#5eead4!important}
+.bar span{background:linear-gradient(90deg,#0f766e,#5eead4)!important}
+th{color:#8ee7d8!important}
+.uni-week-table th{background:#17332d!important;color:#a7f3e9!important}
+.uni-day-cell{color:#5eead4!important}
+.month{background:#0e1916!important;border-color:#2b4940!important}
+.empty{border-color:#36534b!important}
+footer{color:#708b82!important}
+
+/* Phone layout: compact, horizontally browsable Notion-style workspace */
+@media(max-width:900px){
+ header{position:relative!important;top:auto!important;padding:12px 14px!important}
+ header .actions{gap:6px!important}
+ header .actions button{padding:8px 9px!important;font-size:11px!important}
+ .wrap{padding:14px 12px 34px!important}
+ .tabs{
+  position:relative!important;top:auto!important;bottom:auto!important;right:auto!important;
+  width:100%!important;max-height:44vh;overflow:auto!important;
+  display:block!important;margin:0 0 16px!important;padding:10px!important;
+  border:1px solid #263b36!important;border-radius:12px!important;
+  background:#101a18!important;
+ }
+ .sidebar-tools{padding:2px 2px 9px!important}
+ .tabs>.nav-items{display:block!important;margin:5px 0 8px!important}
+ .nav-group{display:inline-block!important;vertical-align:top!important;
+  width:min(82vw,300px)!important;margin:3px!important;
+  background:#172522!important;border:1px solid #263b36!important;
+ }
+ .nav-group[open]{background:#172522!important}
+ .nav-items{grid-template-columns:1fr!important}
+ .tabs .nav-items button{font-size:11px!important;padding:8px 9px!important}
+ .wrap>.section,.wrap>footer{margin-right:0!important}
+ .section h2{font-size:20px!important}
+ .dashboard-top,.dash-columns,.split{grid-template-columns:1fr!important}
+ .grid,.formgrid{grid-template-columns:1fr!important}
+ .dash-mini{grid-template-columns:1fr!important}
+ .month-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:520px){
+ header .brand h1{font-size:17px!important}
+ header .brand p{font-size:10px!important}
+ header .actions{width:100%;justify-content:flex-start}
+ header .actions select{min-width:110px!important}
+ .tabs{max-height:39vh!important}
+ .nav-group{width:78vw!important}
+ .card{padding:12px!important}
+ .metric{font-size:23px!important}
+}
 
 </style>
 <style id="knowledge-pro-premium">
@@ -837,178 +983,9 @@ button.danger{background:#3b2026!important;border-color:#74414a!important}
 }
 </style>
 
-
-<style id="nx-mandatory-admin-gate">
-/* Mandatory full-site manager authentication */
-body:not(.nx-admin-authenticated)>*{visibility:hidden!important}
-#nxLoginOverlay,#nxOpenLogin{display:none!important;visibility:hidden!important}
-body:not(.nx-admin-authenticated)::before{content:"";position:fixed;inset:0;z-index:9998;background:radial-gradient(ellipse at top,#123044 0%,#050d16 75%);visibility:visible!important}
-body:not(.nx-admin-authenticated) #nxAdminManagerPanel{visibility:visible!important;display:block!important;position:fixed!important;z-index:9999!important;left:50%!important;top:50%!important;transform:translate(-50%,-50%)!important;width:min(760px,calc(100vw - 24px))!important;max-height:92vh!important;overflow:auto!important;margin:0!important;padding:22px!important;box-shadow:0 25px 90px #000c!important;border:1px solid #36c5c9!important;background:#102438!important;border-radius:20px!important}
-body:not(.nx-admin-authenticated) #nxAdminManagerPanel *{visibility:visible!important}
-body:not(.nx-admin-authenticated) #nxAdminManagerPanel h4{font-size:20px!important}
-body:not(.nx-admin-authenticated) #nxAdminManagerPanel .st-row{display:flex!important;flex-wrap:wrap!important}
-</style>
-
-<style id="nexus-88-fifa-navigation">
-:root{--bg:#080e14;--panel:#101a24;--panel2:#142632;--line:#24434b;--text:#eefcfc;--muted:#9bb9bd;--blue:#24d6cc;--blue2:#087f86;--good:#45d6a1;--red:#ff727d;--gold:#24d6cc;--gold2:#087f86}
-html{scroll-behavior:smooth}
-body{background:radial-gradient(ellipse at 8% 0%,#073c43 0%,transparent 32%),radial-gradient(ellipse at 100% 20%,#102b3b 0%,transparent 38%),linear-gradient(135deg,#05090e,#0a151d 58%,#08151b)!important}
-header{background:linear-gradient(100deg,#07151cF2,#0b1b24F2)!important;border-bottom:1px solid #1d777b!important;box-shadow:0 8px 32px #0007}
-.logo{background:linear-gradient(145deg,#c7fffa,#25d6cc 58%,#087f86)!important;box-shadow:0 0 24px #24d6cc45!important}
-.wrap{max-width:1500px}
-.tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.nav-group{background:linear-gradient(145deg,#12232d,#0a151d)!important;border:1px solid #21434b!important;border-radius:15px!important;box-shadow:inset 0 1px #ffffff08,0 8px 24px #0003;transition:border-color .2s,transform .2s}
-.nav-group:hover{border-color:#24d6cc88!important;transform:translateY(-1px)}
-.nav-group[open]{border-color:#24d6cc!important;box-shadow:0 0 0 1px #24d6cc22,0 12px 28px #0005!important}
-.nav-group summary{color:#eaffff!important;padding:14px!important}
-.nav-group summary:after{color:#24d6cc!important}
-.nav-group summary small{color:#8eb9bd!important}
-.nav-items{gap:7px}
-.tabs button{background:linear-gradient(145deg,#10232d,#0c1921)!important;border:1px solid #23434c!important;color:#c3dcde!important;border-radius:10px!important;transition:all .18s}
-.tabs button:hover{border-color:#24d6cc!important;background:#12313a!important;box-shadow:0 0 15px #24d6cc18}
-.tabs button.active{background:linear-gradient(120deg,#087f86,#16b9b3)!important;color:#031316!important;border-color:#54f6ed!important;box-shadow:0 0 18px #24d6cc44,inset 0 -2px #aafff8!important;font-weight:900}
-button,.btn{border-radius:10px}
-button:not(.tabs button):not(.secondary):not(.danger){background-image:linear-gradient(120deg,#087f86,#13aaa5);border-color:#24d6cc;color:#f3ffff}
-button.secondary{background:#142630!important;border-color:#2b5158!important;color:#d8f4f3!important}
-.section.active{animation:nxPageIn .24s ease-out}
-@keyframes nxPageIn{from{opacity:.45;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
-.sidebar-tools{background:linear-gradient(120deg,#102832,#0b1920);border:1px solid #21434b;border-radius:13px;padding:10px}
-#navQuickSearch{border-color:#2a5960;background:#08151b;color:#eaffff}
-@media(max-width:900px){.tabs{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:620px){.wrap{padding:12px 10px}.tabs{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.nav-group summary{padding:11px 9px!important;gap:5px}.nav-items{grid-template-columns:1fr 1fr;padding:0 7px 8px}.tabs button{font-size:11px;padding:9px 7px}.sidebar-tools{padding:8px}}
-</style>
-<style id="nexus-facebook-layout-2026">
-:root{--nx-fb:#19b9b0;--nx-fb-deep:#087e79;--nx-surface:#101b20;--nx-line:#24434a}
-body{padding-top:0!important;background:#071116!important}
-header{position:sticky!important;top:0!important;z-index:500!important;min-height:66px!important;padding:8px 20px!important;display:flex!important;align-items:center!important;gap:18px!important;background:rgba(5,13,18,.97)!important;border-bottom:1px solid #1e5557!important;box-shadow:0 5px 25px #0008!important}
-header .brand{min-width:170px!important}
-header .brand .logo{width:42px!important;height:42px!important;border-radius:50%!important;background:linear-gradient(145deg,#40e3d6,#087d79)!important}
-header .brand h1{font-size:21px!important;letter-spacing:1.5px!important}
-.nx-fb-nav{display:flex;align-items:center;justify-content:center;gap:8px;flex:1;min-width:0}
-.nx-fb-nav button{min-width:92px!important;padding:10px 13px!important;background:transparent!important;border:0!important;border-radius:12px!important;box-shadow:none!important;color:#a9c5c5!important;font-size:13px!important}
-.nx-fb-nav button:hover,.nx-fb-nav button:focus{background:#12383a!important;color:#62f0e2!important}
-.nx-fb-nav button:first-child{border-bottom:3px solid #2bd4c8!important;color:#58eadd!important}
-header .actions{display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:nowrap!important}
-header .actions button{padding:9px 12px!important;font-size:12px!important}
-.wrap{width:100%!important;max-width:1680px!important;margin:0 auto!important;padding:18px 18px 30px!important;display:grid!important;grid-template-columns:255px minmax(0,1fr) 265px!important;gap:18px!important;align-items:start!important;direction:rtl!important}
-#tabs{grid-column:1!important;grid-row:1!important;position:sticky!important;top:84px!important;height:calc(100vh - 104px)!important;max-height:calc(100vh - 104px)!important;overflow:auto!important;display:flex!important;flex-direction:column!important;gap:9px!important;padding:12px!important;margin:0!important;background:#0b171c!important;border:1px solid #1d4449!important;border-radius:18px!important;box-shadow:0 12px 35px #0005!important}
-#tabs .nav-group{border-radius:13px!important;background:#102126!important;border:1px solid #1b3b40!important}
-#tabs .nav-group summary{padding:12px!important;color:#d9f4f1!important}
-#tabs .nav-items button{padding:10px 11px!important;border-radius:10px!important;text-align:right!important}
-#tabs .nav-items button.active,#tabs .nav-items button:hover{background:#0d5552!important;border-color:#26c9bd!important;color:#edfffd!important}
-.nx-fb-right{grid-column:3;grid-row:1;position:sticky;top:84px;display:flex;flex-direction:column;gap:13px;min-width:0}
-.nx-fb-box{background:linear-gradient(145deg,#102126,#0b171c);border:1px solid #1e454a;border-radius:17px;padding:15px;box-shadow:0 10px 28px #0004}
-.nx-fb-box h3{font-size:14px;margin:0 0 12px;color:#d9f7f3}
-.nx-fb-box p{font-size:12px;line-height:1.8;color:#9bb9b7;margin:6px 0}
-.nx-fb-shortcuts{display:grid;gap:7px}
-.nx-fb-shortcuts button{width:100%;text-align:right!important;display:flex;align-items:center;gap:9px;padding:10px 11px!important;background:#122a2e!important;border:1px solid #1d494b!important;box-shadow:none!important}
-.nx-fb-shortcuts button:hover{background:#0d5552!important}
-.nx-fb-online{display:inline-block;width:8px;height:8px;border-radius:50%;background:#36d9a7;margin-left:5px;box-shadow:0 0 9px #36d9a7}
-.section{grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important}
-.section>h2{font-size:23px!important;border-bottom:1px solid #1d5554!important;padding:5px 4px 15px!important}
-#home .nx-campus-showcase{border-radius:20px!important;min-height:210px!important}
-#home .nx-welcome{border-radius:16px!important}
-#home .nx-quick{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
-#home .nx-quick button{border-radius:14px!important;background:#10272c!important;border:1px solid #20565a!important}
-.card{border-radius:16px!important}
-@media(max-width:1120px){
- .wrap{grid-template-columns:225px minmax(0,1fr)!important;gap:12px!important;padding:12px!important}
- .nx-fb-right{display:none!important}
- .section{grid-column:2!important}
- header{gap:8px!important;padding:8px 12px!important}
- header .brand{min-width:130px!important}
- .nx-fb-nav button{min-width:65px!important;padding:8px!important}
-}
-@media(max-width:720px){
- header{position:sticky!important;top:0!important;display:flex!important;flex-wrap:wrap!important;gap:6px!important;padding:8px!important}
- header .brand{min-width:0!important;flex:1!important}
- header .brand p{display:none!important}
- .nx-fb-nav{order:3!important;width:100%!important;flex-basis:100%!important;justify-content:space-around!important;border-top:1px solid #18383d!important;padding-top:5px!important}
- .nx-fb-nav button{flex:1!important;min-width:0!important;font-size:11px!important;padding:8px 3px!important}
- header .actions{max-width:55%!important;overflow-x:auto!important}
- header .actions select,header .actions button{font-size:10px!important;padding:7px!important}
- .wrap{display:flex!important;flex-direction:column!important;padding:9px!important;gap:10px!important}
- #tabs{position:relative!important;top:auto!important;width:100%!important;height:auto!important;max-height:34vh!important;overflow:auto!important;display:block!important;padding:8px!important;border-radius:14px!important}
- #tabs .sidebar-tools{position:sticky!important;top:0!important;background:#0b171c!important;z-index:2!important}
- #tabs .nav-group summary{padding:9px!important}
- #tabs .nav-items{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}
- #tabs .nav-items button{font-size:11px!important;padding:8px!important}
- .section{width:100%!important;grid-column:auto!important;grid-row:auto!important}
- #home .nx-quick{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- .nx-campus-showcase{grid-template-columns:1fr!important}
-}
-</style>
-<style id="nexus-midnight-refresh">
-/* NEXUS CAMPUS — Midnight Turquoise UI refresh (visual-only) */
-:root{--bg:#071317;--panel:#0d2025;--panel2:#102a30;--line:#1d4147;--text:#e7f5f3;--muted:#91b2b2;--blue:#27d6c1;--blue2:#0fae9d;--good:#42d6a0;--gold:#27d6c1;--gold2:#0fae9d}
-html{background:#071317!important;scroll-behavior:smooth}
-body{background:radial-gradient(ellipse at 78% -15%,#124b4d 0,transparent 36%),linear-gradient(145deg,#061114,#091a1e 55%,#071317)!important;color:#e7f5f3!important}
-header{background:#091a1eeF!important;border-bottom:1px solid #1d4147!important;box-shadow:0 8px 30px #0005!important;backdrop-filter:blur(16px)}
-.brand .logo{background:linear-gradient(145deg,#54f0d9,#0fae9d)!important;color:#05201e!important;box-shadow:0 0 24px #27d6c133!important}
-.brand h1{color:#effffc!important;letter-spacing:1.4px}.brand p{color:#91b2b2!important}
-.nx-fb-nav{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.nx-fb-nav button{background:transparent!important;border:1px solid transparent!important;color:#a9c7c5!important;border-radius:11px!important;padding:10px 13px!important;font-weight:800}
-.nx-fb-nav button:hover,.nx-fb-nav button.active{background:#12363a!important;border-color:#236b69!important;color:#54f0d9!important;box-shadow:inset 0 -2px #27d6c1!important}
-header .actions button,header .actions select{border-radius:11px!important}
-.wrap{background:transparent!important}
-.tabs{background:linear-gradient(180deg,#0b1d21,#09171b)!important;border-color:#1b3c40!important;scrollbar-color:#245e5b transparent!important}
-.sidebar-tools{border-color:#1b3c40!important}.sidebar-caption{color:#6f9b98!important}
-.sidebar-tools input{background:#10282c!important;color:#e7f5f3!important;border:1px solid #1d4147!important}
-.nav-group{background:#0c2024!important;border:1px solid #183b3e!important;border-radius:14px!important;margin:7px 0!important;overflow:hidden}
-.nav-group[open]{background:#10272b!important;border-color:#28716b!important;box-shadow:0 8px 24px #0003!important}
-.nav-group summary{color:#dff5f1!important;border-radius:12px!important;padding:13px!important}
-.nav-group summary:hover{background:#123438!important}
-.nav-group summary:after{color:#39d9c5!important}
-.nav-group summary small{color:#779d9b!important}
-.nav-items{gap:4px!important}
-.tabs button{color:#a9c7c5!important;border:1px solid transparent!important;border-radius:10px!important}
-.tabs button:hover{background:#123438!important;color:#65e8d6!important}
-.tabs button.active{background:linear-gradient(100deg,#124b4b,#103338)!important;color:#63edda!important;border-color:#246d68!important;box-shadow:inset -3px 0 #27d6c1!important}
-.section{background:radial-gradient(circle at 92% 0%,#12404435,transparent 30%),linear-gradient(145deg,#09191d,#0a1c20 70%,#0b2023)!important}
-.section h2{color:#e9fbf7!important;border-color:#1c4144!important}
-.card,.nx-fb-box{background:linear-gradient(145deg,#10272b,#0d2024)!important;border:1px solid #1c4144!important;border-radius:17px!important;box-shadow:0 10px 30px #0003!important;color:#e7f5f3!important}
-.card:before{background:linear-gradient(90deg,transparent,#27d6c1,transparent)!important}
-.item,.study-image-card,.month,.quote-card{background:#0d2226!important;border-color:#1d4147!important;color:#e7f5f3!important}
-.item small,.muted,.catalog-note,.study-image-meta p{color:#91b2b2!important}
-label{color:#b4d2ce!important}
-input,select,textarea,.sidebar-tools input{background:#08191d!important;border:1px solid #245054!important;color:#e7f5f3!important;border-radius:11px!important}
-input:focus,select:focus,textarea:focus{outline:2px solid #27d6c144!important;border-color:#27d6c1!important}
-button,.btn{background:linear-gradient(120deg,#0fae9d,#168f88)!important;border:1px solid #27d6c1!important;color:#031b19!important;border-radius:11px!important;box-shadow:0 5px 16px #0fae9d20!important}
-button:hover{filter:brightness(1.12)!important;transform:translateY(-1px)}
-button.secondary{background:#132d31!important;border-color:#285356!important;color:#bce6df!important}
-button.danger{background:#48252b!important;border-color:#81434b!important;color:#ffd7d9!important}
-.metric,.gold,.month b{color:#54e7d2!important}
-.bar{background:#18383b!important}.bar span{background:linear-gradient(90deg,#0fae9d,#65efda)!important}
-.notice{background:#103438!important;border-color:#24645f!important;color:#c8f6ee!important}
-table th{background:#102c30!important;color:#8fe8dc!important}td,th{border-color:#1c4144!important}
-.nx-welcome{background:linear-gradient(115deg,#0b2529,#104347 62%,#11675e)!important;border:1px solid #28716b!important;box-shadow:0 14px 36px #0004!important}
-.nx-welcome .nx-date{color:#74f0df!important}
-#recordEditOverlay>div,#nxLoginOverlay .card{background:#10272b!important;color:#e7f5f3!important;border-color:#28645f!important}
-.nx-fb-right{background:transparent!important}
-.nx-fb-box h3{color:#dffaf5!important}
-.nx-fb-shortcuts button{width:100%;text-align:right;margin:4px 0}
-footer{color:#668c89!important}
-@media(max-width:900px){.wrap{background:transparent!important}}
-@media(max-width:680px){
- header{background:#091a1eF5!important}
- .nx-fb-nav{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
- .nx-fb-nav button{padding:9px 3px!important;font-size:10px!important;white-space:nowrap}
- .tabs{background:#0b1d21!important;border-bottom:1px solid #1d4147!important}
- .nav-group{margin:5px 0!important}
- .nav-group[open] .nav-items{grid-template-columns:repeat(2,minmax(0,1fr))!important}
- .section{background:linear-gradient(155deg,#09191d,#0a1c20)!important}
- .card{padding:14px!important}
-}
-</style>
 </head>
 <body>
-<header><div class="brand"><div class="logo">م</div><div><h1>NEXUS</h1><p>منصتك الجامعية للدراسة والتنظيم والمعرفة — تعمل دون إنترنت</p></div></div><div class="nx-fb-nav" aria-label="التنقل الرئيسي">
-<button type="button" data-tab="home">🏠 الرئيسية</button>
-<button type="button" data-tab="campusChat">💬 المجتمع</button>
-<button type="button" data-tab="tasks">☑️ المهام</button>
-<button type="button" data-tab="reports">📊 التقارير</button>
-</div>
-<button type="button" data-tab="uni">🎓 الدراسة</button><div class="actions"><select aria-label="Language" id="languageSelect" onchange="setLanguage(this.value)" style="width:auto;min-width:145px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ku">کوردی</option></select><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('restore').click()">استعادة نسخة</button><input accept=".json" hidden="" id="restore" onchange="importData(event)" type="file"/></div></header>
+<header><div class="brand"><div class="logo">م</div><div><h1>NEXUS</h1><p>منصتك الجامعية للدراسة والتنظيم والمعرفة — تعمل دون إنترنت</p></div></div><div class="actions"><select aria-label="Language" id="languageSelect" onchange="setLanguage(this.value)" style="width:auto;min-width:145px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ku">کوردی</option></select><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('restore').click()">استعادة نسخة</button><input accept=".json" hidden="" id="restore" onchange="importData(event)" type="file"/></div></header>
 <div class="wrap">
 <nav aria-label="أقسام دفتر المعرفة" class="tabs" id="tabs">
 <div class="sidebar-tools"><div class="sidebar-caption">مساحة العمل</div><input aria-label="ابحث عن قسم" id="navQuickSearch" placeholder="ابحث عن قسم..." type="search"/></div>
@@ -1020,8 +997,7 @@ footer{color:#668c89!important}
 <div class="nav-items"><button class="active" data-tab="home">🏠 الرئيسية</button><button data-tab="reports">📊 التقارير</button><button data-tab="search">🔎 البحث الشامل</button></div>
 </details>
 <details class="nav-group">
-<summary><span class="nav-emoji">🎓</span><span>الدراسة والتعلّم</span><small>الجامعة واللغات والقراءة</small></summary>
-<div class="nav-items"><button data-tab="uni">🎓 الجامعة</button><button data-tab="handouts">📑 الملازم</button><button data-tab="books">📚 الكتب PDF</button><button data-tab="words">🔤 المفردات</button><button data-tab="glossary">📖 قاموس المصطلحات</button><button data-tab="reading">📘 مختبر القراءة</button><button data-tab="review">🧠 المراجعة الذكية</button><button data-tab="studyPlanner">🗺️ المخطط الدراسي</button><button data-tab="questions">❓ بنك الأسئلة</button><button data-tab="errors">✍️ سجل الأخطاء</button></div>
+<summary><span class="nav-emoji">🎓</span><span>الدراسة والتعلّم</span><small>الجامعة واللغات والقراءة</small></summary><div class="nav-items"><button data-tab="uni">🎓 الجامعة</button><button data-tab="handouts">📑 الملازم</button><button data-tab="books">📚 الكتب PDF</button><button data-tab="words">🔤 المفردات</button><button data-tab="glossary">📖 قاموس المصطلحات</button><button data-tab="reading">📘 مختبر القراءة</button><button data-tab="review">🧠 المراجعة الذكية</button><button data-tab="studyPlanner">🗺️ المخطط الدراسي</button><button data-tab="questions">❓ بنك الأسئلة</button><button data-tab="errors">✍️ سجل الأخطاء</button></div>
 </details>
 <details class="nav-group">
 <summary><span class="nav-emoji">🗓️</span><span>تنظيم الحياة</span><small>المهام والعادات والوقت</small></summary>
@@ -1064,17 +1040,7 @@ footer{color:#668c89!important}
 <div class="nav-items"><button data-tab="uniSchedule">🗓️ الجدول الجامعي</button><button data-tab="examCenter">📝 مركز الامتحانات</button><button data-tab="researchCenter">📑 البحوث والتقارير</button><button data-tab="attendanceLog">📍 الحضور والغياب</button><button data-tab="languageAcademy">🌐 أكاديمية اللغات</button><button data-tab="coursesCenter">🎓 الدورات التعليمية</button><button data-tab="researchLab">🔬 البحث والاستكشاف</button><button data-tab="personalProjects">🚀 المشاريع الشخصية</button><button data-tab="portfolioWorks">🖼️ معرض الأعمال</button><button data-tab="travelPlans">✈️ السفر والرحلات</button><button data-tab="recurringTasks">🔁 المهام المتكررة</button><button data-tab="appointments">⏰ مركز المواعيد</button><button data-tab="decisionJournal">⚖️ دفتر القرارات</button><button data-tab="personalStats">📊 الإحصائيات الشخصية</button><button data-tab="financialGoals">💳 الأهداف المالية</button></div>
 </details>
 <details class="nav-group" open=""><summary><span class="nav-emoji">🎓</span><span>خدمات الطالب الجديدة</span><small>أدوات دراسية متكاملة</small></summary><div class="nav-items"><button data-tab="studentTools">🚀 مركز خدمات الطالب — المكتبة والمعدل والاختبارات والمجموعات</button></div></details>
-</nav><aside class="nx-fb-right" aria-label="لوحة جانبية">
-<div class="nx-fb-box"><h3>مرحباً بك في NEXUS</h3><p>مساحتك الجامعية للتواصل وتنظيم الدراسة ومتابعة الإنجاز.</p><p><span class="nx-fb-online"></span> مساحة العمل الجامعية</p></div>
-<div class="nx-fb-box"><h3>اختصاراتك</h3><div class="nx-fb-shortcuts">
-<button type="button" data-tab="campusChat">💬 الدردشة الجامعية</button>
-<button type="button" data-tab="uniSchedule">🎓 الجدول الجامعي</button>
-<button type="button" data-tab="examCenter">📝 الامتحانات</button>
-<button type="button" data-tab="attendanceLog">📋 الحضور والغياب</button>
-<button type="button" data-tab="studentTools">🧰 خدمات الطالب</button>
-</div></div>
-<div class="nx-fb-box"><h3>جامعة التقنية الوسطى</h3><p>قسم المحاسبة · NEXUS CAMPUS</p><p>تعلّم، شارك، وتقدّم بخطوة كل يوم.</p></div>
-</aside>
+</nav>
 <section class="section" id="campusChat">
 <h2>💬 الدردشة الجامعية</h2>
 <div class="card" style="margin-bottom:14px">
@@ -1096,11 +1062,12 @@ footer{color:#668c89!important}
 <p class="muted">غرفة NEXUS العامة · الرسائل تظهر لجميع الطلاب المسجلين. لا ترسل معلومات خاصة.</p>
 </div>
 </section>
-<div id="nxLoginOverlay" style="display:none;position:fixed;inset:0;z-index:10010;background:#07111edb;backdrop-filter:blur(5px);padding:18px;align-items:center;justify-content:center">
+<div id="nxLoginOverlay" style="display:flex;position:fixed;inset:0;z-index:10010;background:#07111edb;backdrop-filter:blur(5px);padding:18px;align-items:center;justify-content:center">
 <div class="card" style="width:min(440px,100%);background:#223344!important;color:#edf2f5!important;border:1px solid #d6ad55!important">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0;color:#e1bd70">🔐 حساب NEXUS</h3><button class="secondary" id="nxCloseLogin" type="button">إغلاق</button></div>
-<p class="muted">اكتب اسمك الطلابي للدخول إلى NEXUS CHAT. لا تحتاج إلى بريد إلكتروني أو كلمة مرور.</p>
-<label for="nxAuthName">اسم الطالب</label><input autocomplete="name" id="nxAuthName" maxlength="40" placeholder="اكتب اسمك الثلاثي" required="" type="text"/>
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0;color:#e1bd70">🔐 حساب NEXUS</h3></div>
+<p class="muted">دخول الإدارة محمي بالبريد الإلكتروني وكلمة المرور.</p>
+<label for="nxAuthEmail">البريد الإلكتروني للمدير</label><input autocomplete="username" id="nxAuthEmail" type="email" placeholder="البريد الإلكتروني" required/>
+<label for="nxAuthPassword">كلمة المرور</label><input autocomplete="current-password" id="nxAuthPassword" type="password" placeholder="كلمة المرور" required/>
 <div class="actions"><button id="nxLoginBtn" type="button">دخول إلى NEXUS</button></div>
 <p id="nxAuthError" style="color:#ff9b9b;font-size:12px;white-space:pre-wrap"></p>
 </div>
@@ -1176,7 +1143,8 @@ footer{color:#668c89!important}
 <section class="section" id="photoStudy"><h2>📚 الصور الدراسية</h2><div class="notice">مكان مستقل لصور المحاضرات والملخصات والخرائط الذهنية والرسومات التعليمية. تبقى الصور محفوظة محلياً على هذا المتصفح وتعمل دون إنترنت.</div><div class="split"><div class="card"><h3>إضافة صور دراسية</h3><label>عنوان الصور</label><input id="pgStudyTitle" placeholder="مثلاً: مبادئ الموازنة"/><label>المادة</label><select id="pgStudyCategory"><option>المحاسبة</option><option>الاقتصاد</option><option>الإدارة</option><option>الرياضيات</option><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>علوم عامة</option><option>أخرى</option></select><label>التاريخ</label><input id="pgStudyDate" type="date"/><label>ملاحظات</label><textarea id="pgStudyNote" placeholder="شرح مختصر أو معلومة مهمة"></textarea><label>اختر الصور</label><input accept="image/*" id="pgStudyFiles" multiple="" type="file"/><div class="actions"><button onclick="savePhotoGroup('study')">حفظ الصور الدراسية</button></div></div><div class="card"><div class="photo-gallery-head"><h3>مكتبتي الدراسية</h3><input id="pgStudySearch" oninput="renderPhotoGroup('study')" placeholder="ابحث في الصور..." style="max-width:220px"/></div><div class="photo-gallery-grid" id="pgStudyList"></div></div></div></section>
 <section class="section" id="photoPersonal"><h2>👤 الصور الشخصية</h2><div class="notice">احتفظ بصورك الشخصية والصور التي تحبها في مكان خاص ومنظم.</div><div class="split"><div class="card"><h3>إضافة صورة شخصية</h3><label>عنوان الصورة</label><input id="pgPersonalTitle" placeholder="اكتب عنواناً للصورة"/><label>التاريخ</label><input id="pgPersonalDate" type="date"/><label>وصف أو ملاحظات</label><textarea id="pgPersonalNote"></textarea><label>اختر الصور</label><input accept="image/*" id="pgPersonalFiles" multiple="" type="file"/><div class="actions"><button onclick="savePhotoGroup('personal')">حفظ الصور الشخصية</button></div></div><div class="card"><div class="photo-gallery-head"><h3>أرشيف الصور الشخصية</h3><input id="pgPersonalSearch" oninput="renderPhotoGroup('personal')" placeholder="ابحث في الصور..." style="max-width:220px"/></div><div class="photo-gallery-grid" id="pgPersonalList"></div></div></div></section>
 <section class="section" id="photoMemories"><h2>💛 صور الذكريات</h2><div class="notice">اجمع صور المناسبات والرحلات والأيام الجميلة واللحظات التي تريد الاحتفاظ بها.</div><div class="split"><div class="card"><h3>إضافة ذكرى مصورة</h3><label>عنوان الذكرى</label><input id="pgMemoryTitle" placeholder="مثلاً: يوم مميز لا يُنسى"/><label>تاريخ الذكرى</label><input id="pgMemoryDate" type="date"/><label>القصة أو التفاصيل</label><textarea id="pgMemoryNote" placeholder="اكتب ما تريد تذكره عن هذه اللحظة"></textarea><label>اختر الصور</label><input accept="image/*" id="pgMemoryFiles" multiple="" type="file"/><div class="actions"><button onclick="savePhotoGroup('memory')">حفظ الذكريات</button></div></div><div class="card"><div class="photo-gallery-head"><h3>ألبوم الذكريات</h3><input id="pgMemorySearch" oninput="renderPhotoGroup('memory')" placeholder="ابحث في الذكريات..." style="max-width:220px"/></div><div class="photo-gallery-grid" id="pgMemoryList"></div></div></div></section>
-<section class="section" id="studyGallery"><h2>🖼️ المعرض الدراسي</h2><div class="notice">مكتبة بصرية لمخططاتك ورسوماتك التعليمية والصور التي أولّدها لك. احفظ الصورة من المحادثة إلى جهازك، ثم أضفها هنا لتبقى مرتبة حسب المادة ويمكنك مراجعتها دون إنترنت على هذا المتصفح.</div><div class="split"><div class="card"><h3>إضافة صورة تعليمية</h3><label>عنوان الصورة</label><input id="sgTitle" placeholder="مثلاً: دورة حياة الخلية أو مبادئ الموازنة"/><div class="formgrid"><div><label>المادة</label><select id="sgSubject"><option>المحاسبة</option><option>الاقتصاد</option><option>الإدارة</option><option>الرياضيات</option><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>اللغة الألمانية</option><option>اللغة الفرنسية</option><option>اللغة الكردية</option><option>علوم عامة</option><option>أخرى</option></select></div><div><label>التاريخ</label><input id="sgDate" type="date"/></div></div><label>شرح أو ملاحظات</label><textarea id="sgNote" placeholder="ما الفكرة التي تشرحها الصورة؟"></textarea><label>اختر صورة أو أكثر</label><input accept="image/*" id="sgFiles" multiple="" type="file"/><div class="actions"><button onclick="saveStudyImages()">إضافة إلى المعرض</button></div><p class="muted">تُحفظ الصور داخل مخزن المتصفح المحلي، وليس داخل ملف النسخة الاحتياطية JSON. لا تمسح بيانات المتصفح قبل تصدير صورك أو الاحتفاظ بنسخ منها.</p></div><div class="card"><h3>مكتبتك البصرية</h3><div class="formgrid"><div><label>ابحث عن صورة</label><input id="sgSearch" oninput="renderStudyImages()" placeholder="عنوان، مادة، شرح..."/></div><div><label>تصفية حسب المادة</label><select id="sgFilter" onchange="renderStudyImages()"><option value="">كل المواد</option><option>المحاسبة</option><option>الاقتصاد</option><option>الإدارة</option><option>الرياضيات</option><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>اللغة الألمانية</option><option>اللغة الفرنسية</option><option>اللغة الكردية</option><option>علوم عامة</option><option>أخرى</option></select></div></div><div class="study-gallery-grid" id="studyGalleryList"><div class="empty">أضف أول صورة تعليمية لتبدأ مكتبتك</div></div></div></div></section><section class="section" id="words"><h2>دفتر المفردات واللغة</h2><div class="split"><div class="card"><h3>إضافة مفردة أو بيت شعر</h3><label>النوع</label><select id="wType"><option value="English">إنجليزي</option><option value="Arabic">عربي / بلاغة</option><option value="Poetry">بيت شعر / حكمة</option></select><label>📅 تاريخ الحفظ</label><input id="wDate" type="date"/><label>الكلمة أو النص</label><input id="wTerm" placeholder="اكتب الكلمة أو البيت"/><label>المعنى أو الترجمة</label><textarea id="wMeaning" placeholder="المعنى، النطق، مثال..."></textarea><div class="actions"><button onclick="addWord()">حفظ في دفتري</button></div></div><div class="card"><h3>مفرداتي المحفوظة</h3><div class="list" id="wordList"></div></div></div></section>
+<section class="section" id="studyGallery"><h2>🖼️ المعرض الدراسي</h2><div class="notice">مكتبة بصرية لمخططاتك ورسوماتك التعليمية والصور التي أولّدها لك. احفظ الصورة من المحادثة إلى جهازك، ثم أضفها هنا لتبقى مرتبة حسب المادة ويمكنك مراجعتها دون إنترنت على هذا المتصفح.</div><div class="split"><div class="card"><h3>إضافة صورة تعليمية</h3><label>عنوان الصورة</label><input id="sgTitle" placeholder="مثلاً: دورة حياة الخلية أو مبادئ الموازنة"/><div class="formgrid"><div><label>المادة</label><select id="sgSubject"><option>المحاسبة</option><option>الاقتصاد</option><option>الإدارة</option><option>الرياضيات</option><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>اللغة الألمانية</option><option>اللغة الفرنسية</option><option>اللغة الكردية</option><option>علوم عامة</option><option>أخرى</option></select></div><div><label>التاريخ</label><input id="sgDate" type="date"/></div></div><label>شرح أو ملاحظات</label><textarea id="sgNote" placeholder="ما الفكرة التي تشرحها الصورة؟"></textarea><label>اختر صورة أو أكثر</label><input accept="image/*" id="sgFiles" multiple="" type="file"/><div class="actions"><button onclick="saveStudyImages()">إضافة إلى المعرض</button></div><p class="muted">تُحفظ الصور داخل مخزن المتصفح المحلي، وليس داخل ملف النسخة الاحتياطية JSON. لا تمسح بيانات المتصفح قبل تصدير صورك أو الاحتفاظ بنسخ منها.</p></div><div class="card"><h3>مكتبتك البصرية</h3><div class="formgrid"><div><label>ابحث عن صورة</label><input id="sgSearch" oninput="renderStudyImages()" placeholder="عنوان، مادة، شرح..."/></div><div><label>تصفية حسب المادة</label><select id="sgFilter" onchange="renderStudyImages()"><option value="">كل المواد</option><option>المحاسبة</option><option>الاقتصاد</option><option>الإدارة</option><option>الرياضيات</option><option>اللغة العربية</option><option>اللغة الإنجليزية</option><option>اللغة الألمانية</option><option>اللغة الفرنسية</option><option>اللغة الكردية</option><option>علوم عامة</option><option>أخرى</option></select></div></div><div class="study-gallery-grid" id="studyGalleryList"><div class="empty">أضف أول صورة تعليمية لتبدأ مكتبتك</div></div></div></div></section>
+<section class="section" id="words"><h2>دفتر المفردات واللغة</h2><div class="split"><div class="card"><h3>إضافة مفردة أو بيت شعر</h3><label>النوع</label><select id="wType"><option value="English">إنجليزي</option><option value="Arabic">عربي / بلاغة</option><option value="Poetry">بيت شعر / حكمة</option></select><label>📅 تاريخ الحفظ</label><input id="wDate" type="date"/><label>الكلمة أو النص</label><input id="wTerm" placeholder="اكتب الكلمة أو البيت"/><label>المعنى أو الترجمة</label><textarea id="wMeaning" placeholder="المعنى، النطق، مثال..."></textarea><div class="actions"><button onclick="addWord()">حفظ في دفتري</button></div></div><div class="card"><h3>مفرداتي المحفوظة</h3><div class="list" id="wordList"></div></div></div></section>
 <section class="section" id="habits"><h2>العادات والاستمرارية</h2><div class="split"><div class="card"><h3>إضافة عادة</h3><label>اسم العادة</label><input id="hName" placeholder="مثلاً: قراءة 20 دقيقة"/><div class="actions"><button onclick="addHabit()">إضافة عادة</button></div><p class="muted">علّم العادة عند إنجازها اليوم. يتم حفظ تاريخ الإنجاز.</p></div><div class="card"><h3>عاداتك اليومية</h3><div class="list" id="habitList"></div></div></div></section>
 <section class="section" id="featuredVideos"><h2>▶️ فيديوهاتي المميزة</h2><div class="notice">احفظ روابط الفيديوهات التي تريد الرجوع إليها: محاضرات، شروحات، وثائقيات، إلهام ومحتوى تحبه. أضف رابط YouTube أو أي رابط فيديو، ويمكنك تعديل بياناته لاحقاً.</div><div class="split"><div class="card"><h3>إضافة فيديو مميز</h3><label>عنوان الفيديو</label><input id="fvTitle" placeholder="مثلاً: شرح مبادئ المحاسبة"/><label>رابط الفيديو</label><input id="fvUrl" placeholder="https://..." type="url"/><label>التصنيف</label><select id="fvCategory"><option>تعليمي ودراسي</option><option>ثقافة عامة ووثائقيات</option><option>تحفيز وتطوير الذات</option><option>مونتاج وتصميم</option><option>ترفيه</option><option>أخرى</option></select><label>ملاحظات (اختياري)</label><textarea id="fvNote" placeholder="ليش تريد تحتفظ بهذا الفيديو؟"></textarea><div class="actions"><button onclick="addFeaturedVideo()">حفظ الفيديو</button></div></div><div class="card"><h3>مكتبتي المرئية</h3><input id="fvSearch" oninput="renderFeaturedVideos()" placeholder="ابحث عن فيديو..."/><div class="list" id="featuredVideoList"></div></div></div></section>
 <section class="section" id="tasks"><h2>المهام اليومية <span class="gold">✦</span></h2><div class="split"><div class="card"><h3>أضف شيئاً تريد إنجازه</h3><label>المهمة</label><input id="tTitle" placeholder="مثلاً: مراجعة محاضرة المحاسبة"/><div class="formgrid"><div><label>📅 تاريخ المهمة</label><input id="tDate" onchange="syncTaskViewFromForm()" type="date"/></div><div><label>الأولوية</label><select id="tPriority"><option value="عادية">عادية</option><option value="مهمة">مهمة</option><option value="عاجلة">عاجلة</option></select></div></div><label>تفاصيل (اختياري)</label><input id="tDetail" placeholder="ملاحظات قصيرة"/><div class="actions"><button onclick="addTask()">إضافة المهمة</button></div></div><div class="card compact"><h3>📅 صفحة مهام اليوم المحدد</h3><div class="notice">اختر أي تاريخ حتى تنتقل إلى صفحة ذلك اليوم وحده. مهام بقية الأيام تبقى محفوظة.</div><label for="taskViewDate">التاريخ الذي تريد عرضه</label><input id="taskViewDate" onchange="selectTaskDate()" type="date"/><div class="actions"><button class="secondary" onclick="shiftTaskDate(-1)">◀ اليوم السابق</button><button class="secondary" onclick="setTaskDateToday()">اليوم</button><button class="secondary" onclick="shiftTaskDate(1)">اليوم التالي ▶</button></div><h3 id="taskDayHeading" style="margin-top:16px">مهام هذا اليوم</h3><div class="muted" id="taskDaySummary"></div><p class="muted">ضع علامة ✓ عند إنجاز المهمة. يمكنك تعديلها أو نقلها إلى تاريخ آخر.</p><div class="formgrid"><div><label>عرض المهام</label><select id="taskFilter" onchange="renderTasks()"><option value="date">هذا اليوم فقط</option><option value="all">كل الأيام</option><option value="open">غير المنجزة</option><option value="done">المنجزة</option></select></div></div><div class="list" id="taskList"></div></div></div></section>
@@ -2028,9 +1996,7 @@ table th{background:#293b4b!important;color:#e1bd70!important}td,th{border-color
 <div id="nxAdminLoginArea">
   <div class="st-row"><div><label>بريد المدير</label><input id="nxAdminEmail" type="email" autocomplete="username" placeholder="البريد المعتمد للمدير"></div>
   <div><label>كلمة مرور المدير</label><input id="nxAdminPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور"></div>
-  <button id="nxAdminLoginBtn" type="button">دخول المدير</button>
-  <button id="nxAdminGoogleBtn" type="button" style="background:#fff;color:#202124;border:1px solid #dadce0;width:100%">🌐 تسجيل الدخول باستخدام Google</button></div>
-  <p class="st-small" id="nxAdminAuthStatus">يلزم إنشاء حساب بريد/كلمة مرور للمدير في Firebase Authentication مرة واحدة.</p>
+  <button id="nxAdminLoginBtn" type="button">دخول المدير</button></div>  <p class="st-small" id="nxAdminAuthStatus">يلزم إنشاء حساب بريد/كلمة مرور للمدير في Firebase Authentication مرة واحدة.</p>
 </div>
 <div id="nxAdminTools" style="display:none">
   <div class="st-row" style="align-items:center;justify-content:space-between"><b id="nxAdminWelcome" style="color:#e1bd70">المدير متصل</b><button class="secondary" id="nxAdminLogoutBtn" type="button">تسجيل خروج المدير</button></div>
@@ -2067,7 +2033,7 @@ table th{background:#293b4b!important;color:#e1bd70!important}td,th{border-color
 /* NEXUS CAMPUS 8.1 — Integrated Workspace */
 
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
-import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged, signInAnonymously, updateProfile, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
 import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
 import { getAI, getGenerativeModel, GoogleAIBackend } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-ai.js";
 
@@ -2113,17 +2079,18 @@ window.nexusCloudSaveProfile = async function(profile) {
 };
 
 function showAuth(user) {
-  currentUser = user || null;
-  const name = user?.displayName || "";
-  if (el("nxAuthStatus")) el("nxAuthStatus").textContent = user ? `مسجل الدخول باسم ${name || "طالب"}` : "لم يتم تسجيل الدخول";
-  if (el("nxSignOut")) el("nxSignOut").hidden = !user;
-  if (el("nxOpenLogin")) el("nxOpenLogin").textContent = user ? "تغيير اسم الطالب" : "دخول باسم الطالب";
-  if (el("nxChatInput")) el("nxChatInput").disabled = !user;
-  if (el("nxSendMessage")) el("nxSendMessage").disabled = !user;
+  const allowed = !!user && (user.email || "").toLowerCase() === "alirsool1986a@gmail.com";
+  currentUser = allowed ? user : null;
+  if (el("nxAuthStatus")) el("nxAuthStatus").textContent = allowed ? `مسجل الدخول كمدير: ${user.email}` : "يجب تسجيل دخول المدير";
+  if (el("nxSignOut")) el("nxSignOut").hidden = !allowed;
+  if (el("nxOpenLogin")) el("nxOpenLogin").textContent = allowed ? "حساب المدير" : "دخول المدير";
+  if (el("nxChatInput")) el("nxChatInput").disabled = !allowed;
+  if (el("nxSendMessage")) el("nxSendMessage").disabled = !allowed;
   if (stopMessages) { stopMessages(); stopMessages = null; }
-  if (user && store) { listenToMessages(); syncStudentProfile(user).catch(e => status("تم الدخول، لكن تعذرت مزامنة الملف الجامعي: " + e.message, true)); }
-  if (!user && el("nxChatMessages")) el("nxChatMessages").innerHTML = '<div class="empty">سجّل الدخول باسمك حتى تشاهد محادثات الطلاب</div>';
-  if (el("nxLoginOverlay")) el("nxLoginOverlay").style.display = (!user || !name) ? "flex" : "none";
+  if (allowed && store) { listenToMessages(); }
+  if (!allowed && user && user.email) { signOut(auth).catch(()=>{}); }
+  if (!allowed && el("nxChatMessages")) el("nxChatMessages").innerHTML = '<div class="empty">سجّل دخول المدير للوصول إلى المحادثات</div>';
+  if (el("nxLoginOverlay")) el("nxLoginOverlay").style.display = allowed ? "none" : "flex";
 }
 function listenToMessages() {
   const q = query(collection(store, "campusMessages"), orderBy("createdAt", "desc"), limit(100));
@@ -2161,31 +2128,48 @@ try {
 el("nxOpenLogin")?.addEventListener("click", () => {
   el("nxAuthError").textContent = "";
   el("nxAuthName").value = currentUser?.displayName || "";
-  el("nxLoginOverlay").style.display = "flex";
+  if (!currentUser) el("nxLoginOverlay").style.display = "flex";
 });
-el("nxCloseLogin")?.addEventListener("click", () => el("nxLoginOverlay").style.display = "none");
+el("nxCloseLogin")?.addEventListener("click", () => {
+  if (!currentUser) {
+    const gate = el("nxLoginOverlay");
+    if (gate) gate.style.display = "flex";
+    status("أكمل تسجيل الدخول أولاً للوصول إلى NEXUS.", true);
+  } else {
+    const gate = el("nxLoginOverlay");
+    if (gate) gate.style.display = "none";
+  }
+});
+// Keep the authentication gate visible until Firebase confirms an authorized session.
+el("nxLoginOverlay")?.addEventListener("click", event => {
+  if (event.target === el("nxLoginOverlay") && !currentUser) {
+    event.preventDefault(); event.stopPropagation();
+    el("nxLoginOverlay").style.display = "flex";
+  }
+});
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !currentUser) {
+    event.preventDefault(); event.stopImmediatePropagation();
+    if (el("nxLoginOverlay")) el("nxLoginOverlay").style.display = "flex";
+  }
+}, true);
 el("nxLoginBtn")?.addEventListener("click", async () => {
-  const name = el("nxAuthName").value.trim();
-  if (!name) return status("اكتب اسم الطالب أولاً.", true);
-  if (name.length < 3) return status("اكتب اسماً واضحاً لا يقل عن 3 أحرف.", true);
-  if (!auth) return status("تعذر الاتصال بخدمة تسجيل الدخول. تحقق من الإنترنت وإعدادات Firebase.", true);
+  const email = (el("nxAuthEmail")?.value || "").trim().toLowerCase();
+  const password = el("nxAuthPassword")?.value || "";
+  if (!email || !password) return status("أدخل البريد الإلكتروني وكلمة المرور.", true);
+  if (email !== "alirsool1986a@gmail.com") return status("هذا الحساب غير مخوّل بالدخول إلى لوحة المدير.", true);
+  if (!auth) return status("خدمة تسجيل الدخول غير جاهزة. تحقق من الإنترنت وإعدادات Firebase.", true);
   const btn = el("nxLoginBtn"); btn.disabled = true;
   try {
-    let user = auth.currentUser;
-    if (!user) {
-      const credential = await signInAnonymously(auth);
-      user = credential.user;
-    }
-    await updateProfile(user, {displayName:name});    currentUser = auth.currentUser;
+    await signInWithEmailAndPassword(auth, email, password);
     el("nxLoginOverlay").style.display = "none";
-    showAuth(currentUser);
-    status(`أهلاً ${name}، أنت الآن داخل NEXUS.`);
+    status("تم التحقق من حساب المدير بنجاح.");
   } catch(e) {
-    const code = e.code || "";
-    let msg = e.message;
-    if (code === "auth/operation-not-allowed") msg = "فعّل Anonymous من Firebase Authentication → Sign-in method.";
-    if (code === "auth/network-request-failed") msg = "تحقق من اتصال الإنترنت ثم حاول مرة أخرى.";
-    status("تعذر تسجيل الدخول: " + msg, true);
+    let msg = e.message || "تعذر تسجيل الدخول.";
+    if (e.code === "auth/invalid-credential" || e.code === "auth/wrong-password" || e.code === "auth/user-not-found") msg = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+    if (e.code === "auth/too-many-requests") msg = "محاولات كثيرة؛ انتظر قليلاً ثم حاول مجدداً.";
+    if (e.code === "auth/network-request-failed") msg = "تحقق من اتصال الإنترنت.";
+    status("فشل تسجيل دخول المدير: " + msg, true);
   } finally { btn.disabled = false; }
 });
 el("nxSignOut")?.addEventListener("click", async () => {
@@ -2283,240 +2267,8 @@ input,select,textarea{background:#091419!important;border:1px solid #285056!impo
 @media(max-width:1000px){.wrap{display:flex!important;flex-direction:column!important;padding:12px!important}#tabs{position:relative!important;top:auto!important;width:100%!important;height:auto!important;max-height:42vh!important;display:grid!important;grid-template-columns:1fr 1fr!important;grid-row:auto!important}#tabs .sidebar-tools,#tabs>.nav-items{grid-column:1/-1!important}.section{width:100%!important}.nx-campus-showcase{grid-template-columns:1fr!important}.nx-showcase-photos{grid-template-rows:100px 100px!important}}
 @media(max-width:560px){header{padding:10px!important}.brand p{display:none}.brand h1{font-size:19px!important}header .actions{width:100%;justify-content:flex-start}.wrap{gap:12px!important}#tabs{grid-template-columns:1fr!important;max-height:38vh!important}.nx-showcase-photos{grid-template-rows:85px 85px!important}.nx-campus-showcase{padding:15px!important}.section>h2{font-size:21px!important}}
 
-
-/* NEXUS NAV REWORK — navigation layout only; all original sections and features remain */
-:root{--blue:#28c7b7;--blue2:#087f83;--gold:#28c7b7;--gold2:#087f83}
-.nx-fb-nav{position:sticky;top:0;z-index:100;background:#09131df2;border-bottom:1px solid #214b50;padding:10px clamp(12px,3vw,36px);display:flex;gap:9px;justify-content:center;backdrop-filter:blur(14px)}
-.nx-fb-nav button{min-width:120px;border-radius:12px;background:#101e29;border:1px solid #24434a;color:#c5e5e2;padding:11px 16px}
-.nx-fb-nav button:hover,.nx-fb-nav button:focus{background:#123b3c;border-color:#28c7b7}
-.wrap{display:grid;grid-template-columns:minmax(230px,270px) minmax(0,1fr);gap:18px;align-items:start;max-width:1600px}
-#tabs{grid-column:1;grid-row:1 / span 99;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;display:flex;flex-direction:column;gap:9px;margin:0;padding:12px;background:#0c1721;border:1px solid #203b43;border-radius:16px;scrollbar-width:thin}
-#tabs .sidebar-tools{position:sticky;top:0;z-index:2;background:#0c1721;padding-bottom:8px}
-#tabs .sidebar-caption{font-weight:900;color:#83d9d1;padding:5px 4px 9px}
-#tabs .nav-items{display:grid!important;grid-template-columns:1fr!important;gap:5px;margin:0!important;padding:0 8px 10px}
-#tabs .nav-group{border-radius:12px;background:#101e29;border-color:#203b43}
-#tabs .nav-group summary{padding:12px;color:#d8efed}
-#tabs .nav-group[open]{border-color:#287f7c}
-#tabs .nav-group .nav-items button{width:100%;text-align:right;border-radius:9px;padding:10px 11px;background:#0c1822;border:1px solid transparent;color:#bdd1d1}
-#tabs .nav-group .nav-items button.active{background:linear-gradient(110deg,#087f83,#145d63);border-color:#28c7b7;color:#fff;box-shadow:inset -3px 0 #55e0d0}
-.wrap>.section{grid-column:2;grid-row:auto;min-width:0}
-.wrap>.section.active{display:block}
-.card,.nav-group,.notice{border-color:#25434a}
-button,.btn{border-color:#208f8a}
-@media(max-width:850px){
- .wrap{display:flex;flex-direction:column;gap:12px}
- #tabs{position:relative;top:auto;max-height:none;width:100%;display:flex;flex-direction:row;overflow-x:auto;overflow-y:hidden;align-items:flex-start;scroll-snap-type:x proximity}
- #tabs .sidebar-tools{min-width:180px;position:relative}
- #tabs>.nav-items{min-width:190px}
- #tabs .nav-group{min-width:190px;flex:0 0 190px;scroll-snap-align:start}
- #tabs .nav-group .nav-items{grid-template-columns:1fr!important}
- .wrap>.section{width:100%}
- .nx-fb-nav{justify-content:flex-start;overflow-x:auto}
- .nx-fb-nav button{min-width:105px;white-space:nowrap}
-}
-@media(max-width:520px){
- header{padding:14px}
- .wrap{padding:12px}
- #tabs{padding:8px}
- #tabs .nav-group{min-width:165px;flex-basis:165px}
- #tabs .sidebar-tools{min-width:155px}
- .nx-fb-nav{padding:8px}
- .nx-fb-nav button{min-width:94px;padding:10px 12px;font-size:12px}
-}
-
-
-/* three-column workspace: section content stays central, utility rail stays separate */
-@media(min-width:851px){
- .wrap{grid-template-columns:minmax(220px,255px) minmax(0,1fr) minmax(190px,225px)}
- #tabs{grid-column:1;grid-row:1 / span 99}
- .wrap>.section{grid-column:2}
- .nx-fb-right{grid-column:3;grid-row:1 / span 99;position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;align-self:start}
-}
-@media(max-width:850px){
- .wrap>.section{order:2}
- .nx-fb-right{order:3;width:100%}
- #tabs{order:1}
-}
 </style>
-<script type="module">
-/* NEXUS CAMPUS 7.6 — Student Services */
-
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-app.js";
-import { getAuth, onAuthStateChanged, signInAnonymously, updateProfile, signOut, setPersistence, browserLocalPersistence } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-auth.js";
-import { getFirestore, collection, addDoc, query, orderBy, limit, onSnapshot, serverTimestamp, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/12.14.0/firebase-firestore.js";
-
-// إعدادات Web App لمشروع NEXUS CHAT نفسه
-const firebaseConfig = {
-  apiKey: "AIzaSyDxaq4Y21XzED63JsXp5KVPxTs7zOgtvGY",
-  authDomain: "nexus-chat-df1d3.firebaseapp.com",
-  projectId: "nexus-chat-df1d3",
-  storageBucket: "nexus-chat-df1d3.firebasestorage.app",
-  messagingSenderId: "953941987656",
-  appId: "1:953941987656:web:25f269bbb37fac565da37d",
-  measurementId: "G-6V460D1LFC"
-};
-const el = id => document.getElementById(id);
-if (document.getElementById("nxLoginOverlay")) document.getElementById("nxLoginOverlay").style.display = "flex";
-let auth = null, store = null, currentUser = null, stopMessages = null;
-
-function status(message, error=false) {
-  if (el("nxAuthError")) el("nxAuthError").textContent = error ? message : "";
-  if (el("nxCloudNotice")) el("nxCloudNotice").textContent = message;
-}
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-async function syncStudentProfile(user) {
-  if (!user || !store) return;
-  const profileRef = doc(store, "studentProfiles", user.uid);
-  const remote = await getDoc(profileRef);
-  if (remote.exists()) {
-    const profile = remote.data();
-    localStorage.setItem("nexusStudentProfile", JSON.stringify(profile));
-    if (typeof loadNexusStudentProfile === "function") loadNexusStudentProfile();
-  } else {
-    const local = JSON.parse(localStorage.getItem("nexusStudentProfile") || "{}");
-    await setDoc(profileRef, {...local, uid:user.uid, updatedAt:new Date().toISOString()}, {merge:true});
-  }
-}
-window.nexusCloudSaveProfile = async function(profile) {
-  if (!currentUser || !store) return false;
-  await setDoc(doc(store, "studentProfiles", currentUser.uid),
-    {...profile, uid:currentUser.uid, updatedAt:new Date().toISOString()}, {merge:true});
-  return true;
-};
-
-function showAuth(user) {
-  currentUser = user || null;
-  const name = user?.displayName || "";
-  if (el("nxAuthStatus")) el("nxAuthStatus").textContent = user ? `مسجل الدخول باسم ${name || "طالب"}` : "لم يتم تسجيل الدخول";
-  if (el("nxSignOut")) el("nxSignOut").hidden = !user;
-  if (el("nxOpenLogin")) el("nxOpenLogin").textContent = user ? "تغيير اسم الطالب" : "دخول باسم الطالب";
-  if (el("nxChatInput")) el("nxChatInput").disabled = !user;
-  if (el("nxSendMessage")) el("nxSendMessage").disabled = !user;
-  if (stopMessages) { stopMessages(); stopMessages = null; }
-  if (user && store) { listenToMessages(); syncStudentProfile(user).catch(e => status("تم الدخول، لكن تعذرت مزامنة الملف الجامعي: " + e.message, true)); }
-  if (!user && el("nxChatMessages")) el("nxChatMessages").innerHTML = '<div class="empty">سجّل الدخول باسمك حتى تشاهد محادثات الطلاب</div>';
-  if (el("nxLoginOverlay")) el("nxLoginOverlay").style.display = (!user || !name) ? "flex" : "none";
-}
-function listenToMessages() {
-  const q = query(collection(store, "campusMessages"), orderBy("createdAt", "desc"), limit(100));
-  stopMessages = onSnapshot(q, snap => {
-    const messages = snap.docs.map(d => ({id:d.id,...d.data()})).reverse();
-    el("nxChatMessages").innerHTML = messages.length ? messages.map(m => `
-      <div style="align-self:${m.uid===currentUser?.uid?'flex-start':'flex-end'};max-width:88%;background:${m.uid===currentUser?.uid?'#29445a':'#314b3e'};border:1px solid #587083;border-radius:12px;padding:9px 12px">
-       <b style="display:block;color:#e1bd70;font-size:12px">${escapeHTML(m.displayName || "طالب")}</b>
-       <span style="white-space:pre-wrap;overflow-wrap:anywhere">${escapeHTML(m.text)}</span>
-       <small style="display:block;color:#c1cbd3;margin-top:5px;font-size:10px">${m.createdAt?.toDate ? m.createdAt.toDate().toLocaleString("ar-IQ") : "الآن"}</small>
-      </div>`).join("") : '<div class="empty">لا توجد رسائل بعد. كن أول من يكتب 👋</div>';
-    el("nxChatMessages").scrollTop = el("nxChatMessages").scrollHeight;
-    el("nxChatPresence").textContent = "متصل بالسيرفر · تحديث فوري";
-  }, err => status("تعذر تحميل الرسائل: " + err.message + " — تحقق من Firestore Rules.", true));
-}
-try {
-  const app = initializeApp(firebaseConfig);
-  auth = getAuth(app);
-  store = getFirestore(app);
-  await setPersistence(auth, browserLocalPersistence);
-  onAuthStateChanged(auth, showAuth);
-  status("تم ربط NEXUS بخدمة الدردشة. سجّل الدخول باسم الطالب للبدء.");
-} catch (e) {
-  status("تعذر تهيئة Firebase: " + e.message, true);
-}
-
-el("nxOpenLogin")?.addEventListener("click", () => {
-  el("nxAuthError").textContent = "";
-  el("nxAuthName").value = currentUser?.displayName || "";
-  el("nxLoginOverlay").style.display = "flex";
-});
-el("nxCloseLogin")?.addEventListener("click", () => el("nxLoginOverlay").style.display = "none");
-el("nxLoginBtn")?.addEventListener("click", async () => {
-  const name = el("nxAuthName").value.trim();
-  if (!name) return status("اكتب اسم الطالب أولاً.", true);
-  if (name.length < 3) return status("اكتب اسماً واضحاً لا يقل عن 3 أحرف.", true);
-  if (!auth) return status("تعذر الاتصال بخدمة تسجيل الدخول. تحقق من الإنترنت وإعدادات Firebase.", true);
-  const btn = el("nxLoginBtn"); btn.disabled = true;
-  try {
-    let user = auth.currentUser;
-    if (!user) {
-      const credential = await signInAnonymously(auth);
-      user = credential.user;
-    }
-    await updateProfile(user, {displayName:name});
-    currentUser = auth.currentUser;
-    el("nxLoginOverlay").style.display = "none";
-    showAuth(currentUser);
-    status(`أهلاً ${name}، أنت الآن داخل NEXUS.`);
-  } catch(e) {
-    const code = e.code || "";
-    let msg = e.message;
-    if (code === "auth/operation-not-allowed") msg = "فعّل Anonymous من Firebase Authentication → Sign-in method.";
-    if (code === "auth/network-request-failed") msg = "تحقق من اتصال الإنترنت ثم حاول مرة أخرى.";
-    status("تعذر تسجيل الدخول: " + msg, true);
-  } finally { btn.disabled = false; }
-});
-el("nxSignOut")?.addEventListener("click", async () => {
-  if (auth) await signOut(auth);
-});
-el("nxChatForm")?.addEventListener("submit", async e => {
-  e.preventDefault();
-  if (!currentUser || !store) return status("سجّل الدخول باسم الطالب قبل إرسال الرسائل.", true);
-  const input = el("nxChatInput"), message = input.value.trim();
-  if (!message) return;
-  input.disabled = true;
-  try {
-    await addDoc(collection(store, "campusMessages"), {
-      uid: currentUser.uid, displayName: currentUser.displayName || "طالب",
-      text: message, createdAt: serverTimestamp()
-    });
-    input.value = "";
-  } catch(err) { status("تعذر إرسال الرسالة: " + err.message + " — تحقق من Firestore Rules.", true); }
-  finally { input.disabled = false; input.focus(); }
-});
-
-// Live assignments and student submissions (shared through the same Firestore project)
-let liveAssignments = [], liveSubmissions = [], stopAssignments = null, stopSubmissions = null;
-function renderLiveAssignments(){
-  const host=el("stAssignmentsList"); if(!host) return;
-  if(!currentUser){host.innerHTML='<div class="st-muted">سجّل الدخول حتى تشاهد الواجبات وترسل إجابتك.</div>';return;}
-  if(!liveAssignments.length){host.innerHTML='<div class="st-muted">لا توجد واجبات منشورة حالياً.</div>';return;}
-  host.innerHTML=liveAssignments.map(a=>{
-    const mine=liveSubmissions.find(x=>x.assignmentId===a.id && x.uid===currentUser.uid);
-    const count=liveSubmissions.filter(x=>x.assignmentId===a.id).length;
-    return `<article class="st-item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="color:#f0d69a">${escapeHTML(a.title||'واجب')}</b><span class="st-small">${escapeHTML(a.type||'واجب')} · ${escapeHTML(a.subject||'')}</span></div>
-    <p style="white-space:pre-wrap;margin:10px 0">${escapeHTML(a.body||'')}</p><div class="st-small">نشره: ${escapeHTML(a.publisher||'مدرس')} · ${a.dueDate?'آخر موعد: '+escapeHTML(a.dueDate)+' · ':''}${a.points?'الدرجة: '+escapeHTML(a.points)+' · ':''}عدد الإجابات: ${count}</div>
-    ${mine?`<div class="notice" style="margin-top:10px">✅ تم إرسال إجابتك بتاريخ ${escapeHTML(mine.createdLabel||'')}. يمكنك إرسال إجابة جديدة لتحديثها.</div>`:''}
-    <label style="margin-top:10px">إجابتك</label><textarea id="stAnswer-${a.id}" placeholder="اكتب إجابتك هنا">${mine?escapeHTML(mine.answer):''}</textarea>
-    <div class="st-row"><button onclick="window.nxSubmitAssignment('${a.id}')">📤 إرسال الإجابة</button>${a.publisherUid===currentUser.uid?`<button class="secondary" onclick="window.nxShowSubmissions('${a.id}')">👀 عرض التسليمات (${count})</button>`:''}</div></article>`;
-  }).join('');
-}
-function renderSubmissions(assignmentId){
- const host=el('stAssignmentSubmissions');if(!host)return;
- const a=liveAssignments.find(x=>x.id===assignmentId);
- const list=liveSubmissions.filter(x=>x.assignmentId===assignmentId);
- host.innerHTML=`<div class="card" style="background:#172735;border:1px solid #49657b"><h4>إجابات: ${escapeHTML(a?.title||'الواجب')}</h4>${list.length?list.map(x=>`<div class="st-item" style="display:block"><b>${escapeHTML(x.displayName||'طالب')}</b><p style="white-space:pre-wrap">${escapeHTML(x.answer||'')}</p><small class="st-small">${escapeHTML(x.createdLabel||'')}</small></div>`).join(''):'<p class="st-muted">لم تصل إجابات بعد.</p>'}</div>`;
-}
-window.nxSubmitAssignment=async function(id){
- if(!currentUser||!store)return alert('سجّل الدخول أولاً.');
- const input=el('stAnswer-'+id),answer=input?.value.trim();if(!answer)return alert('اكتب إجابتك قبل الإرسال.');
- try{await setDoc(doc(store,'studentSubmissions',id+'_'+currentUser.uid),{assignmentId:id,uid:currentUser.uid,displayName:currentUser.displayName||'طالب',answer,createdAt:serverTimestamp(),createdLabel:new Date().toLocaleString('ar-IQ')});alert('تم إرسال إجابتك بنجاح. وإذا أرسلت مرة ثانية فسيتم تحديث إجابتك السابقة.');}
- catch(e){alert('تعذر إرسال الإجابة: '+e.message+' — تحقق من Firestore Rules.');}
-};
-window.nxShowSubmissions=function(id){renderSubmissions(id);};
-// Manager build: publishing is handled only by the authenticated administrator module below.
-el('stPublishAssignment')?.addEventListener('click',()=>alert('النشر متاح من لوحة المدير بعد تسجيل الدخول بحساب المدير.'));
-function startAssignmentFeeds(){
- if(!store||!currentUser)return;
- if(stopAssignments)stopAssignments();if(stopSubmissions)stopSubmissions();
- stopAssignments=onSnapshot(collection(store,'studentAssignments'),snap=>{liveAssignments=snap.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));renderLiveAssignments();},e=>{const h=el('stAssignmentsList');if(h)h.innerHTML='<div class="st-muted">تعذر تحميل الواجبات: '+escapeHTML(e.message)+'</div>';});
- stopSubmissions=onSnapshot(collection(store,'studentSubmissions'),snap=>{liveSubmissions=snap.docs.map(d=>({id:d.id,...d.data()}));renderLiveAssignments();},e=>console.warn('NEXUS submissions:',e));
-}
-const assignmentTab=document.querySelector('[data-st-tab="assignments"]');
-assignmentTab?.addEventListener('click',()=>{if(currentUser)startAssignmentFeeds();});
-const oldShowAuth=showAuth;
-// Hook into auth changes without changing the existing login/chat flow
-onAuthStateChanged(auth, user=>{if(user){startAssignmentFeeds();}else{if(stopAssignments)stopAssignments();if(stopSubmissions)stopSubmissions();liveAssignments=[];liveSubmissions=[];renderLiveAssignments();}});
-</script><script>
+<script>
 /* NEXUS 7.6 — activate all Student Services panels and controls */
 (()=>{
  const root=document.getElementById('studentTools'); if(!root)return;
@@ -2590,7 +2342,6 @@ function adminEscape(v) {
 }
 function setAdminUI(user) {
   adminUser = user && user.email?.toLowerCase() === NX_ADMIN_EMAIL.toLowerCase() ? user : null;
-  document.body.classList.toggle('nx-admin-authenticated', !!adminUser);
   $a("nxAdminLoginArea").style.display = adminUser ? "none" : "block";
   $a("nxAdminTools").style.display = adminUser ? "block" : "none";
   if (adminUser) {
@@ -2619,22 +2370,6 @@ $a("nxAdminLoginBtn").addEventListener("click", async()=>{
       : e.message;
     adminStatus(msg,true);
   } finally { b.disabled=false; }
-});
-$a("nxAdminGoogleBtn").addEventListener("click",async()=>{
-  const b=$a("nxAdminGoogleBtn"); b.disabled=true;
-  try {
-    const provider=new GoogleAuthProvider(); provider.setCustomParameters({prompt:"select_account"});
-    const credential=await signInWithPopup(adminAuth,provider);
-    if((credential.user.email||"").toLowerCase()!==NX_ADMIN_EMAIL.toLowerCase()){
-      await signOut(adminAuth);
-      adminStatus("هذا الحساب غير مخوّل كمدير. استخدم حساب Google المعتمد للمدير.",true);
-      return;
-    }
-    adminStatus("تم تسجيل دخول المدير باستخدام Google.");
-  } catch(e) {
-    const msg=e.code==="auth/operation-not-allowed"?"فعّل Google من Firebase Authentication → Sign-in method.":e.code==="auth/unauthorized-domain"?"أضف نطاق موقع NEXUS إلى Authorized domains في Firebase.":e.code==="auth/popup-blocked"?"اسمح بالنوافذ المنبثقة للموقع ثم حاول مرة أخرى.":e.message;
-    adminStatus("تعذر تسجيل الدخول عبر Google: "+msg,true);
-  } finally {b.disabled=false;}
 });
 $a("nxAdminLogoutBtn").addEventListener("click",()=>signOut(adminAuth));
 
