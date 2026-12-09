@@ -989,6 +989,68 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}body{overflow-x:hidden
 @media(max-width:1000px){.wrap{display:flex!important;flex-direction:column!important;width:100%!important;max-width:100%!important;padding:12px!important;gap:12px!important}.tabs,#tabs{position:relative!important;top:auto!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:42vh!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;overflow-y:auto!important;overflow-x:hidden!important}.section,.hub-section,.card{min-width:0!important;max-width:100%!important;width:100%!important}.section{padding:18px 14px 30px!important}.split{grid-template-columns:1fr!important}.grid,.formgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}table{display:block!important;max-width:100%!important;overflow-x:auto!important;-webkit-overflow-scrolling:touch!important}}
 @media(max-width:600px){header{height:auto!important;min-height:0!important;padding:10px 12px!important;flex-wrap:wrap!important;gap:9px!important}.brand{min-width:0!important}.brand h1{font-size:18px!important}.brand p{display:none!important}header .actions{width:100%!important;display:flex!important;flex-wrap:wrap!important;gap:7px!important}header .actions>*{flex:1 1 auto!important;min-width:0!important}.wrap{padding:8px!important;gap:9px!important}.tabs,#tabs{grid-template-columns:1fr!important;max-height:38vh!important;padding:7px!important}.section,.hub-section{padding:13px 10px 24px!important}.card{padding:12px!important}.grid,.formgrid{grid-template-columns:1fr!important}.actions{flex-wrap:wrap!important}.actions button,.actions .btn{flex:1 1 calc(50% - 7px)!important;min-height:42px!important}input,select,textarea{width:100%!important;min-width:0!important}button{min-height:42px!important;touch-action:manipulation}.item{flex-wrap:wrap!important;gap:9px!important}.item .actions{width:100%!important}.item .actions button{flex:1 1 0!important}h1,h2,h3{overflow-wrap:anywhere!important}.hub-hero{padding:14px!important}}
 </style>
+<style id="nexus-instagram-redesign">
+:root{--bg:#09070d;--panel:#15101b;--panel2:#211629;--line:#39263f;--text:#fff8ff;--muted:#b9a8bd;--blue:#d946ef;--blue2:#9333ea;--good:#34d399;--red:#fb7185;--gold:#f9a8d4;--gold2:#c026d3}
+body{background:radial-gradient(ellipse at 88% -8%,#7c2d9250 0,transparent 34%),radial-gradient(ellipse at 8% 12%,#f9731630 0,transparent 28%),linear-gradient(145deg,#09070d 0%,#130d19 48%,#0c0911 100%)!important;color:#fff8ff!important}
+header{background:#100b16ed!important;border-bottom:1px solid #49264f!important;box-shadow:0 8px 30px #0005!important;backdrop-filter:blur(16px)}
+.brand .logo{background:linear-gradient(135deg,#feda75 0%,#fa7e1e 25%,#d62976 52%,#962fbf 76%,#4f5bd5 100%)!important;color:white!important;box-shadow:0 0 25px #d6297650!important;border-radius:15px!important}
+.brand h1{letter-spacing:.3px}
+button,.btn{background:linear-gradient(115deg,#d62976,#962fbf 58%,#4f5bd5)!important;border:1px solid #c45acb!important;color:white!important;border-radius:12px!important;box-shadow:0 5px 16px #962fbf24}
+button.secondary{background:#211629!important;border-color:#51345a!important;box-shadow:none!important}
+button.danger{background:linear-gradient(120deg,#9f1239,#e11d48)!important;border-color:#fb7185!important}
+.wrap{max-width:1680px!important}
+.tabs{background:#120d18!important;border-left:1px solid #45264d!important;box-shadow:-12px 0 35px #0003!important}
+.sidebar-caption{color:#f0abfc!important}
+.sidebar-tools input{background:#1b1221!important;border:1px solid #56335f!important;border-radius:12px!important;color:#fff!important}
+.nav-group{border-radius:13px!important}
+.nav-group[open]{background:linear-gradient(145deg,#25152b,#17101e)!important;border:1px solid #693c70!important;box-shadow:0 8px 24px #0004!important}
+.nav-group summary{color:#fceeff!important}
+.nav-group summary:hover{background:#2c1932!important}
+.nav-group summary:after{color:#f0abfc!important}
+.nav-group summary small{color:#bda8c5!important}
+.tabs .nav-items button{border-radius:10px!important;color:#d5c4dc!important}
+.tabs .nav-items button:hover{background:#2b1933!important;border-color:#57325f!important;color:white!important}
+.tabs .nav-items button.active{background:linear-gradient(105deg,#d6297638,#962fbf45,#4f5bd535)!important;border:1px solid #c05acb!important;color:#fff!important;box-shadow:inset -3px 0 #f0abfc,0 4px 14px #962fbf22!important}
+.tabs>.nav-items button[data-tab="campusChat"]{background:linear-gradient(110deg,#d62976,#962fbf 60%,#4f5bd5)!important;border:0!important;color:white!important;border-radius:12px!important}
+.section h2{color:#fff!important;font-weight:900!important}
+.section h2:after{content:"";display:block;width:76px;height:3px;margin-top:10px;border-radius:5px;background:linear-gradient(90deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.card{background:linear-gradient(145deg,#1b1321ed,#120e18f5)!important;border:1px solid #42294b!important;border-radius:18px!important;box-shadow:0 12px 34px #0004,0 1px 0 #ffffff08 inset!important}
+.card:before{height:2px!important;background:linear-gradient(90deg,transparent,#fa7e1e,#d62976,#962fbf,#4f5bd5,transparent)!important;opacity:.85!important}
+.item{background:#17101d!important;border:1px solid #3e2948!important;border-radius:13px!important}
+.item:hover{border-color:#a34ab3!important}
+.item.is-checked{background:#10251f!important;border-color:#28745d!important}
+.notice{background:#29152c!important;border-color:#8b3c83!important;color:#fce7ff!important;border-radius:12px!important}
+input,select,textarea{background:#100b16!important;border:1px solid #4a3153!important;border-radius:11px!important;color:#fff!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:#d946ef!important;box-shadow:0 0 0 3px #d946ef25!important}
+label{color:#e8d8ed!important}
+.quote-card{background:#211329!important;border-right-color:#d946ef!important;border-radius:12px!important}
+.gold,.metric,.month b{color:#f0abfc!important}
+.bar{background:#33213b!important}.bar span{background:linear-gradient(90deg,#fa7e1e,#d62976,#962fbf,#4f5bd5)!important}
+th{color:#f0abfc!important}
+.uni-week-table th{background:#321b3a!important;color:#fce7ff!important}
+.uni-day-cell{color:#f0abfc!important}
+.month{background:#1b1222!important;border-color:#4b3154!important;border-radius:12px!important}
+.empty{border-color:#65436e!important;background:#1a1120!important;border-radius:13px!important}
+.badge{background:#392044!important;color:#f5c7ff!important}
+footer{color:#9c83a5!important}
+@media(max-width:900px){
+ .tabs{background:linear-gradient(145deg,#17101e,#100b16)!important;border:1px solid #56335f!important;border-radius:16px!important;box-shadow:0 8px 25px #0004!important}
+ .nav-group{background:#211629!important;border:1px solid #4a3153!important;border-radius:13px!important}
+ .nav-group[open]{background:linear-gradient(145deg,#2a1732,#1a1121)!important}
+ .nav-group summary{color:#fff!important}
+ .tabs .nav-items button{background:#191120!important;border:1px solid #3c2944!important}
+ .tabs .nav-items button.active{background:linear-gradient(110deg,#d62976,#962fbf)!important;color:white!important}
+ .wrap{padding-top:14px!important}
+ .card{border-radius:15px!important}
+}
+@media(max-width:520px){
+ header{border-radius:0 0 18px 18px!important}
+ header .brand .logo{width:40px!important;height:40px!important}
+ .tabs{max-height:42vh!important;scrollbar-color:#a33ab4 #1b1222!important}
+ .nav-group{width:82vw!important}
+ .section h2{font-size:19px!important}
+}
+</style>
 </head>
 <body>
 <header><div class="brand"><div class="logo">م</div><div><h1>NEXUS</h1><p>منصتك الجامعية للدراسة والتنظيم والمعرفة — تعمل دون إنترنت</p></div></div><div class="actions"><select aria-label="Language" id="languageSelect" onchange="setLanguage(this.value)" style="width:auto;min-width:145px"><option value="ar">العربية</option><option value="en">English</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="ku">کوردی</option></select><button class="secondary" onclick="exportData()">تصدير نسخة احتياطية</button><button class="secondary" onclick="document.getElementById('restore').click()">استعادة نسخة</button><input accept=".json" hidden="" id="restore" onchange="importData(event)" type="file"/></div></header>
