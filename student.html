@@ -2527,13 +2527,15 @@ $a("nxAdminPublishBtn").addEventListener("click",async()=>{
   const title=$a("nxAdminTitle").value.trim();
   const body=$a("nxAdminBody").value.trim();
   if(!title || !body) return ($a("nxAdminPublishStatus").textContent="اكتب عنوان المنشور والسؤال أو التعليمات.");
+  const publishType=$a("nxAdminType").value, correctAnswer=$a("nxAdminCorrectAnswer")?.value.trim()||"";
+  if(publishType==="اختبار قصير"&&!correctAnswer) return ($a("nxAdminPublishStatus").textContent="أدخل الإجابة الصحيحة حتى نستطيع احتساب نقاط الطلاب.");
   const b=$a("nxAdminPublishBtn"); b.disabled=true;
   try {
     const type=$a("nxAdminType").value;
     const options=$a("nxAdminOptions").value.split("|").map(x=>x.trim()).filter(Boolean);
     await addDoc(collection(adminDb,"studentAssignments"),{
       title, body, subject:$a("nxAdminSubject").value.trim(), type,
-      options:type==="اختبار قصير"?options:[], correctAnswer:type==="اختبار قصير"?($a("nxAdminCorrectAnswer")?.value.trim()||""):"", dueDate:$a("nxAdminDue").value,
+      options:type==="اختبار قصير"?options:[], correctAnswer:type==="اختبار قصير"?correctAnswer:"", dueDate:$a("nxAdminDue").value,
       points:$a("nxAdminPoints").value, publisher:adminUser.email,
       publisherUid:adminUser.uid, publisherEmail:adminUser.email,
       createdAt:serverTimestamp(), published:true
