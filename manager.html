@@ -2441,11 +2441,13 @@ $a("nxAdminPublishBtn").addEventListener("click",async()=>{
   const title=$a("nxAdminTitle").value.trim();
   const body=$a("nxAdminBody").value.trim();
   if(!title || !body) return ($a("nxAdminPublishStatus").textContent="اكتب عنوان المنشور والسؤال أو التعليمات.");
+  const publishType=$a("nxAdminType").value, correctAnswer=$a("nxAdminCorrectAnswer")?.value.trim()||"";
+  if(publishType==="اختبار قصير"&&!correctAnswer) return ($a("nxAdminPublishStatus").textContent="أدخل الإجابة الصحيحة حتى نستطيع احتساب نقاط الطلاب.");
   const b=$a("nxAdminPublishBtn"); b.disabled=true;
   try {
     await addDoc(collection(adminDb,"studentAssignments"),{
       title, body, subject:$a("nxAdminSubject").value.trim(),
-      type:$a("nxAdminType").value, correctAnswer:$a("nxAdminCorrectAnswer")?.value.trim()||"", dueDate:$a("nxAdminDue").value,
+      type:$a("nxAdminType").value, correctAnswer:publishType==="اختبار قصير"?correctAnswer:"", dueDate:$a("nxAdminDue").value,
       points:$a("nxAdminPoints").value, publisher:adminUser.email,
       publisherUid:adminUser.uid, publisherEmail:adminUser.email,
       createdAt:serverTimestamp(), published:true
