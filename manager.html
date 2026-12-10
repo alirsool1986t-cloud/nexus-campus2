@@ -2461,6 +2461,11 @@ function startAdminSubmissions(){
   if(stopAdminSubmissions) stopAdminSubmissions();
   stopAdminSubmissions=onSnapshot(collection(adminDb,"studentSubmissions"),snap=>{
     const items=snap.docs.map(d=>({id:d.id,...d.data()}));
+    const month=new Date().getFullYear()+"-"+String(new Date().getMonth()+1).padStart(2,"0");
+    const sums={};items.filter(x=>x.monthKey===month&&x.isCorrect).forEach(x=>{const k=x.uid||x.displayName||"unknown";if(!sums[k])sums[k]={name:x.displayName||"طالب",points:0};sums[k].points+=Number(x.pointsEarned)||0;});
+    const ranking=Object.values(sums).sort((a,b)=>b.points-a.points).slice(0,10);
+    const rankHost=$a("nxAdminMonthlyPoints");
+    if(rankHost)rankHost.innerHTML=ranking.length?ranking.map((x,i)=>'<div class="st-item"><b>'+(i+1)+'. '+adminEscape(x.name)+'</b><strong style="float:left">'+x.points+' نقطة</strong></div>').join(""):'<div class="st-muted">لا توجد نقاط مسجلة لهذا الشهر بعد.</div>';
     const host=$a("nxAdminSubmissions");
     host.innerHTML=items.length?items.sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0)).map(x=>
       `<article class="st-item" style="display:block"><b>${adminEscape(x.displayName||"طالب")}</b>
