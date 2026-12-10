@@ -2065,10 +2065,10 @@ table th{background:#293b4b!important;color:#e1bd70!important}td,th{border-color
   <div><label>المادة</label><input id="nxAdminSubject" placeholder="مبادئ المحاسبة"></div>
   <div><label>نوع المنشور</label><select id="nxAdminType"><option value="واجب">واجب</option><option value="اختبار قصير">اختبار قصير</option><option value="إعلان">إعلان</option><option value="سؤال للمناقشة">سؤال للمناقشة</option></select></div></div>
   <label>التفاصيل / السؤال / نص الإعلان</label><textarea id="nxAdminBody" placeholder="اكتب السؤال أو التعليمات أو الإعلان بالتفصيل"></textarea>
-  <label>خيارات الاختبار (اختياري — افصل بين الخيارات بعلامة |)</label><input id="nxAdminOptions" placeholder="الخيار الأول | الخيار الثاني | الخيار الثالث">
+  <label>خيارات الاختبار (اختياري — افصل بين الخيارات بعلامة |)</label><label>الإجابة الصحيحة للاختبار (تُستخدم لحساب النقاط)</label><input id="nxAdminCorrectAnswer" placeholder="اكتب نص الخيار الصحيح كما يظهر للطالب"><input id="nxAdminOptions" placeholder="الخيار الأول | الخيار الثاني | الخيار الثالث">
   <div class="st-row"><div><label>آخر موعد للتسليم</label><input id="nxAdminDue" type="date"></div><div><label>الدرجة</label><input id="nxAdminPoints" type="number" min="0" max="100" placeholder="10"></div><button id="nxAdminPublishBtn" type="button">📢 نشر للطلاب</button></div>
   <p class="st-small" id="nxAdminPublishStatus"></p>
-  <h4>📥 تسليمات الطلاب</h4><div id="nxAdminSubmissions" class="st-list"><div class="st-muted">بانتظار تحميل التسليمات...</div></div>
+  <h4>🏆 ترتيب نقاط الطلاب لهذا الشهر</h4><div id="nxAdminMonthlyPoints" class="st-list"><div class="st-muted">يظهر الترتيب بعد تحميل التسليمات.</div></div><h4>📥 تسليمات الطلاب</h4><div id="nxAdminSubmissions" class="st-list"><div class="st-muted">بانتظار تحميل التسليمات...</div></div>
   <h4 style="margin-top:22px">💬 آراء الطلاب ومقترحاتهم</h4><p class="st-small">هنا تظهر جميع الاقتراحات العامة. يمكنك متابعة حالتها أو حذف المحتوى غير المناسب؛ والتعليقات ظاهرة للطلاب أيضاً.</p><div id="nxAdminFeedbackList" class="st-list"><div class="st-muted">بانتظار تحميل آراء الطلاب...</div></div>
 </div>
 </div>
@@ -2077,7 +2077,7 @@ table th{background:#293b4b!important;color:#e1bd70!important}td,th{border-color
 #nxAdminManagerPanel .st-row>div{flex:1;min-width:180px}
 #nxAdminManagerPanel button{white-space:nowrap}
 </style>
-<h4>📚 المنشورات المتاحة للطلاب</h4><div class="st-list" id="stAssignmentsList"><div class="st-muted">بانتظار الاتصال بالخادم...</div></div>
+<div class="card" id="nxMonthlyPointsPanel" style="margin:12px 0;padding:14px"><h3 style="margin-top:0">🏆 نقاطي لهذا الشهر</h3><div id="nxMyMonthlyPoints" style="font-size:24px;font-weight:900">0 نقطة</div><div id="nxMonthlyPointsLeaderboard" class="st-list"><div class="st-muted">تظهر لوحة الترتيب بعد تحميل الإجابات.</div></div><small class="st-small">تُحسب النقاط من الاختبارات القصيرة الصحيحة فقط، ويبدأ شهر جديد من الصفر مع الاحتفاظ بسجلات الأشهر السابقة.</small></div><h4>📚 المنشورات المتاحة للطلاب</h4><div class="st-list" id="stAssignmentsList"><div class="st-muted">بانتظار الاتصال بالخادم...</div></div>
 <div class="st-list" id="stAssignmentSubmissions"></div></div>
 <div class="card st-panel" data-st-panel="groups"><h3>👥 مجموعات الدراسة</h3><p class="st-muted">أنشئ مجموعات حسب المادة والمرحلة، وأضف وصفاً أو هدفاً للمجموعة. (المجموعات حالياً محفوظة محلياً وليست غرفاً مشتركة عبر الإنترنت).</p><div class="st-row"><div><label>اسم المجموعة</label><input id="stGroupName" placeholder="مجموعة محاسبة 1"/></div><div><label>المادة</label><input id="stGroupSubject" placeholder="مبادئ المحاسبة"/></div><div><label>المرحلة</label><select id="stGroupStage"><option>الأولى</option><option>الثانية</option><option>الثالثة</option><option>الرابعة</option></select></div><button onclick="stAddGroup()">إنشاء مجموعة</button></div><div class="st-list" id="stGroupsList"></div></div>
 <div class="card st-panel" data-st-panel="timetable"><h3>📅 جدولي الدراسي</h3><div class="st-row"><div><label>اليوم</label><select id="stDay"><option>الأحد</option><option>الاثنين</option><option>الثلاثاء</option><option>الأربعاء</option><option>الخميس</option><option>الجمعة</option><option>السبت</option></select></div><div><label>الوقت</label><input id="stTime" type="time"/></div><div><label>المادة</label><input id="stSubject" placeholder="اسم المادة"/></div><div><label>القاعة / التدريسي</label><input id="stRoom" placeholder="قاعة 2"/></div><button onclick="stAddLecture()">إضافة محاضرة</button></div><div class="st-list" id="stTimetableList"></div></div>
@@ -2270,7 +2270,19 @@ const el = id => document.getElementById(id);
 const escapeHTML = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let currentUser = null, liveAssignments = [], liveSubmissions = [], stopAssignments = null, stopSubmissions = null;
 function stopFeeds(){ if(stopAssignments){stopAssignments();stopAssignments=null;} if(stopSubmissions){stopSubmissions();stopSubmissions=null;} }
+function nxMonthKey(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");}
+function nxRenderMonthlyPoints(){
+ const month=nxMonthKey(),mine=liveSubmissions.filter(x=>x.uid===currentUser?.uid&&x.monthKey===month&&x.isCorrect);
+ const total=mine.reduce((n,x)=>n+(Number(x.pointsEarned)||0),0);
+ const score=el("nxMyMonthlyPoints");if(score)score.textContent=total+" نقطة";
+ const sums={};liveSubmissions.filter(x=>x.monthKey===month&&x.isCorrect).forEach(x=>{const k=x.uid||x.displayName||"unknown";if(!sums[k])sums[k]={name:x.displayName||"طالب",points:0};sums[k].points+=Number(x.pointsEarned)||0;});
+ const rows=Object.values(sums).sort((a,b)=>b.points-a.points).slice(0,10);
+ const markup=rows.length?rows.map((x,i)=>'<div class="item"><b>'+(i+1)+'. '+escapeHTML(x.name)+'</b><strong>'+x.points+' نقطة</strong></div>').join(""):'<div class="st-muted">لا توجد نقاط مسجلة لهذا الشهر بعد.</div>';
+ const host=el("nxMonthlyPointsLeaderboard");if(host)host.innerHTML=markup;
+ const admin=el("nxAdminMonthlyPoints");if(admin)admin.innerHTML=markup;
+}
 function renderLiveAssignments(){
+ nxRenderMonthlyPoints();
  const host=el("stAssignmentsList"); if(!host)return;
  if(!currentUser){host.innerHTML='<div class="st-muted">سجّل الدخول حتى تشاهد الواجبات وترسل إجابتك.</div>';return;}
  if(!liveAssignments.length){host.innerHTML='<div class="st-muted">لا توجد واجبات منشورة حالياً.</div>';return;}
@@ -2280,7 +2292,7 @@ function renderLiveAssignments(){
   const isAnnouncement=(a.type||"")==="إعلان";
   const choices=Array.isArray(a.options)?a.options:[];
   const answerControl=choices.length?`<div style="margin:10px 0">${choices.map((o,i)=>`<label style="display:flex;gap:8px;align-items:center;padding:7px"><input type="radio" name="stAnswerChoice-${escapeHTML(a.id)}" value="${escapeHTML(o)}" ${mine&&mine.answer===o?'checked':''} style="width:auto"> ${escapeHTML(o)}</label>`).join("")}</div>`:`<label style="margin-top:10px">إجابتك</label><textarea id="stAnswer-${escapeHTML(a.id)}" placeholder="اكتب إجابتك هنا">${mine?escapeHTML(mine.answer):""}</textarea>`;
-  return `<article class="st-item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="color:#f0d69a">${escapeHTML(a.title||"منشور")}</b><span class="st-small">${escapeHTML(a.type||"واجب")} · ${escapeHTML(a.subject||"")}</span></div><p style="white-space:pre-wrap;margin:10px 0">${escapeHTML(a.body||"")}</p>${choices.length?'<div class="st-small">اختر الإجابة المناسبة:</div>':''}<div class="st-small">نشره: ${escapeHTML(a.publisher||"الإدارة")} · ${a.dueDate?'آخر موعد: '+escapeHTML(a.dueDate)+' · ':''}${a.points?'الدرجة: '+escapeHTML(a.points)+' · ':''}${!isAnnouncement?'عدد الإجابات: '+count:''}</div>${!isAnnouncement&&mine?`<div class="notice" style="margin-top:10px">✅ تم إرسال إجابتك بتاريخ ${escapeHTML(mine.createdLabel||"")}. يمكنك إرسال إجابة جديدة لتحديثها.</div>`:""}${!isAnnouncement?answerControl:""}<div class="st-row">${!isAnnouncement?`<button type="button" data-submit-assignment="${escapeHTML(a.id)}">📤 إرسال الإجابة</button>`:""}${a.publisherUid===currentUser.uid?`<button type="button" class="secondary" data-show-submissions="${escapeHTML(a.id)}">👀 عرض التسليمات (${count})</button>`:""}</div></article>`;
+  return `<article class="st-item" style="display:block"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b style="color:#f0d69a">${escapeHTML(a.title||"منشور")}</b><span class="st-small">${escapeHTML(a.type||"واجب")} · ${escapeHTML(a.subject||"")}</span></div><p style="white-space:pre-wrap;margin:10px 0">${escapeHTML(a.body||"")}</p>${choices.length?'<div class="st-small">اختر الإجابة المناسبة:</div>':''}<div class="st-small">نشره: ${escapeHTML(a.publisher||"الإدارة")} · ${a.dueDate?'آخر موعد: '+escapeHTML(a.dueDate)+' · ':''}${a.points?'الدرجة: '+escapeHTML(a.points)+' · ':''}${!isAnnouncement?'عدد الإجابات: '+count:''}</div>${!isAnnouncement&&mine?`<div class="notice" style="margin-top:10px">${(a.type||"")==="اختبار قصير"?(mine.isCorrect?"✅ إجابة صحيحة — حصلت على "+(Number(mine.pointsEarned)||0)+" نقطة":"❌ إجابة غير صحيحة — 0 نقطة"):"✅ تم إرسال إجابتك بتاريخ "+escapeHTML(mine.createdLabel||"")}</div>`:""}${!isAnnouncement?answerControl:""}<div class="st-row">${!isAnnouncement?`<button type="button" data-submit-assignment="${escapeHTML(a.id)}" ${a.type==="اختبار قصير"&&mine?"disabled":""}>${a.type==="اختبار قصير"&&mine?"تم احتساب النتيجة":"📤 إرسال الإجابة"}</button>`:""}${a.publisherUid===currentUser.uid?`<button type="button" class="secondary" data-show-submissions="${escapeHTML(a.id)}">👀 عرض التسليمات (${count})</button>`:""}</div></article>`;
  }).join("");
 }
 function renderSubmissions(assignmentId){
@@ -2291,11 +2303,21 @@ function renderSubmissions(assignmentId){
 }
 async function submitAssignment(id){
  if(!currentUser||!store)return alert("سجّل الدخول أولاً.");
+ const assignment=liveAssignments.find(x=>x.id===id);if(!assignment)return alert("لم نعثر على الاختبار.");
  const choice=el("stAssignmentsList")?.querySelector(`input[name="stAnswerChoice-${CSS.escape(id)}"]:checked`);
  const input=el("stAnswer-"+id),answer=(choice?.value||input?.value||"").trim();
  if(!answer)return alert("اختر إجابة أو اكتب إجابتك قبل الإرسال.");
- try{await setDoc(doc(store,"studentSubmissions",id+"_"+currentUser.uid),{assignmentId:id,uid:currentUser.uid,displayName:currentUser.displayName||"طالب",answer,createdAt:serverTimestamp(),createdLabel:new Date().toLocaleString("ar-IQ")});alert("تم إرسال إجابتك بنجاح. وإذا أرسلت مرة ثانية فسيتم تحديث إجابتك السابقة.");}
- catch(e){alert("تعذر إرسال إجابتك: "+e.message+" — تحقق من صلاحيات Firestore.");}
+ const isQuiz=(assignment.type||"")==="اختبار قصير";
+ const prior=liveSubmissions.find(x=>x.assignmentId===id&&x.uid===currentUser.uid);
+ if(isQuiz&&prior)return alert("لقد أجبت عن هذا الاختبار مسبقاً؛ لا يمكن احتساب نقاط إضافية.");
+ const norm=v=>String(v??"").trim().toLocaleLowerCase("ar");
+ const isCorrect=isQuiz&&!!assignment.correctAnswer&&norm(answer)===norm(assignment.correctAnswer);
+ const pointsEarned=isCorrect?(Number(assignment.points)||10):0;
+ const d=new Date(),monthKey=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0");
+ try{
+  await setDoc(doc(store,"studentSubmissions",id+"_"+currentUser.uid),{assignmentId:id,uid:currentUser.uid,displayName:currentUser.displayName||"طالب",answer,isCorrect,pointsEarned,monthKey,createdAt:serverTimestamp(),createdLabel:d.toLocaleString("ar-IQ")});
+  alert(isQuiz?(isCorrect?"إجابة صحيحة! حصلت على "+pointsEarned+" نقطة.":"إجابة غير صحيحة، لا توجد نقاط هذه المرة."):"تم إرسال إجابتك بنجاح.");
+ }catch(e){alert("تعذر إرسال إجابتك: "+e.message+" — تحقق من صلاحيات Firestore.");}
 }
 function startFeeds(){
  if(!store||!currentUser)return; stopFeeds();
@@ -2511,12 +2533,12 @@ $a("nxAdminPublishBtn").addEventListener("click",async()=>{
     const options=$a("nxAdminOptions").value.split("|").map(x=>x.trim()).filter(Boolean);
     await addDoc(collection(adminDb,"studentAssignments"),{
       title, body, subject:$a("nxAdminSubject").value.trim(), type,
-      options:type==="اختبار قصير"?options:[], dueDate:$a("nxAdminDue").value,
+      options:type==="اختبار قصير"?options:[], correctAnswer:type==="اختبار قصير"?($a("nxAdminCorrectAnswer")?.value.trim()||""):"", dueDate:$a("nxAdminDue").value,
       points:$a("nxAdminPoints").value, publisher:adminUser.email,
       publisherUid:adminUser.uid, publisherEmail:adminUser.email,
       createdAt:serverTimestamp(), published:true
     });
-    ["nxAdminTitle","nxAdminSubject","nxAdminBody","nxAdminDue","nxAdminPoints","nxAdminOptions"].forEach(id=>$a(id).value="");
+    ["nxAdminTitle","nxAdminSubject","nxAdminBody","nxAdminDue","nxAdminPoints","nxAdminOptions","nxAdminCorrectAnswer"].forEach(id=>$a(id).value="");
     $a("nxAdminPublishStatus").textContent="تم النشر في قاعدة البيانات المشتركة. سيظهر للطلاب فور تحديث Firestore إذا كانت قواعد القراءة تسمح بذلك.";
   } catch(e) {
     $a("nxAdminPublishStatus").textContent="تعذر النشر: "+e.message+" — راجع Firestore Rules.";
