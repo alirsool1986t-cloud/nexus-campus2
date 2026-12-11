@@ -1654,6 +1654,30 @@ function addOpinion(){let topic=$('opTopic').value.trim();if(!topic)return alert
 function addCV(){let title=$('cvTitle').value.trim();if(!title)return alert('اكتب العنوان');db.cv.push({date:$('cvDate').value||today(),title,type:$('cvType').value,detail:$('cvDetail').value});$('cvTitle').value=$('cvDetail').value='';save()}
 function printCV(){let w=window.open('','_blank');if(!w)return alert('اسمح بفتح النوافذ للطباعة');w.document.write('<html dir="rtl"><meta charset="utf-8"><title>السيرة الذاتية</title><body style="font-family:Tahoma;padding:30px"><h1>السيرة الذاتية والملف المهني</h1>'+db.cv.map(x=>'<h3>'+esc(x.title)+'</h3><p>'+esc(x.type)+' · '+esc(x.date)+'</p><p>'+esc(x.detail)+'</p>').join('')+'
 
+<script id="nexus-navigation-emergency-fix">
+/* Independent navigation fallback: preserves every existing section and feature. */
+(function(){
+  document.addEventListener('click',function(event){
+    const button=event.target && event.target.closest ? event.target.closest('[data-tab]') : null;
+    if(!button)return;
+    let tabId=button.getAttribute('data-tab');
+    let target=document.getElementById(tabId);
+    if(!target && tabId==='studyMaps') target=document.getElementById('studyPlanner');
+    if(!target || !target.classList.contains('section'))return;
+    event.preventDefault();
+    event.stopPropagation();
+    if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+    document.querySelectorAll('[data-tab]').forEach(function(item){
+      item.classList.toggle('active',item.getAttribute('data-tab')===tabId || (tabId==='studyMaps' && item.getAttribute('data-tab')==='studyPlanner'));
+    });
+    document.querySelectorAll('.section').forEach(function(section){
+      section.classList.toggle('active',section===target);
+    });
+    document.querySelectorAll('.nav-group').forEach(function(group){group.open=false;});
+    target.scrollIntoView({behavior:'smooth',block:'start'});
+  },true);
+})();
+</script>
 </body></html>');w.document.close();w.print()}
 function renderFinal(){
 $('quoteList').innerHTML=db.quotes.slice().reverse().map((x,j)=>`<div class="item"><div><b>“${esc(x.quote)}”</b><br><small>📅 ${esc(x.date)} · ${esc(x.author)}<br>${esc(x.why)}</small></div><button class="danger" onclick="del('quotes',${db.quotes.length-1-j})">×</button></div>`).join('')||'<div class="empty">احفظ الكلمات التي تريد العودة إليها</div>';
