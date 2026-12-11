@@ -1708,6 +1708,7 @@ body.nx-manager-mode #studentTools [data-st-panel="quiz"]>p,body.nx-manager-mode
 })();
 </script>
 
+<style id="nexusRoleLayoutFix">body.nx-manager-mode #studentTools [data-st-panel]>.st-row{display:flex!important}</style>
 </body></html>');w.document.close();w.print()}
 function renderFinal(){
 $('quoteList').innerHTML=db.quotes.slice().reverse().map((x,j)=>`<div class="item"><div><b>“${esc(x.quote)}”</b><br><small>📅 ${esc(x.date)} · ${esc(x.author)}<br>${esc(x.why)}</small></div><button class="danger" onclick="del('quotes',${db.quotes.length-1-j})">×</button></div>`).join('')||'<div class="empty">احفظ الكلمات التي تريد العودة إليها</div>';
