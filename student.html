@@ -2202,16 +2202,18 @@ window.nexusCloudSaveProfile = async function(profile) {
 };
 
 function showAuth(user) {
-  const name = user?.displayName || "";
-  const allowed = !!user && !!name.trim() && sessionStorage.getItem("nexus_student_name_confirmed") === user.uid;
-  currentUser = allowed ? user : null;
+  const localName = (sessionStorage.getItem("nexus_student_access_name") || "").trim();
+  const firebaseAllowed = !!user && !!(user.displayName || "").trim() && sessionStorage.getItem("nexus_student_name_confirmed") === user.uid;
+  const allowed = firebaseAllowed || !!localName;
+  const name = firebaseAllowed ? (user.displayName || "") : localName;
+  currentUser = firebaseAllowed ? user : null;
   if (el("nxAuthStatus")) el("nxAuthStatus").textContent = allowed ? `مسجل الدخول باسم ${name}` : "يجب إدخال اسم الطالب لتسجيل الدخول";
-  if (el("nxSignOut")) el("nxSignOut").hidden = !allowed;
+  if (el("nxSignOut")) el("nxSignOut").hidden = !firebaseAllowed;
   if (el("nxOpenLogin")) el("nxOpenLogin").textContent = allowed ? "تغيير اسم الطالب" : "دخول باسم الطالب";
-  if (el("nxChatInput")) el("nxChatInput").disabled = !allowed;
-  if (el("nxSendMessage")) el("nxSendMessage").disabled = !allowed;
+  if (el("nxChatInput")) el("nxChatInput").disabled = !firebaseAllowed;
+  if (el("nxSendMessage")) el("nxSendMessage").disabled = !firebaseAllowed;
   if (stopMessages) { stopMessages(); stopMessages = null; }
-  if (allowed && store) { listenToMessages(); syncStudentProfile(user).catch(e => status("تم الدخول، لكن تعذرت مزامنة الملف الجامعي: " + e.message, true)); }
+  if (firebaseAllowed && store) { listenToMessages(); syncStudentProfile(user).catch(e => status("تم الدخول، لكن تعذرت مزامنة الملف الجامعي: " + e.message, true)); }
   if (!allowed && el("nxChatMessages")) el("nxChatMessages").innerHTML = '<div class="empty">سجّل الدخول باسمك حتى تشاهد محادثات الطلاب</div>';
   if (el("nxLoginOverlay")) el("nxLoginOverlay").style.display = allowed ? "none" : "flex";
   window.dispatchEvent(new Event("nexus-auth-updated"));
