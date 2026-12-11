@@ -2644,21 +2644,5 @@ button.primary,.btn-primary,.action-btn{background:linear-gradient(110deg,#fa7e1
 @media(max-width:850px){.tabs{position:relative!important;width:auto!important;max-width:none!important;margin:10px!important;border-radius:16px!important}.tabs .nav-items{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important}.wrap>.section,.wrap>footer{margin-right:0!important}.tabs .nav-items button{width:100%!important;text-align:right!important}}
 </style>
 
-<!-- NEXUS student permissions: hide manager-only controls without blocking navigation -->
-<style id="nexusStudentRoleStyles">
-body.nx-student-locked #attendanceLog .split>.card:first-child,body.nx-student-locked #attendanceLog .item .actions{display:none!important}
-body.nx-student-locked #studentTools [data-st-panel="library"]>.st-row,body.nx-student-locked #studentTools [data-st-panel="library"]>label,body.nx-student-locked #studentTools [data-st-panel="library"]>#stFileInput,body.nx-student-locked #studentTools [data-st-panel="gpa"]>.st-row,body.nx-student-locked #studentTools [data-st-panel="attendance"]>.st-row,body.nx-student-locked #studentTools [data-st-panel="quiz"]>p,body.nx-student-locked #studentTools [data-st-panel="quiz"]>label,body.nx-student-locked #studentTools [data-st-panel="quiz"]>.st-row,body.nx-student-locked #studentTools [data-st-panel="groups"]>p,body.nx-student-locked #studentTools [data-st-panel="groups"]>.st-row,body.nx-student-locked #studentTools [data-st-panel="timetable"]>.st-row{display:none!important}
-body.nx-student-locked #studentTools [data-file-del],body.nx-student-locked #studentTools [data-grade-del],body.nx-student-locked #studentTools [data-att-del],body.nx-student-locked #studentTools [data-q-del],body.nx-student-locked #studentTools [data-group-del],body.nx-student-locked #studentTools [data-lecture-del]{display:none!important}
-body.nx-manager-mode #attendanceLog .split>.card:first-child,body.nx-manager-mode #attendanceLog .item .actions,body.nx-manager-mode #studentTools [data-st-panel]>.st-row,body.nx-manager-mode #studentTools [data-file-del],body.nx-manager-mode #studentTools [data-grade-del],body.nx-manager-mode #studentTools [data-att-del],body.nx-manager-mode #studentTools [data-q-del],body.nx-manager-mode #studentTools [data-group-del],body.nx-manager-mode #studentTools [data-lecture-del]{display:revert!important}
-body.nx-manager-mode #studentTools [data-st-panel="library"]>label,body.nx-manager-mode #studentTools [data-st-panel="library"]>#stFileInput,body.nx-manager-mode #studentTools [data-st-panel="quiz"]>p,body.nx-manager-mode #studentTools [data-st-panel="quiz"]>label{display:block!important}
-</style>
-<script id="nexusStudentRoleGuard">
-(()=>{
- const panel=document.getElementById('nxAdminTools');
- const isManager=()=>!!panel&&getComputedStyle(panel).display!=='none'&&panel.offsetParent!==null;
- const sync=()=>{document.body.classList.toggle('nx-manager-mode',isManager());document.body.classList.toggle('nx-student-locked',!isManager());};
- sync(); if(panel)new MutationObserver(sync).observe(panel,{attributes:true,attributeFilter:['style','class']});
- document.addEventListener('click',e=>{if(isManager())return;const denied=e.target.closest('#studentTools [data-file-del],#studentTools [data-grade-del],#studentTools [data-att-del],#studentTools [data-q-del],#studentTools [data-group-del],#studentTools [data-lecture-del],#studentTools button[onclick*="stAddFile"],#studentTools button[onclick*="stAddGrade"],#studentTools button[onclick*="stAddAttendance"],#studentTools button[onclick*="stAddQuestion"],#studentTools button[onclick*="stAddGroup"],#studentTools button[onclick*="stAddLecture"]');if(denied){e.preventDefault();e.stopImmediatePropagation();alert('هذه الصلاحية متاحة للمدير فقط.');}},true);
-})();
-</script>
+
 </body></html>
