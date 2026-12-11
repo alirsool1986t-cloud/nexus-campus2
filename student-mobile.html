@@ -1684,6 +1684,41 @@ function printCV(){let w=window.open('','_blank');if(!w)return alert('اسمح �
   },true);
 })();
 </script>
+<script id="nexus-student-access-fallback">
+/* Keep the student workspace accessible when Firebase authentication is unavailable. */
+(function(){
+  document.addEventListener('click',function(event){
+    const btn=event.target && event.target.closest ? event.target.closest('#nxLoginBtn') : null;
+    if(!btn)return;
+    const field=document.getElementById('nxAuthName');
+    const name=(field && field.value || '').trim();
+    if(name.length<3){
+      const error=document.getElementById('nxAuthError');
+      if(error)error.textContent='اكتب اسم الطالب (3 أحرف على الأقل).';
+      event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+      return;
+    }
+    sessionStorage.setItem('nexus_student_access_name',name);
+    const gate=document.getElementById('nxLoginOverlay');
+    if(gate)gate.style.display='none';
+    const status=document.getElementById('nxCloudNotice');
+    if(status)status.textContent='أهلاً '+name+' — دخلت إلى مساحة الطالب. خدمات الدردشة والمزامنة تحتاج اتصال Firebase.';
+    const authStatus=document.getElementById('nxAuthStatus');
+    if(authStatus)authStatus.textContent='مسجل للدخول إلى مساحة الطالب باسم '+name;
+    event.preventDefault();event.stopPropagation();event.stopImmediatePropagation();
+  },true);
+  const originalShowAuth=window.showAuth;
+  window.addEventListener('load',function(){
+    const name=sessionStorage.getItem('nexus_student_access_name')||'';
+    if(name){
+      const gate=document.getElementById('nxLoginOverlay');
+      if(gate)gate.style.display='none';
+      const authStatus=document.getElementById('nxAuthStatus');
+      if(authStatus)authStatus.textContent='مسجل للدخول إلى مساحة الطالب باسم '+name;
+    }
+  });
+})();
+</script>
 </body></html>');w.document.close();w.print()}
 function renderFinal(){
 $('quoteList').innerHTML=db.quotes.slice().reverse().map((x,j)=>`<div class="item"><div><b>“${esc(x.quote)}”</b><br><small>📅 ${esc(x.date)} · ${esc(x.author)}<br>${esc(x.why)}</small></div><button class="danger" onclick="del('quotes',${db.quotes.length-1-j})">×</button></div>`).join('')||'<div class="empty">احفظ الكلمات التي تريد العودة إليها</div>';
